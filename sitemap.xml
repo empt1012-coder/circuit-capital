@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://circuits.fit/articles/rejetto-hfs-cve-2026-61500-kev.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/articles/typo3-cve-2026-125160-form-upload-kev.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/articles/realvnc-cve-2026-137738-udp-update.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
     <loc>https://circuits.fit/articles/sonicwall-sslvpn-saml-mfa-bypass-cve-2026-19868.html</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
@@ -14,7 +26,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/articles/chrome-157-update-cve-2026-125350.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/notion-ai-vendor-incident-fireworks.html</loc>
@@ -30,7 +42,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/articles/copilot-business-usage-billing-default-2027.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/barracuda-esg-cisa-kev.html</loc>
@@ -78,7 +90,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/briefing.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/contact.html</loc>
@@ -86,7 +98,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/privacy.html</loc>
@@ -210,7 +222,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/categories/policy.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/categories/startups.html</loc>
@@ -262,7 +274,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/guides/limit-what-an-agent-can-touch.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/one-page-ai-use-rule.html</loc>
@@ -298,7 +310,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/tools/agent-access-limit.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/tools/agent-inventory.html</loc>
@@ -310,7 +322,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/tools/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/tools/risk-exception-register.html</loc>
@@ -322,7 +334,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/tools/software-renewal-scorecard.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/tools/token-cost-margin.html</loc>
@@ -330,7 +342,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/tools/vendor-claim-checker.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/editorial.html</loc>
@@ -386,11 +398,11 @@
   </url>
   <url>
     <loc>https://circuits.fit/topics/renewals-saas-spend.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/topics/security-vulnerabilities.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/topics/ai-costs.html</loc>
@@ -406,7 +418,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/services/quick-answer.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/services/contract-review.html</loc>
@@ -442,22 +454,22 @@
   </url>
   <url>
     <loc>https://circuits.fit/services/microsoft-365-renewal-check.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/services/incident-response-kit.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/services/am-i-affected-check.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/services/patch-watch-alert.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/first-30-minutes-security-incident.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>
