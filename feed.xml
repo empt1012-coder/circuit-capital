@@ -5,7 +5,188 @@
 <link>https://circuits.fit/</link>
 <description>Sourced operator briefings on AI spend, agents, chips, cyber, and policy. Edited by Emilio Santos.</description>
 <language>en-us</language>
-<lastBuildDate>Wed, 18 Nov 2026 20:30:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 20:30:00 +0000</lastBuildDate>
+<item>
+<title>Running Rejetto HFS for quick file sharing? Update it or switch it off by December 3.</title>
+<link>https://circuits.fit/articles/rejetto-hfs-cve-2026-61500-kev.html</link>
+<guid>https://circuits.fit/articles/rejetto-hfs-cve-2026-61500-kev.html</guid>
+<pubDate>Wed, 02 Dec 2026 20:30:00 +0000</pubDate>
+<description>CISA added Rejetto HTTP File Server CVE-2026-61500 to its exploited list on November 30, with a December 3 due date. An attacker can forge an administrator session and run code. HFS 3.2.1 and later fix it, though the release notes do not name the CVE. GreyNoise saw it used in October.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">If anyone at your company uses Rejetto HTTP File Server, the small free program people run to share a folder over the web, it needs to be on version 3.2.1 or later, or switched off, by Thursday, December 3, 2026. That is the federal due date CISA set when it added CVE-2026-61500 to its Known Exploited Vulnerabilities catalog on November 30. CISA gave agencies three days, which is short even by its standards.</p>
+<p>The flaw lets a stranger with no password become the administrator of an HFS server and then run code on the machine underneath it. The fix has been available since July 13. The problem for most small firms is not the patch. It is knowing whether HFS is running at all, because it is the kind of tool someone downloads to move a large file once and then forgets.</p>
+<h2>What happened</h2>
+<p>CISA’s catalog entry, in catalog version 2026.11.30, describes CVE-2026-61500 as a “use of cryptographically weak pseudo-random number generator” flaw. In CISA’s words, it “allows an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature.” CISA lists known ransomware use as unknown, and it marks the entry for forensic triage, which means it expects agencies to look for signs of compromise, not only to patch.</p>
+<p>The National Vulnerability Database record, published July 13, 2026, gives the detail. HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from JavaScript’s Math.random(), a generator that is not built for secrets, and shows outputs of the same generator to anyone who tries to log in. An attacker who collects a small number of login responses can rebuild the generator’s state, recover the key and sign a valid administrator cookie. VulnCheck, which assigned the CVE, scores it 9.3 out of 10 (Critical) under CVSS 4.0.</p>
+<p>This is the third Rejetto HFS bug on CISA’s catalog. CVE-2014-6287 was added in March 2022 and CVE-2024-23692 in July 2024. If HFS has been on a machine of yours for years, it may have been exposed more than once.</p>
+<h2>Attackers were already using it</h2>
+<p>GreyNoise, a threat intelligence firm that runs sensors to observe attacks, described real use of this bug in a November 23 report on an intrusion campaign it tracks as GT13. According to GreyNoise, on October 2, 2026, the actor scanned an HFS server, sent a series of logins to collect the predictable values, recovered the signing key and forged an admin cookie. Admin requests with forged cookies followed about two minutes later. On October 5 the actor used HFS to append an SSH key to the server’s root account. On October 19 it used the server_code feature to try to download more malware, with the apparent aim of using the machine as a relay for other intrusions.</p>
+<p>GreyNoise says the same campaign targeted Check Point Security Management Servers at at least 22 organizations between October 17 and November 2, and also used or attempted to exploit other bugs, including flaws in Citrix NetScaler, Ivanti and Windows Netlogon. The lesson for a small firm is plain: a forgotten file-sharing app is a cheap foothold for an attacker who is after something bigger.</p>
+<h2>Which versions are affected, and what fixes it</h2>
+<ul>
+<li><strong>Affected:</strong> HFS 3.0.0 through 3.2.0, per NVD and VulnCheck.</li>
+<li><strong>Fixed:</strong> 3.2.1 and later. CISA’s catalog note points to the HFS 3.2.1 release on GitHub, published July 13, 2026.</li>
+<li><strong>Current:</strong> the newest stable release on the project’s GitHub page when we checked on December 2 was 3.4.2, published November 24, 2026.</li>
+</ul>
+<p>One point to know before you go looking. The 3.2.1 release notes do not name CVE-2026-61500. They say only that “multiple security vulnerabilities have been found in all previous versions, potentially allowing an attacker to gain administrative access to HFS,” and credit a researcher at Horizon3.ai. The link between the CVE and 3.2.1 comes from CISA’s note, NVD and VulnCheck’s advisory, not from the release page itself. If someone tells you “the release notes don’t mention it, so we’re fine,” that is why.</p>
+<p>HFS is popular on Windows. On GitHub, the Windows x64 download accounts for 5,610 of the roughly 7,100 downloads of the 3.2.1 release as of December 2. That is the version most likely to be sitting on an office PC.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p>Most companies do not buy HFS, so it never appears on a software list or a renewal. It arrives as a single program on someone’s desktop, often to send a file too large for email. That is exactly why it is risky: no owner, no update schedule, and sometimes a port opened on the router so a client could reach it. If that machine sits on the office network, an attacker who takes over HFS lands inside it.</p>
+<p>CISA’s forensic triage flag matters for budgets and insurance. Patching closes the hole, but it does not tell you whether someone came through it during the months the fix was available and not applied. If you find an exposed HFS server, plan for an hour or two of checking, not just a five-minute update.</p>
+<p>There is also a policy question. If your staff can install free server software on work PCs without anyone knowing, HFS will not be the last surprise. A short written rule, and a quarterly look at what is listening on your network, costs less than the cleanup.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>Find it.</strong> Ask whoever manages your PCs and servers to search for HFS. On Windows it is usually a single hfs.exe. On Mac and Linux it keeps its settings in a .hfs folder in the user’s home folder, according to the project’s configuration notes. Also check your router or firewall for any port forwarded to an office PC that nobody can explain.</li>
+<li><strong>Update or switch it off by December 3.</strong> If you need it, update to 3.2.1 or later from the project’s <a href="https://github.com/rejetto/hfs/releases" rel="noopener">GitHub releases page</a>. HFS prints its version in the first lines of its console when it starts. If nobody needs it, stop it and delete it.</li>
+<li><strong>Check for changes.</strong> Because CISA flags this for forensic triage, look in the HFS config.yaml file for a server_code entry you did not add, and for admin accounts you do not recognize. On Linux and Mac servers, check the root account’s authorized SSH keys, since that is what GreyNoise saw the attacker change. If you find anything you cannot explain, our <a href="https://circuits.fit/guides/first-30-minutes-security-incident.html">first 30 minutes guide</a> covers what to do first.</li>
+<li><strong>Narrow who can reach the admin panel.</strong> HFS has an admin_net setting that limits which addresses can open the Admin-panel; its documentation says the default is any address. Set it to your own network, and do not expose the admin panel to the internet.</li>
+<li><strong>Write it down.</strong> Record where HFS was found, the version before and after, and who did the work. If something cannot be fixed this week, log it with an owner and a date in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>.</li>
+</ol>
+<h2>What to watch next</h2>
+<ul>
+<li><strong>More detail from GreyNoise and CISA.</strong> GreyNoise says it is sharing information with government partners and expects the campaign to be ongoing. Watch for indicators you can check against your own logs.</li>
+<li><strong>Copycat scanning.</strong> Once a bug is on CISA’s list with a public description, scanning for it usually rises. An HFS server that survived October may not survive December.</li>
+<li><strong>Other “quick share” tools.</strong> The same habits that leave HFS running also leave other small file and remote-access tools on office PCs. Use this week’s search to list them all.</li>
+</ul>
+<p>Not sure whether an old file server or remote tool is still running somewhere? Our $49 <a href="https://circuits.fit/services/am-i-affected-check.html">Am I Affected? Check</a> reads the advisory against what you run and replies within 1 business day with a plain answer and 3 to 5 steps. If you find something worse, the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> gives you the first-day checklist and templates.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500" rel="noopener">CISA Known Exploited Vulnerabilities catalog, CVE-2026-61500</a>, catalog version 2026.11.30, checked December 2, 2026 (added November 30, due December 3, CWE-338, forensic triage Yes, known ransomware use Unknown, note pointing to HFS 3.2.1)</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500" rel="noopener">NIST National Vulnerability Database, CVE-2026-61500</a>, published July 13, 2026 (HFS 3.0.0 through 3.2.0, Math.random() signing key, server_code)</li>
+<li><a href="https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key" rel="noopener">VulnCheck, “Rejetto HFS &lt; 3.2.1 Session Forgery via Predictable Signing Key”</a>, July 13, 2026 (affected range, CVSS 4.0 score 9.3, credit)</li>
+<li><a href="https://github.com/rejetto/hfs/releases/tag/v3.2.1" rel="noopener">Rejetto HFS 3.2.1 release notes</a>, GitHub, July 13, 2026 (fix release; does not name the CVE; download counts checked December 2, 2026)</li>
+<li><a href="https://github.com/rejetto/hfs/blob/main/config.md" rel="noopener">Rejetto HFS configuration documentation</a>, GitHub (config.yaml location, server_code, admin_net default)</li>
+<li><a href="https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign" rel="noopener">GreyNoise, “An Active Intrusion Campaign Against Check Point Security Management Servers”</a>, November 23, 2026 (GT13 exploitation of CVE-2026-61500 on October 2, 5 and 19)</li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/sonicwall-sslvpn-saml-mfa-bypass-cve-2026-19868.html">SonicWall SSL VPN and SAML</a>, <a href="https://circuits.fit/articles/typo3-cve-2026-125160-form-upload-kev.html">TYPO3 form uploads, due December 14</a>, <a href="https://circuits.fit/articles/ivanti-gitlab-cisco-kev-deadlines.html">reading CISA’s due dates</a>, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>]]></content:encoded>
+</item>
+<item>
+<title>Website on TYPO3 with upload forms? Update it and check one server rule by December 14.</title>
+<link>https://circuits.fit/articles/typo3-cve-2026-125160-form-upload-kev.html</link>
+<guid>https://circuits.fit/articles/typo3-cve-2026-125160-form-upload-kev.html</guid>
+<pubDate>Wed, 02 Dec 2026 20:20:00 +0000</pubDate>
+<description>CISA added TYPO3 CVE-2026-125160 to its exploited list on November 30, with a December 14 due date. A failed upload could reveal where a form stores files, opening the way to cross-site scripting. TYPO3 fixed it on November 17 in 13.4.40 and 14.3.12 LTS and ELTS releases, and says to restrict the upload folder too.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">If your company website or a client portal runs on TYPO3, the open-source content management system, and any page has a form that accepts file uploads, there is one update and one web server setting to check before Monday, December 14, 2026. That is the federal due date CISA set when it added TYPO3 CVE-2026-125160 to its Known Exploited Vulnerabilities catalog on November 30.</p>
+<p>On paper this is a modest bug. TYPO3 rates it Medium, and on its own it only leaks a folder path. What moved it onto CISA’s list is the sentence in TYPO3’s own advisory: “This vulnerability is known to be actively exploited.” Combined with a web server that serves uploaded files without restrictions, a leaked path can become a way to run an attacker’s script in your visitors’ browsers, on your domain.</p>
+<h2>What happened</h2>
+<p>TYPO3 published advisory TYPO3-CORE-SA-2026-029, “Information Disclosure in Form Framework,” on November 17, 2026. It covers the Form Framework (the ext:form extension that ships with TYPO3) and is tracked as CVE-2026-125160.</p>
+<p>The advisory explains the mechanics. Files uploaded through a form’s FileUpload or ImageUpload fields are stored in an unguessable sub-folder that stays the same for the whole form session. If storing a file failed, for example because the file name was longer than the file system allows, TYPO3 showed the raw error message to the visitor. That message disclosed the storage path, including the unguessable folder name and the server’s temporary upload directory. With that, an attacker can work out the public web address of files they upload through the same form.</p>
+<p>The second step is where the damage comes from. TYPO3 says that if a form allows uploading files that browsers can run, such as HTML documents, this “could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder.” In plain terms: an attacker uploads a booby-trapped page, finds its address, and sends people a link that looks like it belongs to your website.</p>
+<p>CISA’s catalog entry describes the flaw as disclosing “upload storage paths” and letting an attacker “determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations.” CISA lists known ransomware use as unknown and does not flag this entry for forensic triage. TYPO3’s suggested CVSS 4.0 score, which NVD shows as 6.3 (Medium), carries an exploit-maturity marker meaning the flaw has been attacked.</p>
+<h2>Which versions are affected, and what fixes it</h2>
+<p>From TYPO3’s advisory, read December 2:</p>
+<ul>
+<li><strong>TYPO3 14:</strong> 14.0.0 to 14.3.11 affected; fixed in <strong>14.3.12 LTS</strong>.</li>
+<li><strong>TYPO3 13:</strong> 13.0.0 to 13.4.39 affected; fixed in <strong>13.4.40 LTS</strong>.</li>
+<li><strong>TYPO3 12:</strong> 12.0.0 to 12.4.51 affected; fixed in <strong>12.4.52 ELTS</strong>.</li>
+<li><strong>TYPO3 11:</strong> 11.0.0 to 11.5.56 affected; fixed in <strong>11.5.57 ELTS</strong>.</li>
+<li><strong>TYPO3 10:</strong> 10.0.0 to 10.4.62 affected; fixed in <strong>10.4.63 ELTS</strong>.</li>
+</ul>
+<p>ELTS is TYPO3’s extended support track for older major versions. If your site is on 10, 11 or 12, check whether you actually have access to ELTS releases; if not, the fix may not reach you through the normal update path. Ask your agency or host which track you are on.</p>
+<p>The update is half the answer. TYPO3 also advises making sure files in the form upload folder are served with a restrictive Content-Security-Policy. The fileadmin/.htaccess file that ships with TYPO3 applies such a policy on Apache for the default storage. The advisory says other web servers, such as nginx, “need to be configured manually.” A site on nginx that was set up without that rule stays exposed to the cross-site scripting step even after the update hides the error message.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p>Most small and mid-sized companies on TYPO3 do not run it themselves. An agency built the site, a host runs the server, and the contract says little about security updates. That makes this a vendor question first. The update is the agency’s job, the web server rule may be the host’s, and neither will necessarily do it unless someone asks.</p>
+<p>The business risk is reputational more than technical. Cross-site scripting on your own domain means a phishing link that genuinely starts with your web address. For a firm that takes payments, client documents or job applications through web forms, that is the kind of thing that ends up in a client complaint or an insurer’s questionnaire.</p>
+<p>It also tests a habit. If your web agency did not tell you about a security release in the 13 days between November 17 and CISA’s listing, ask how they decide what to tell you, and put the answer in the contract at renewal.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>Find out if this applies.</strong> Ask your web agency or IT provider two questions: do any of our sites run TYPO3, and do any of their forms accept file uploads? If both answers are no, write that down and move on.</li>
+<li><strong>Get to a fixed version by December 14.</strong> 13.4.40 or 14.3.12 for supported sites, or the matching ELTS release for 10, 11 or 12. Ask for the version number in writing once it is done.</li>
+<li><strong>Check the upload folder rule.</strong> Ask whether the form upload folder is served with TYPO3’s recommended Content-Security-Policy. On Apache, confirm the shipped fileadmin/.htaccess is still in place. On nginx, ask to see the rule.</li>
+<li><strong>Review what forms accept.</strong> A careers form needs PDFs and Word files, not HTML. Limit allowed file types to what the business needs.</li>
+<li><strong>Write it down.</strong> Record the site, version before and after, the date and who did the work. If the update has to wait, log it with an owner and an expiry date in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>.</li>
+</ol>
+<h2>What to watch next</h2>
+<ul>
+<li><strong>TYPO3 extension advisories.</strong> On December 1, TYPO3 published ten extension advisories, TYPO3-EXT-SA-2026-039 through -048, including path traversal and unrestricted file upload in “Media Upload” and authentication bypass in “OAuth2 authentication and authorization” and “GSB Core.” If your site uses third-party extensions, ask your agency to check that list too.</li>
+<li><strong>CISA’s catalog.</strong> The December 14 date binds federal agencies, but it is a useful outside deadline for everyone else.</li>
+<li><strong>Your web contract.</strong> At renewal, ask for a written commitment on how fast security releases are applied and how you are told.</li>
+</ul>
+<p>Not sure whether your site is affected? Our $49 <a href="https://circuits.fit/services/am-i-affected-check.html">Am I Affected? Check</a> reads the advisory against what you run and replies within 1 business day with a plain answer and 3 to 5 steps. For a short weekly email of the fixes that matter to small teams, with CISA due dates, the $9-a-month <a href="https://circuits.fit/services/patch-watch-alert.html">Patch Watch Alert</a> covers it.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://news.typo3.com/security/advisory/typo3-core-sa-2026-029" rel="noopener">TYPO3, “TYPO3-CORE-SA-2026-029: Information Disclosure in Form Framework”</a>, November 17, 2026, read December 2, 2026 (description, actively exploited, affected and fixed versions, Content-Security-Policy advice)</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125160" rel="noopener">CISA Known Exploited Vulnerabilities catalog, CVE-2026-125160</a>, catalog version 2026.11.30, checked December 2, 2026 (added November 30, due December 14, CWE-209, forensic triage No, known ransomware use Unknown)</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160" rel="noopener">NIST National Vulnerability Database, CVE-2026-125160</a> (CVSS 4.0 score 6.3 Medium, exploit maturity Attacked)</li>
+<li><a href="https://typo3.org/help/security-advisories" rel="noopener">TYPO3 security advisories</a>, checked December 2, 2026 (TYPO3-EXT-SA-2026-039 to -048, December 1, 2026)</li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/rejetto-hfs-cve-2026-61500-kev.html">Rejetto HFS, due December 3</a>, <a href="https://circuits.fit/articles/wordpress-core-upgrade-race-cisa-kev.html">WordPress on the exploited catalog</a>, <a href="https://circuits.fit/articles/cisa-kev-magento-brotli-velocloud.html">Magento and who owns the patch</a>, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>]]></content:encoded>
+</item>
+<item>
+<title>Use RealVNC for remote access? Update it this week, before anyone exploits it.</title>
+<link>https://circuits.fit/articles/realvnc-cve-2026-137738-udp-update.html</link>
+<guid>https://circuits.fit/articles/realvnc-cve-2026-137738-udp-update.html</guid>
+<pubDate>Wed, 02 Dec 2026 20:10:00 +0000</pubDate>
+<description>RealVNC’s November 20 advisory fixes CVE-2026-137738, a pre-login flaw in UDP-based connections rated 9.8 that could let an attacker run code, as root on some platforms. Cloud-connected and manually configured direct connections are exposed. It is not known to be exploited. Server 7.19.1 and Viewer 8.6.2 fix it.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">If your business uses RealVNC to reach office PCs or servers remotely, or your IT provider uses it to support you, update it this week. RealVNC’s advisory RVNC-2026-001, published November 20, 2026, fixes CVE-2026-137738, a memory-safety flaw in UDP-based connections that RealVNC rates Critical, 9.8 out of 10. It can be triggered before anyone logs in.</p>
+<p>There is no CISA deadline on this one. RealVNC says it is not aware of the flaw being exploited, and it is not on CISA’s Known Exploited Vulnerabilities catalog as of catalog version 2026.11.30. That is the reason to act now: remote-access tools are a favorite target, and the quiet period between a fix and the first attacks is the cheapest time to patch.</p>
+<h2>What happened</h2>
+<p>RealVNC says it fixed “a memory-safety vulnerability affecting UDP-based connections” that “could potentially be exploited to execute code remotely or cause the software to crash, pre-authentication.” It adds that this “could allow an attacker to remotely execute code as root on certain platforms or perform a denial of service attack.” The CVE record, published on NVD on November 27, classifies it as an out-of-bounds write. The flaw was reported by Ozgun Kultekin of Wakefield, according to the advisory.</p>
+<p>The important detail for a small firm is who is exposed. RealVNC says the flaw “affects all customers using our cloud-hosted connectivity and manually configured direct connections (including offline licensed/on-premises deployments).” It also says “TCP-only direct connections are not exposed.” In other words, if you use RealVNC Connect the usual way, through RealVNC’s cloud service, assume you are in scope.</p>
+<h2>Which versions are affected, and what fixes it</h2>
+<p>From RealVNC’s advisory, read December 2, 2026:</p>
+<ul>
+<li><strong>RealVNC Server</strong> (Windows, Mac, Linux): 6.4.0 to 7.19.0 affected; fixed in <strong>7.19.1</strong>.</li>
+<li><strong>RealVNC Viewer</strong>: 8.4.0 to 8.6.1 affected; fixed in <strong>8.6.2</strong>.</li>
+<li><strong>RealVNC Connect app</strong>: 8.6.1 and earlier affected; fixed in <strong>8.6.2</strong>.</li>
+<li><strong>RealVNC Classic Viewer</strong>: 6.4.0 to 7.18.2 affected; fixed in <strong>7.18.3</strong>.</li>
+<li><strong>RealVNC On-Demand Assist</strong>: 3.4.1 and earlier affected; fixed in <strong>3.5.0</strong>.</li>
+<li><strong>Mobile</strong>: Viewer for iOS/iPadOS and Android fixed in <strong>4.9.6</strong>; Server for iOS/iPadOS fixed in <strong>2.8.2</strong>; Server for Android fixed in <strong>2.8.4</strong>.</li>
+</ul>
+<p>Two notes from the advisory are easy to miss. Classic Viewer 7.x downloads come from the RealVNC management portal and are only available to Premium and Enterprise subscribers. And for On-Demand Assist, the tool support staff send to people they are helping, RealVNC asks you to tell end users to delete any older copies they downloaded before, because an old copy left in a Downloads folder is still the vulnerable version.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p>Remote-access software is a master key. Whoever controls it can usually see and do everything the logged-in user can, and the advisory says code could run as root on some platforms. Over the past few weeks we have covered <a href="https://circuits.fit/articles/screenconnect-cve-2026-84869-msp-technician-clients.html">ScreenConnect</a>, <a href="https://circuits.fit/articles/n-able-n-central-offline-able2shell.html">N-able N-central</a> and <a href="https://circuits.fit/articles/beyondtrust-remote-support-zero-day.html">BeyondTrust</a>, and the pattern is the same: the tool your IT provider uses to help you is also the most valuable thing an attacker can take over.</p>
+<p>Because this flaw needs no login, the usual protection of strong passwords and multi-factor sign-in does not help until the software is updated. That makes the update itself the control, and the evidence of it worth keeping.</p>
+<p>There is a budget angle too. RealVNC is often bought once and left running for years on machines nobody revisits. If some of your copies are on old versions that your subscription no longer covers, this is the week to find out whether the fix costs you a renewal.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>List every copy.</strong> Ask whoever manages your PCs and servers where RealVNC Server, Viewer or the Connect app is installed, including on staff laptops and phones. Ask your IT provider the same question about the tools they use to reach you.</li>
+<li><strong>Update to the fixed builds.</strong> Server 7.19.1, Viewer and Connect app 8.6.2, Classic Viewer 7.18.3, On-Demand Assist 3.5.0. Desktop downloads are on <a href="https://www.realvnc.com/en/connect/download/" rel="noopener">RealVNC’s download page</a>. Mobile apps should update on their own, but check the version in the app store.</li>
+<li><strong>Clean up old On-Demand Assist copies.</strong> Tell staff, and anyone you support, to delete older downloads.</li>
+<li><strong>If an update has to wait,</strong> ask whether that machine can be limited to TCP-only direct connections, which RealVNC says are not exposed, and record who decided and until when in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>. Confirm the change with RealVNC support or your provider before relying on it.</li>
+<li><strong>Write it down.</strong> Machine, version before and after, date and who did the work.</li>
+</ol>
+<h2>What to watch next</h2>
+<ul>
+<li><strong>CISA’s catalog.</strong> If exploitation is reported, CISA may add the CVE with a short due date. Patching now means you will not be racing it.</li>
+<li><strong>RealVNC’s advisory page.</strong> It was updated on November 27. Watch for changes to the exploitation status or the fixed versions.</li>
+<li><strong>Your provider’s answer.</strong> If your IT provider uses RealVNC to reach you, ask for the version in writing.</li>
+</ul>
+<p>Not sure whether your remote-access setup is in scope? Our $49 <a href="https://circuits.fit/services/am-i-affected-check.html">Am I Affected? Check</a> reads the advisory against what you run and replies within 1 business day with a plain answer and 3 to 5 steps.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://help.realvnc.com/hc/en-us/articles/40824627217949-Security-Advisory-UDP-based-connection-vulnerability" rel="noopener">RealVNC, “Security Advisory: UDP-based connection vulnerability,” RVNC-2026-001</a>, published November 20, 2026, page updated November 27, read December 2, 2026 (description, CVSS 9.8, exposure, affected and fixed versions, exploitation status, update steps)</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137738" rel="noopener">NIST National Vulnerability Database, CVE-2026-137738</a>, published November 27, 2026 (affected ranges, CWE-787)</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, catalog version 2026.11.30, checked December 2, 2026 (CVE-2026-137738 not listed)</li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/rejetto-hfs-cve-2026-61500-kev.html">Rejetto HFS, due December 3</a>, <a href="https://circuits.fit/articles/screenconnect-cve-2026-84869-msp-technician-clients.html">ScreenConnect and your IT provider</a>, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>]]></content:encoded>
+</item>
 <item>
 <title>SonicWall VPN with SAML sign-in? Check one version and one setting before Friday.</title>
 <link>https://circuits.fit/articles/sonicwall-sslvpn-saml-mfa-bypass-cve-2026-19868.html</link>
@@ -56,6 +237,7 @@
 <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19868" rel="noopener">NIST National Vulnerability Database, CVE-2026-19868</a></li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/ivanti-gitlab-cisco-kev-deadlines.html">reading CISA’s due dates</a>, <a href="https://circuits.fit/articles/beyondtrust-remote-support-zero-day.html">the BeyondTrust remote support zero-day</a>, <a href="https://circuits.fit/articles/screenconnect-cve-2026-84869-msp-technician-clients.html">ScreenConnect and your IT provider</a>, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
 <h2 id="related-tools-heading">Related free tools</h2>
 <ul>
@@ -114,6 +296,7 @@
 <li><a href="https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching" rel="noopener">CISA, “Critical Java Vulnerability Requires Immediate Patching,”</a> November 17, 2026 (CVE-2026-114938)</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/n-able-n-central-offline-able2shell.html">N-able N-central and your IT provider</a>, <a href="https://circuits.fit/articles/beyondtrust-remote-support-zero-day.html">the BeyondTrust remote support zero-day</a>, <a href="https://circuits.fit/articles/sonicwall-sslvpn-saml-mfa-bypass-cve-2026-19868.html">SonicWall SSL VPN and SAML</a>, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
 <h2 id="related-tools-heading">Related free tools</h2>
 <ul>
@@ -198,7 +381,8 @@
 <pubDate>Thu, 12 Nov 2026 13:10:00 +0000</pubDate>
 <description>Google’s November 9 Stable update fixed CVE-2026-125350 in Chrome 157.0.8103.50 for Linux and 157.0.8103.50/.51 for Windows and Mac. CISA added it to its Known Exploited Vulnerabilities catalog the next day, with a due date of November 24. Relaunch Chrome on every PC this week and confirm 157.0.8103.50/.51 or later. A later November 11 build, 157.0.8103.78/.79, is also fine.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
-<content:encoded><![CDATA[<p class="lead-graf">On November 9, 2026, Google released Chrome 157.0.8103.50 for Linux and 157.0.8103.50/.51 for Windows and Mac. The update fixed CVE-2026-125350, a use-after-free in XML. Google said it is aware that an exploit for that flaw exists in the wild. The next day, the U.S. Cybersecurity and Infrastructure Security Agency added the CVE to its Known Exploited Vulnerabilities catalog. The federal due date is November 24.</p>
+<content:encoded><![CDATA[<p class="lead-graf"><strong>Update December 2, 2026:</strong> on December 1 Google moved the Stable channel to Chrome 158.0.8127.107/.108 for Windows and Mac and 158.0.8127.107 for Linux, rolling out over the coming days and weeks. That update lists 229 security fixes, 21 of them rated Critical; Google’s post does not say any of them is being exploited. A Chrome 158 build is newer than every fixed version below, so if a PC already shows 158, it is covered. Source: <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html" rel="noopener">Chrome Releases, December 1, 2026</a>.</p>
+<p class="lead-graf">On November 9, 2026, Google released Chrome 157.0.8103.50 for Linux and 157.0.8103.50/.51 for Windows and Mac. The update fixed CVE-2026-125350, a use-after-free in XML. Google said it is aware that an exploit for that flaw exists in the wild. The next day, the U.S. Cybersecurity and Infrastructure Security Agency added the CVE to its Known Exploited Vulnerabilities catalog. The federal due date is November 24.</p>
 <p>On November 11, Google released a further Stable update, 157.0.8103.78 for Linux and 157.0.8103.78/.79 for Windows and Mac. That build includes 83 security fixes, five of them rated Critical. Google has not marked any of those November 11 fixes as exploited. The job this week is simpler than the version numbers: relaunch Chrome on every PC and confirm it shows 157.0.8103.50/.51 or later, the November 9 fix. A later November 11 build, 157.0.8103.78/.79, is also fine. If you manage Chrome centrally, force a relaunch so the update actually takes effect.</p>
 <h2>What happened</h2>
 <p>Google’s November 9 Stable channel post lists nine security fixes. <strong>CVE-2026-125350</strong> is rated High and is described as a use-after-free in XML. It was reported by Arni Hardarson (Neonix Security) on October 12 and by an anonymous reporter on November 6. At the bottom of the same post, Google wrote: “Google is aware that an exploit for CVE-2026-125350 exists in the wild.”</p>
@@ -221,6 +405,7 @@
 <li><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" rel="noopener">CISA Known Exploited Vulnerabilities catalog JSON feed</a>, version 2026.11.10, released November 10, 2026, at 2:03 p.m. Eastern time (CVE-2026-125350 added November 10, due November 24, forensic triage marked No, known ransomware use Unknown; the entry notes the flaw could affect other Chromium browsers including Microsoft Edge and Opera)</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/openssh-password-bypass-cve-2026-123158.html">An OpenSSH bug lets attackers skip the password on some Linux servers</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
 <h2 id="related-tools-heading">Related free tools</h2>
 <ul>
@@ -319,6 +504,7 @@
 <li><a href="https://github.com/openssh/openssh-portable/commit/4353fdc43ef646c43a8dda7025cc1a898caf1482" rel="noopener">OpenSSH portable, commit “avoid password authn bypass”</a> (the fix)</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/barracuda-esg-cisa-kev.html">Barracuda appliances are on CISA’s exploited list</a>, <a href="https://circuits.fit/articles/kev-patch-tuesday-calendar-nov-10-13.html">this week’s patch calendar</a>, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
 <h2 id="related-tools-heading">Related free tools</h2>
 <ul>
@@ -387,7 +573,8 @@
 <pubDate>Wed, 11 Nov 2026 20:10:00 +0000</pubDate>
 <description>Microsoft now says new Microsoft 365 Copilot Business purchases through resellers will switch on usage-based billing by default in January to March 2027, not December 1. The default is 4,000 Copilot Credits per user per month, it applies across the tenant, and it can be capped at zero but not turned off.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
-<content:encoded><![CDATA[<p class="lead-graf">Microsoft has moved the date when new Microsoft 365 Copilot Business purchases through resellers switch on usage-based billing by default. In a Partner Center announcement dated November 3, 2026, it said the change now arrives during its fiscal 2027 third quarter, January to March 2027, instead of December 1, 2026.</p>
+<content:encoded><![CDATA[<p class="lead-graf"><strong>Updated December 2, 2026:</strong> we re-checked Microsoft’s November Partner Center announcement on December 2. It still says the default-on rollout is planned to begin in January to March 2027, so there was no December 1 switch. The December 1 offer change below has now taken effect.</p>
+<p>Microsoft has moved the date when new Microsoft 365 Copilot Business purchases through resellers switch on usage-based billing by default. In a Partner Center announcement dated November 3, 2026, it said the change now arrives during its fiscal 2027 third quarter, January to March 2027, instead of December 1, 2026.</p>
 <p>The date moved. The design did not. When it lands, a new Copilot Business purchase through the Cloud Solution Provider (CSP) program will set up usage billing for the whole tenant, with a default limit of 4,000 Copilot Credits per user per month. If you buy Microsoft 365 through a reseller, the useful step this quarter is to agree, in writing, what that limit should be before anyone adds a seat.</p>
 <h2>What happened</h2>
 <p>Microsoft’s November 3 update says usage-based billing “is now enabled by default for new Microsoft 365 Copilot Business subscriptions purchased in Cloud Solution Provider (CSP) during Microsoft’s FY27 Q3 (January-March 2027), instead of December 1, 2026, as previously announced.” Microsoft says it heard partner feedback and wanted to give partners extra time to prepare. The same update moved a Partner Center sandbox date that had been set for November 2. Microsoft says it will announce a new sandbox date, and that sandbox testing will be available for at least 30 days before general availability.</p>
@@ -418,7 +605,7 @@
 <p>The limitation is the point: the seat price is fixed and published, the usage side is not, and the default is set by Microsoft, not by you.</p>
 <h2>What it means for owners and CFOs</h2>
 <p>For a small business, this turns Copilot from a fixed per-seat line into a fixed line plus a metered one. The metered part starts with a ceiling you did not choose, applies to staff you licensed before the change, and cannot be switched off afterward, only capped. None of that is a reason to avoid Copilot. It is a reason to treat the spending limit as a purchasing decision, like a seat count.</p>
-<p>The other change on the calendar is earlier. Microsoft’s October Partner Center announcements say that from December 1, 2026, new Microsoft 365 Copilot and Copilot Business offers can be bought without a qualifying Microsoft 365 base subscription, and the current add-on offers reach end of sale in CSP that day. Existing customers can keep renewing them. Expect your reseller’s quote to change names around then, so check that the line items match what you agreed.</p>
+<p>The other change has already happened. Microsoft’s October Partner Center announcements said that from December 1, 2026, new Microsoft 365 Copilot and Copilot Business offers can be bought without a qualifying Microsoft 365 base subscription, and the current add-on offers reach end of sale in CSP that day. Existing customers can keep renewing them. Microsoft confirmed the change in a December 1 Copilot blog post, which says the version bought without Microsoft 365 does not include Copilot inside Outlook, Teams and the full Office apps, or Work IQ. Expect your reseller’s quote to use new offer names from now on, so check that the line items match what you agreed.</p>
 <h2>What to do this week</h2>
 <ol>
 <li><strong>Ask your reseller one written question.</strong> “If we buy or add Copilot Business seats after usage billing turns on by default, what spending limit will you set, per user and for the tenant, and will you set it before checkout?”</li>
@@ -430,16 +617,18 @@
 <ul>
 <li><strong>A firm date.</strong> “January to March 2027” is a plan. Microsoft has said it will announce the sandbox date in advance. Watch the Partner Center announcements page for the general availability date.</li>
 <li><strong>A published per-credit price.</strong> Until it is on a Microsoft page, any dollar ceiling on the 4,000-credit default is an estimate.</li>
-<li><strong>December 1 offer changes.</strong> The base-subscription requirement goes away for new offers that day. Confirm your quote uses the offer and promotion you expect.</li>
+<li><strong>December 1 offer changes, now live.</strong> The base-subscription requirement is gone for new offers. Confirm your quote uses the offer and promotion you expect.</li>
+<li><strong>The $18 promotion ends December 31.</strong> Microsoft’s pricing page still showed Copilot Business at $18.00, down from $21.00, on December 2. The promotion terms we read on November 11 run to December 31, 2026, so budget a January purchase at list unless your reseller confirms otherwise.</li>
 </ul>
 <p>If you want a second pair of eyes on a Microsoft 365 quote or renewal, including the Copilot lines and spending limits, our $79 <a href="https://circuits.fit/services/microsoft-365-renewal-check.html">Microsoft 365 Renewal Check</a> covers it.</p>
 <p>If Microsoft 365 is one of several renewals coming up, the <a href="https://circuits.fit/services/renewal-audit.html">Renewal Audit</a> reviews up to 25 for a fixed $199. If you would rather track them yourself, the <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack">Renewal &amp; Risk Operator Pack</a> ($29) includes a renewal scorecard spreadsheet, and the free <a href="https://circuits.fit/tools/software-renewal-scorecard.html">software renewal scorecard</a> runs in your browser.</p>
 <h2>Sources</h2>
 <ul class="sources">
-<li><a href="https://learn.microsoft.com/en-us/partner-center/announcements/2026-november" rel="noopener">Microsoft Partner Center, November 2026 announcements</a>, “Availability update: Updates to usage-based billing for new Microsoft 365 Copilot Business licenses and Partner Center sandbox environments,” dated November 3, 2026 (FY27 Q3 instead of December 1, 2026; tenant-wide effect; 4,000-credit default; 100-user example; all markets; sandbox date moved)</li>
+<li><a href="https://learn.microsoft.com/en-us/partner-center/announcements/2026-november" rel="noopener">Microsoft Partner Center, November 2026 announcements</a>, “Availability update: Updates to usage-based billing for new Microsoft 365 Copilot Business licenses and Partner Center sandbox environments,” dated November 3, 2026, re-checked December 2, 2026 (FY27 Q3 instead of December 1, 2026; tenant-wide effect; 4,000-credit default; 100-user example; all markets; sandbox date moved)</li>
 <li><a href="https://learn.microsoft.com/en-us/partner-center/pricing/usage-based-billing-copilot" rel="noopener">Microsoft Learn, usage-based billing for Microsoft 365 Copilot Business in Partner Center</a>, checked November 11, 2026 (scope, purchase events, default policies, cannot be fully turned off, limit to zero, 1,200,000 and 4,000 credit defaults, pre-release notice)</li>
 <li><a href="https://learn.microsoft.com/en-us/partner-center/announcements/2026-october" rel="noopener">Microsoft Partner Center, October 2026 announcements</a> (new Copilot offers without a base subscription from December 1, 2026; add-on offers end of sale in CSP December 1)</li>
-<li><a href="https://www.microsoft.com/en-us/copilot/pricing/business" rel="noopener">Microsoft, Copilot for business pricing</a>, checked November 11, 2026 (Copilot Business add-on $21.00, shown at $18.00 per user per month paid yearly under a July 1 to December 31, 2026 promotion)</li>
+<li><a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/expanding-the-availability-of-copilot/4578077" rel="noopener">Microsoft Copilot Blog, “Expanding the availability of Copilot”</a>, December 1, 2026 (Copilot can be bought without a Microsoft 365 subscription from December 1; Work IQ and Copilot in Outlook, Teams and Office apps need a Microsoft 365 license)</li>
+<li><a href="https://www.microsoft.com/en-us/copilot/pricing/business" rel="noopener">Microsoft, Copilot for business pricing</a>, checked November 11, 2026 (Copilot Business add-on $21.00, shown at $18.00 per user per month paid yearly under a July 1 to December 31, 2026 promotion; $18.00 still shown December 2, 2026)</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/microsoft-365-renewal-price-increase.html">Your Microsoft 365 renewal price, line by line</a>, <a href="https://circuits.fit/tools/software-renewal-scorecard.html">software renewal scorecard</a>, and <a href="https://circuits.fit/topics/renewals-saas-spend.html">Renewals and SaaS spend</a>, every renewal briefing, guide and tool in one place.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
@@ -494,6 +683,7 @@
 <li><a href="https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md" rel="noopener">Mandiant, MNDT-2026-0041</a> (CVE-2026-111560, command injection in the timezone field, affected products and versions, CVSS 8.6)</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/n-able-n-central-offline-able2shell.html">N-able took N-central offline. Ask your MSP if they use it.</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
 <h2 id="related-tools-heading">Related free tools</h2>
 <ul>
@@ -535,6 +725,7 @@
 <li><a href="https://status.n-able.com/2026/11/10/n-central-2026-4-hf2-release-notes/" rel="noopener">N-able, “N-central 2026.4 HF2 Release Notes”</a>, posted November 10, 2026, 3:48 PM ET (build 2026.4.1.26, upgrade guidance, CVE list, known issues)</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/beyondtrust-remote-support-zero-day.html">The BeyondTrust bug was used before the patch. Check the logs.</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
 <h2 id="related-tools-heading">Related free tools</h2>
 <ul>
@@ -753,7 +944,8 @@
 <li><a href="https://www.fortinet.com/blog/ciso-collective/fortinet-releases-security-hardening-release-for-multiple-products" rel="noopener">Fortinet, “Fortinet Releases Security Hardening Release for Multiple Products,”</a> Carl Windsor, October 21, 2026</li>
 <li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noopener">BOD 26-04, Prioritizing Security Updates Based on Risk</a></li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/wordpress-core-upgrade-race-cisa-kev.html">WordPress is on the exploited catalog. Get to 7.1.4 this week.</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/wordpress-core-upgrade-race-cisa-kev.html">WordPress is on the exploited catalog. Get to 7.1.4 this week.</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>]]></content:encoded>
 </item>
 <item>
 <title>Your Microsoft 365 renewal price, line by line</title>
@@ -1094,7 +1286,8 @@
 <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119977" rel="noopener">NVD entry, CVE-2026-119977</a> (affected versions 4.7 through 7.1.3)</li>
 <li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noopener">BOD 26-04, Prioritizing Security Updates Based on Risk</a></li>
 </ul>
-<p>Related: <a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a>, the free tool used above, <a href="https://circuits.fit/articles/ivanti-gitlab-cisco-kev-deadlines.html">Three exploited bugs, three deadlines: Ivanti, GitLab and Cisco VPN</a>, the previous catalog briefing, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a>, the free tool used above, <a href="https://circuits.fit/articles/ivanti-gitlab-cisco-kev-deadlines.html">Three exploited bugs, three deadlines: Ivanti, GitLab and Cisco VPN</a>, the previous catalog briefing, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>]]></content:encoded>
 </item>
 <item>
 <title>Three exploited bugs, three deadlines: Ivanti, GitLab and Cisco VPN</title>
@@ -1742,7 +1935,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noopener">BOD 26-04, Prioritizing Security Updates Based on Risk</a>, June 10, 2026, and <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk" rel="noopener">its implementation guidance on forensic triage</a>, updated August 25, 2026</li>
 <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102764" rel="noopener">NVD entry, CVE-2026-102764</a></li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/php2shell-php-rce-vendor-inventory.html">PHP2Shell was probed before the patch (October 22)</a>, <a href="https://circuits.fit/articles/citrix-netscaler-is-on-the-catalog-again.html">Citrix NetScaler is on the exploited catalog again</a>, <a href="https://circuits.fit/articles/cisa-listed-three-bugs-attackers-are-using.html">CISA listed three bugs attackers are already using</a>, and the guide <a href="https://circuits.fit/guides/limit-what-an-agent-can-touch.html">Limit what an agent can touch</a>, which applies the same least-privilege logic to automated access.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/php2shell-php-rce-vendor-inventory.html">PHP2Shell was probed before the patch (October 22)</a>, <a href="https://circuits.fit/articles/citrix-netscaler-is-on-the-catalog-again.html">Citrix NetScaler is on the exploited catalog again</a>, <a href="https://circuits.fit/articles/cisa-listed-three-bugs-attackers-are-using.html">CISA listed three bugs attackers are already using</a>, and the guide <a href="https://circuits.fit/guides/limit-what-an-agent-can-touch.html">Limit what an agent can touch</a>, which applies the same least-privilege logic to automated access.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>]]></content:encoded>
 </item>
 <item>
 <title>Gartner AI infrastructure impairment: the $3.5 trillion forecast and neoclouds</title>
@@ -1838,7 +2032,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-88779" rel="noopener">CVE record linked from the October 4 alert</a>, and <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88779" rel="noopener">the NVD entry named in the catalog notes</a></li>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-88771" rel="noopener">CISA catalog, CVE-2026-88771</a> and <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-88772" rel="noopener">CVE-2026-88772</a> (added September 27, due September 30; different notes, including Citrix CTX697096)</li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/cisa-listed-three-bugs-attackers-are-using.html">CISA listed three bugs attackers are already using</a> and <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">The SEC clock starts when you decide it matters</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/cisa-listed-three-bugs-attackers-are-using.html">CISA listed three bugs attackers are already using</a> and <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">The SEC clock starts when you decide it matters</a>.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>]]></content:encoded>
 </item>
 <item>
 <title>Free tool: AI model cost per finished task</title>
@@ -2153,6 +2348,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<h1>Software renewal scorecard</h1><p class="dek">Decide keep, renegotiate, or replace before a renewal call.</p>
 
+
 <p class="tool-banner">Not legal, tax, insurance, or procurement advice. Inputs stay in this browser. Nothing is uploaded.</p>
 <p class="tool-rule">Each gap has a fixed score. Seat use under 60% of paid seats, no price-up cap or an unknown cap, notice under 30 days, no full export, no SBOM, unknown AI training use, and no exit clause score 2. A named cap, including 0%, scores 0. Unknown export, SBOM, subprocessors or exit clause, and opt-out training, score 1. A data-return window under 30 days scores 1. Unlisted subprocessors score 2. Seats paid, seats active, notice period, data-return window and the cap question are required: if any is blank or invalid, the result is Incomplete, not Keep. 0 points is Keep. 1 to 7 is Renegotiate. 8 or more is Replace. No full export and no exit clause is Replace even when the total is lower.</p>
 
@@ -2235,6 +2431,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <description>Write down what an agent may touch before it is turned on. Runs in your browser. No sign-in.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<h1>Agent access limit sheet</h1><p class="dek">Write down what an agent may touch before it is turned on.</p>
+
 
 <p class="tool-banner">Not legal, tax, insurance, or procurement advice. Inputs stay in this browser. Nothing is uploaded.</p>
 <p class="tool-rule">Allow is what you listed. Deny is inherit. If inherit is yes, the gap line stays. Empty read, write, or call lines stay as “not listed.” They are not filled in for you.</p>
@@ -2349,6 +2546,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <description>Separate a speed or savings claim from the bill. Runs in your browser. No sign-in.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<h1>Vendor claim checker</h1><p class="dek">Separate a speed or savings claim from the bill.</p>
+
 
 <p class="tool-banner">Not legal, tax, insurance, or procurement advice. Inputs stay in this browser. Nothing is uploaded.</p>
 <p class="tool-rule">The pasted claim stays a claim. A vendor comparison is not the fact. If you enter volume and unit price, your cost is your arithmetic. It is printed next to the claim. It does not confirm the claim. If the figure belongs to NVIDIA, Gartner, CISA, or the vendor, the “whose number” line says so.</p>
@@ -2619,6 +2817,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <description>In Gartner’s second-quarter survey of 297 security leaders, 54% have no defined limit on agent access, or they reuse a person’s access.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">Gartner’s September 30, 2026 note says an AI system does not need general intelligence to create cyber risk. It needs a way to affect operations. In a second-quarter 2026 survey of 297 cybersecurity leaders, 54% of organizations had no defined approach to limit AI-agent access, or relied on access already defined for a person.</p>
+
 <h2 id="fact">The fact</h2>
 <p>Treat that 54% as a description of a default, not as a score you must beat for its own sake. The default is: the integration user, the service account, or the employee who clicked connect. Gartner’s recommended shift is to govern by action privileges, and to constrain how far a workflow can go.</p>
 

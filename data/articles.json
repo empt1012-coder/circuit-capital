@@ -1,6 +1,39 @@
 {
   "articles": [
     {
+      "slug": "rejetto-hfs-cve-2026-61500-kev",
+      "title": "Running Rejetto HFS for quick file sharing? Update it or switch it off by December 3.",
+      "dek": "CISA added Rejetto HTTP File Server CVE-2026-61500 to its exploited list on November 30, with a December 3 due date. An attacker can forge an administrator session and run code. HFS 3.2.1 and later fix it, though the release notes do not name the CVE. GreyNoise saw it used in October.",
+      "category": "Policy",
+      "author": "Emilio Santos",
+      "date": "December 2, 2026",
+      "readTime": 6,
+      "image": "assets/images/folders.jpg",
+      "body": "Rejetto HFS HTTP File Server CVE-2026-61500 session cookie signing key Math.random admin forge server_code CISA KEV December 3 2026 3.2.1 3.4.2 GreyNoise GT13 Check Point file sharing"
+    },
+    {
+      "slug": "typo3-cve-2026-125160-form-upload-kev",
+      "title": "Website on TYPO3 with upload forms? Update it and check one server rule by December 14.",
+      "dek": "CISA added TYPO3 CVE-2026-125160 to its exploited list on November 30, with a December 14 due date. A failed upload could reveal where a form stores files, opening the way to cross-site scripting. TYPO3 fixed it on November 17 in 13.4.40 and 14.3.12 LTS and ELTS releases, and says to restrict the upload folder too.",
+      "category": "Policy",
+      "author": "Emilio Santos",
+      "date": "December 2, 2026",
+      "readTime": 5,
+      "image": "assets/images/office.jpg",
+      "body": "TYPO3 CMS CVE-2026-125160 TYPO3-CORE-SA-2026-029 Form Framework ext:form FileUpload ImageUpload information disclosure cross-site scripting XSS Content-Security-Policy nginx Apache fileadmin htaccess 13.4.40 14.3.12 ELTS 10.4.63 11.5.57 12.4.52 CISA KEV December 14 2026"
+    },
+    {
+      "slug": "realvnc-cve-2026-137738-udp-update",
+      "title": "Use RealVNC for remote access? Update it this week, before anyone exploits it.",
+      "dek": "RealVNC’s November 20 advisory fixes CVE-2026-137738, a pre-login flaw in UDP-based connections rated 9.8 that could let an attacker run code, as root on some platforms. Cloud-connected and manually configured direct connections are exposed. It is not known to be exploited. Server 7.19.1 and Viewer 8.6.2 fix it.",
+      "category": "Policy",
+      "author": "Emilio Santos",
+      "date": "December 2, 2026",
+      "readTime": 5,
+      "image": "assets/images/port.jpg",
+      "body": "RealVNC VNC Connect Server Viewer CVE-2026-137738 RVNC-2026-001 UDP remote code execution pre-authentication 7.19.1 8.6.2 Classic Viewer 7.18.3 On-Demand Assist 3.5.0 remote access"
+    },
+    {
       "slug": "sonicwall-sslvpn-saml-mfa-bypass-cve-2026-19868",
       "title": "SonicWall VPN with SAML sign-in? Check one version and one setting before Friday.",
       "dek": "CISA added SonicWall CVE-2026-19868 to its exploited list on November 6, with a November 20 due date. A valid password for an older sign-in method can skip single sign-on and the MFA it enforces. SonicWall fixed it in SonicOS 7.3.4-7013 and 8.2.3-8015 and published a workaround on November 9.",
