@@ -5,6 +5,11 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Netlify "Pretty URLs" rewrites every .html link in served pages to an extensionless URL,
+# and _redirects then 301s that URL back to the .html canonical. Keep the links as written.
+[build.processing.html]
+  pretty_urls = false
+
 [[plugins]]
   package = "netlify-plugin-submit-sitemap"
 

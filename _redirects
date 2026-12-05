@@ -4,6 +4,11 @@ https://www.circuits.fit/* https://circuits.fit/:splat 301!
 /home / 301!
 /guides/index.html /guides/ 301!
 /tools/index.html /tools/ 301!
+/services/index.html /services/ 301!
+/start/index.html /start/ 301!
+/topics/index.html /topics/ 301!
+/grok-bot-pack/index.html /grok-bot-pack/ 301!
+/services/ai-staff/index.html /services/ai-staff/ 301!
 /categories/guides /categories/guides.html 301!
 /categories/guides/ /categories/guides.html 301!
 /guides/_template.html /404.html 404!
@@ -76,6 +81,8 @@ https://www.circuits.fit/* https://circuits.fit/:splat 301!
 /categories/technology/ /categories/technology.html 301!
 /contact /contact.html 301!
 /contact/ /contact.html 301!
+/corrections /corrections.html 301!
+/corrections/ /corrections.html 301!
 /guides/ai-sbom-extra-questions /guides/ai-sbom-extra-questions.html 301!
 /guides/ai-sbom-extra-questions/ /guides/ai-sbom-extra-questions.html 301!
 /guides/ai-spend-vs-return /guides/ai-spend-vs-return.html 301!
