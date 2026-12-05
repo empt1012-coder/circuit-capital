@@ -218,7 +218,7 @@
     window.gtag("config", id);
   }
   if (localStorage.getItem("cc-cookie") === "accept") loadAnalytics();
-  const AFF_RE = /go\.(nordpass\.io|nordvpn\.net)\/|rsbrjk4ik\.com\/|idrive\.com\/.*circuitcap|idrivee2\.com\/partner\/|partner\.pcloud\.com\/r\/|malwarebytes/i;
+  const AFF_RE = /go\.(nordpass\.io|nordvpn\.net)\/|rsbrjk4ik\.com\/|idrive\.com\/.*circuitcap|idrivee2\.com\/partner\/|partner\.pcloud\.com\/r\/|prf\.hn\/click\/camref:|malwarebytes/i;
   function isAffiliate(a) {
     return a.hasAttribute("data-aff") || /(^|\s)sponsored(\s|$)/i.test(a.getAttribute("rel") || "") || AFF_RE.test(a.href);
   }

@@ -6,7 +6,7 @@
 - no unreplaced placeholder tokens (e.g. MALWAREBYTES_AFF_URL)
 """
 import re, sys, pathlib
-AFF = re.compile(r'go\.(nordpass\.io|nordvpn\.net)/|rsbrjk4ik\.com/|idrive\.com/(p=|idrive/signup\?.*p=circuitcap)|idrivee2\.com/partner/|partner\.pcloud\.com/r/', re.I)
+AFF = re.compile(r'go\.(nordpass\.io|nordvpn\.net)/|rsbrjk4ik\.com/|idrive\.com/(p=|idrive/signup\?.*p=circuitcap)|idrivee2\.com/partner/|partner\.pcloud\.com/r/|prf\.hn/click/camref:', re.I)
 PLACEHOLDER = re.compile(r'[A-Z]+_AFF_URL')
 bad = []
 for p in sorted(pathlib.Path('.').rglob('*.html')):
