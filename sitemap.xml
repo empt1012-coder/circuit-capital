@@ -410,11 +410,11 @@
   </url>
   <url>
     <loc>https://circuits.fit/services/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/start/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/services/quick-answer.html</loc>
@@ -442,7 +442,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/grok-bot-pack/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/services/ai-staff/</loc>
@@ -466,10 +466,30 @@
   </url>
   <url>
     <loc>https://circuits.fit/services/patch-watch-alert.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/first-30-minutes-security-incident.html</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/start/pack-updates.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/start/starter-toolkit.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/start/sample-patch-watch.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/services/insurance-renewal-pack.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/grok-bot-pack/thanks/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
