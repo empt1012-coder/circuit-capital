@@ -218,6 +218,16 @@
     window.gtag("config", id);
   }
   if (localStorage.getItem("cc-cookie") === "accept") loadAnalytics();
+  const AFF_RE = /go\.(nordpass\.io|nordvpn\.net)\/|rsbrjk4ik\.com\/|idrive\.com\/.*circuitcap|idrivee2\.com\/partner\/|partner\.pcloud\.com\/r\/|malwarebytes/i;
+  function isAffiliate(a) {
+    return a.hasAttribute("data-aff") || /(^|\s)sponsored(\s|$)/i.test(a.getAttribute("rel") || "") || AFF_RE.test(a.href);
+  }
+  function affProgram(a) {
+    const d = a.getAttribute("data-aff");
+    if (d) return d;
+    const h = a.href;
+    return /nordpass/i.test(h) ? "nordpass" : /nordvpn/i.test(h) ? "nordvpn" : /rsbrjk4ik/i.test(h) ? "roboform" : /idrivee2/i.test(h) ? "idrive_e2" : /from=c2c/i.test(h) ? "idrive_m365" : /idrive/i.test(h) ? "idrive" : /pcloud/i.test(h) ? "pcloud" : /malwarebytes/i.test(h) ? "malwarebytes" : "other";
+  }
   document.addEventListener("click", (e) => {
     if (typeof window.gtag !== "function") return;
     const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -225,10 +235,10 @@
     const href = a.getAttribute("href") || "";
     if (/^mailto:/i.test(href)) {
       window.gtag("event", "order_click", { link_url: href, transport_type: "beacon" });
-    } else if (/go\.(nordpass\.io|nordvpn\.net)\/|rsbrjk4ik\.com\/|idrive\.com\/.*circuitcap|idrivee2\.com\/partner\/|partner\.pcloud\.com\/r\//i.test(a.href)) {
+    } else if (isAffiliate(a)) {
       const h = a.href;
-      const partner = /nordpass/i.test(h) ? "nordpass" : /nordvpn/i.test(h) ? "nordvpn" : /rsbrjk4ik/i.test(h) ? "roboform" : /idrivee2/i.test(h) ? "idrive_e2" : /from=c2c/i.test(h) ? "idrive_m365" : /idrive/i.test(h) ? "idrive" : "pcloud";
-      window.gtag("event", "affiliate_click", { partner: partner, link_url: h, transport_type: "beacon" });
+      const partner = affProgram(a);
+      window.gtag("event", "affiliate_click", { partner: partner, program: partner, page: location.pathname, link_url: h, transport_type: "beacon" });
     } else if (a.closest(".partner") || /(^|\.)pointercreativeworks\.com$/i.test(a.hostname || "")) {
       window.gtag("event", "partner_click", { link_domain: a.hostname, link_url: a.href, transport_type: "beacon" });
     } else if (/beehiiv\.com\/products\//i.test(a.href)) {
