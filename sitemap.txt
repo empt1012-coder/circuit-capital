@@ -1,3 +1,7 @@
+https://circuits.fit/start/starter-toolkit.html
+https://circuits.fit/start/sample-patch-watch.html
+https://circuits.fit/start/pack-updates.html
+https://circuits.fit/services/insurance-renewal-pack.html
 https://circuits.fit/articles/rejetto-hfs-cve-2026-61500-kev.html
 https://circuits.fit/articles/typo3-cve-2026-125160-form-upload-kev.html
 https://circuits.fit/articles/realvnc-cve-2026-137738-udp-update.html
