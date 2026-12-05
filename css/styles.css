@@ -589,6 +589,11 @@ nav.nav {
   font-size: 14px;
   letter-spacing: 0.08em;
 }
+.author-box a {
+  display: inline-block;
+  padding: 0.7rem 0.2rem;
+  margin: -0.7rem -0.2rem;
+}
 .related {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

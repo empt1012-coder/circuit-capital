@@ -20,6 +20,10 @@ Set emails, domain, analytics, and ads in `js/config.js`. Leave `ads.provider` a
 
 Contact is a Netlify Form on the live site. The newsletter signup is off until there is more traffic. Desk: circuits50capital@circuits.fit.
 
+## Sitemaps
+
+Run `python3 scripts/build-sitemap.py` after adding or removing a page. It writes `sitemap-pages.xml`, `sitemap.xml` (same content), `sitemap.txt` and `sitemap-index.xml` from the HTML files, leaving out noindex pages, kits and non-canonical pages. `--check` reports whether the files are current. Submit `https://circuits.fit/sitemap-index.xml` in Search Console.
+
 ## IndexNow
 
 The IndexNow key file `fa0dbeb168f8be4d7b78c8a611a89d05.txt` lives at the publish root (served at https://circuits.fit/fa0dbeb168f8be4d7b78c8a611a89d05.txt). A Netlify build plugin pings https://api.indexnow.org/indexnow after a successful deploy, submitting new or lastmod-changed URLs from `sitemap.xml`. If the previous sitemap cannot be fetched, it submits the full list. A failed ping does not fail the deploy.

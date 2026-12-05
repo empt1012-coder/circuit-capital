@@ -444,3 +444,8 @@
 
 // Pause autoplay videos for users who prefer reduced motion
 (function(){var m=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');function a(){document.querySelectorAll('.cc-video video').forEach(function(v){if(m&&m.matches){v.removeAttribute('autoplay');v.pause();v.controls=true;}});}if(document.readyState!=='loading')a();else document.addEventListener('DOMContentLoaded',a);if(m&&m.addEventListener)m.addEventListener('change',a);})();
+
+// Give the Beehiiv signup iframe an accessible name (the embed script adds it without a title)
+(function(){function t(){document.querySelectorAll('iframe:not([title])').forEach(function(f){var s=f.getAttribute('src')||'';if(/beehiiv\.com/i.test(s))f.setAttribute('title','Weekly briefing signup form');});}
+function go(){t();if(window.MutationObserver){var o=new MutationObserver(t);o.observe(document.body,{childList:true,subtree:true});setTimeout(function(){o.disconnect();},15000);}}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();
