@@ -11,7 +11,7 @@
       "path": "tools/agent-access-limit.html",
       "kind": "Tool",
       "title": "AI agent access limit sheet (allow/deny template)",
-      "dek": "Free AI agent access template: list what an agent may read, write, call and spend, who owns it, and flag when it inherits a person’s access. Based on Gartner’s 54% finding. Worked example.",
+      "dek": "Free AI agent access template: list what an agent may read, write, call and spend, who owns it, and flag when it inherits a person\u2019s access. Based on Gartner\u2019s 54% finding. Worked example.",
       "body": "free download template checklist CSV Excel XLSX PDF"
     },
     {
@@ -46,7 +46,7 @@
       "path": "tools/sbom-request-pack.html",
       "kind": "Tool",
       "title": "SBOM request template for vendors, SaaS and AI software",
-      "dek": "Free SBOM request template: write a vendor email asking for SBOM fields under CISA’s 2026 minimum elements, including SaaS and AI, then track which fields came back. Worked example included.",
+      "dek": "Free SBOM request template: write a vendor email asking for SBOM fields under CISA\u2019s 2026 minimum elements, including SaaS and AI, then track which fields came back. Worked example included.",
       "body": "free download template checklist CSV Excel XLSX PDF"
     },
     {
@@ -67,7 +67,7 @@
       "path": "tools/vendor-claim-checker.html",
       "kind": "Tool",
       "title": "Vendor claim checker for AI speed and cost claims",
-      "dek": "Free vendor claim checker: turn an “up to 8x faster” or “40% cheaper” claim into whose number it is, what was not measured, your bill at your volume, and three questions for the call.",
+      "dek": "Free vendor claim checker: turn an \u201cup to 8x faster\u201d or \u201c40% cheaper\u201d claim into whose number it is, what was not measured, your bill at your volume, and three questions for the call.",
       "body": "free download template checklist CSV Excel XLSX PDF"
     },
     {
@@ -181,6 +181,41 @@
       "title": "Free Grok Bot prompt pack for small IT, security and finance teams",
       "dek": "Six ready-to-paste report-only Grok Bot routine setups: renewal watch, CISA KEV digest, SaaS spend report, vendor security watch, expiry watch and inbox triage.",
       "body": "free download grok bot prompt pack routines kev renewal spend certificate domain inbox"
+    },
+    {
+      "path": "start/pack-updates.html",
+      "kind": "Guide",
+      "title": "Renewal & Risk Operator Pack updates",
+      "dek": "How the $29 pack is kept current: what triggers an update, the dated changelog, and how buyers get the current files at no charge.",
+      "body": "operator pack changelog updates renewal scorecard risk exception register kept current"
+    },
+    {
+      "path": "start/starter-toolkit.html",
+      "kind": "Guide",
+      "title": "Starter toolkit for renewals and risk exceptions",
+      "dek": "Free starter toolkit: the risk exception register, the software renewal scorecard, and a sample Patch Watch issue, sent when you join the weekly briefing.",
+      "body": "free starter toolkit exception register renewal scorecard sample patch watch signup"
+    },
+    {
+      "path": "start/sample-patch-watch.html",
+      "kind": "Guide",
+      "title": "Sample Patch Watch issue, week of November 10, 2026",
+      "dek": "A sample Patch Watch Alert from the week of November 10, 2026, so you can see the format. It is a past week, not a live alert.",
+      "body": "sample patch watch alert kev chrome microsoft november 2026"
+    },
+    {
+      "path": "services/insurance-renewal-pack.html",
+      "kind": "Service",
+      "title": "Insurance Renewal Evidence Pack",
+      "dek": "A $249 pack of the written policies, incident plan and questionnaire draft many insurers ask for at renewal. Built from existing Circuit & Capital services.",
+      "body": "services insurance renewal evidence pack security policy incident response questionnaire"
+    },
+    {
+      "path": "grok-bot-pack/thanks/",
+      "kind": "Guide",
+      "title": "Your starter toolkit and prompt pack",
+      "dek": "Download page for the free starter toolkit and Grok Bot prompt pack after newsletter signup.",
+      "body": "free download starter toolkit prompt pack thanks register scorecard sample patch watch"
     }
   ]
 }
