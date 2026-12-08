@@ -568,6 +568,15 @@ nav.nav {
   font-size: 0.95em;
   margin-top: 1.5rem;
 }
+.prose .forward-line {
+  font-size: 0.95em;
+  font-style: italic;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+.prose .forward-line + .follow-line {
+  margin-top: 0.4rem;
+}
 
 .author-box {
   display: grid;

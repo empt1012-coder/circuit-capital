@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>December 2026 Patch Tuesday: what to patch first</title>
+  <meta name="description" content="December 2026 Patch Tuesday for small IT teams: 1,329 CVEs, the exploited Exchange flaw with no fix, .NET CVE-2026-142748, KB numbers and CISA due dates Dec 9 to 17.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" as="style">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <link rel="canonical" href="https://circuits.fit/articles/december-2026-patch-tuesday-small-it-teams.html">
+  <link rel="alternate" type="application/rss+xml" title="Circuit &amp; Capital" href="https://circuits.fit/feed.xml">
+  <meta property="og:title" content="December 2026 Patch Tuesday: what a small IT team should patch first">
+  <meta property="og:description" content="1,329 Microsoft CVEs. Exchange first (mitigation, no fix yet), then .NET Framework, Windows, Office, Entra Connect and SQL Server, plus the CISA due dates December 9 to 17.">
+  <meta property="og:url" content="https://circuits.fit/articles/december-2026-patch-tuesday-small-it-teams.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Circuit &amp; Capital">
+  <meta property="og:image" content="https://circuits.fit/assets/images/datacenter.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="December 2026 Patch Tuesday: what a small IT team should patch first">
+  <meta name="twitter:description" content="1,329 Microsoft CVEs. Exchange first (mitigation, no fix yet), then .NET Framework, Windows, Office, Entra Connect and SQL Server, plus the CISA due dates December 9 to 17.">
+  <meta name="twitter:image" content="https://circuits.fit/assets/images/datacenter.jpg">
+  <meta property="article:published_time" content="2026-12-08">
+    <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "December 2026 Patch Tuesday: what a small IT team should patch first", "description": "Microsoft’s December 8 release covers 1,329 CVEs. Two are exploited: an Exchange flaw that still has no fix, and an Azure API Management flaw. A .NET Framework bug scores 9.8. Here is the order to patch in, the update numbers to look for, and the CISA deadlines in the same week.", "image": ["https://circuits.fit/assets/images/datacenter.jpg"], "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Emilio Santos", "url": "https://circuits.fit/about.html"}, "publisher": {"@type": "Organization", "name": "Circuit & Capital", "logo": {"@type": "ImageObject", "url": "https://circuits.fit/assets/apple-touch-icon.png", "width": 1024, "height": 1024}}, "mainEntityOfPage": "https://circuits.fit/articles/december-2026-patch-tuesday-small-it-teams.html", "articleSection": "Policy"}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-3634982565972955">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3634982565972955" crossorigin="anonymous"></script>
+</head>
+<body data-base=".." data-page="policy">
+  <div id="site-header">
+      <a class="skip" href="#main">Skip to content</a>
+      <div class="topbar">
+        <div class="wrap">
+          <div>Sourced briefing · Est. 2026</div>
+          <div class="topbar__links">
+            <a href="../about.html">About</a>
+            <a class="hide-sm" href="../services/">Services</a>
+            <a href="../advertise.html">Advertise</a>
+            <a class="hide-sm" href="../contact.html">Contact</a>
+          </div>
+        </div>
+      </div>
+      <header class="masthead">
+        <div class="wrap masthead__row">
+          <div class="masthead__date" id="masthead-date"></div>
+          <a class="brand" href="../">
+            <svg class="brand__mark" viewBox="0 0 64 64" role="img" aria-label="Circuit and Capital">
+              <rect width="64" height="64" fill="#f4efe6"/>
+              <path fill="#c45c26" d="M12 48V14h9v26h13v8H12z"/>
+              <path class="trace" fill="none" stroke="#9a4318" stroke-width="1.6" stroke-linecap="square" d="M16 20h8v5H20v5h7"/>
+              <circle class="node" cx="24" cy="20" r="1.6" fill="#f4efe6"/>
+              <circle class="node node-2" cx="27" cy="30" r="1.6" fill="#f4efe6"/>
+              <path fill="#12151a" d="M36 18h16v2.6H39v4.4h12v2.6H39v4.4h14v2.6H36z"/>
+            </svg>
+            <span>
+              <div class="brand__name">Circuit <span>&amp;</span> Capital</div>
+              <div class="brand__tag">Sourced business and technology briefing</div>
+              
+            </span>
+          </a>
+          <div class="masthead__actions">
+            <button class="btn btn--icon" type="button" data-toggle-search aria-label="Search">Search</button>
+            <button class="menu-toggle" type="button" data-toggle-nav aria-label="Open menu" aria-expanded="false">☰</button>
+          </div>
+        </div>
+        <nav class="nav" id="site-nav">
+          <ul class="wrap"><li><a href="../">Home</a></li><li><a href="../briefing.html">Briefing</a></li><li><a href="../guides/">Guides</a></li><li><a href="../tools/">Tools</a></li><li><a href="../topics/">Topics</a></li><li><a href="../categories/markets.html">Markets</a></li><li><a href="../categories/technology.html">Technology</a></li><li><a class="is-active" href="../categories/policy.html">Policy</a></li><li><a href="../about.html">About</a></li></ul>
+        </nav>
+        <div class="search-bar" id="search-bar">
+          <form class="wrap" action="../search.html" method="get">
+            <input type="search" name="q" placeholder="Search briefings…" aria-label="Search">
+            <button class="btn btn--copper" type="submit">Go</button>
+          </form>
+        </div>
+      </header>
+    </div>
+  <main id="main">
+    <header class="article-hero wrap">
+      <div class="kicker">Policy</div>
+      <h1>December 2026 Patch Tuesday: what a small IT team should patch first</h1>
+      <p class="dek">Microsoft’s December 8 release covers 1,329 CVEs. Two are exploited: an Exchange flaw that still has no fix, and an Azure API Management flaw. A .NET Framework bug scores 9.8. Here is the order to patch in, the update numbers to look for, and the CISA deadlines in the same week.</p>
+      <div class="byline-row">
+        <span>Edited by <strong>Emilio Santos</strong></span>
+        <span><time datetime="2026-12-08">December 8, 2026</time></span>
+        <span>6 min read</span>
+      </div>
+    </header>
+    <figure class="article-cover wrap">
+      <picture><source srcset="../assets/images/datacenter.webp" type="image/webp"><img src="../assets/images/datacenter.jpg" alt="Rows of equipment in a data center" width="1280" height="720" decoding="async"></picture>
+      <figcaption>Most of December is routine. The exceptions need an owner. Photo: Circuit &amp; Capital</figcaption>
+    </figure>
+    <div class="wrap article-layout">
+      <article class="prose">
+        <p class="lead-graf">Microsoft’s December 2026 security release came out on Tuesday, December 8. Its release notes count 1,329 Microsoft CVEs. For a small IT team, almost all of that is handled by letting Windows and Office update as usual. A handful of items need a person to act this week, and the most urgent one, an Exchange flaw already under attack, has no patch at all.</p>
+        <p>This is our priority list for firms without a security team: what to do first, which update numbers to look for, and the CISA deadlines that fall in the same week.</p>
+        <h2>The numbers</h2>
+        <p>Microsoft’s release note breaks the 1,329 CVEs down by product family: Windows 811, Office 220, SQL Server 104, Developer Tools 78, SharePoint Server 43, Other 41, Exchange Server 16, Azure 13, Defender 2 and Office 2016 1. A big number does not mean a dangerous month by itself. It reflects how many products and versions Microsoft now tracks. The useful question is which entries are exploited, publicly known, or Critical in something you run.</p>
+        <p>Microsoft’s notable list has five entries. Two are marked “Exploitation Detected”: Exchange Server CVE-2026-145693 and Azure API Management CVE-2026-139934. Two are marked “Publicly Known”: Windows Narrator CVE-2026-135312 and Microsoft Entra Connect CVE-2026-20961. One is flagged for its score: .NET Framework CVE-2026-142748, Critical, CVSS 9.8.</p>
+        <h2>Patch in this order</h2>
+        <ol>
+          <li><strong>Exchange Server, if you run it yourself.</strong> CVE-2026-145693 lets an emailed message run script in Outlook on the web. It was disclosed December 6, it is on CISA’s exploited list with a December 10 due date, and December’s update does not fix it. Apply Microsoft’s mitigation and confirm it with the Health Checker. Then install the Exchange update KB5133455 anyway: it fixes 16 Exchange CVEs, including two Critical remote code execution bugs scored 9.8, CVE-2026-118158 and CVE-2026-132575. Full steps are in our <a href="exchange-cve-2026-145693-no-patch-mitigation.html">Exchange briefing</a>. Exchange Online customers are not affected.</li>
+          <li><strong>.NET Framework.</strong> CVE-2026-142748 is a Critical remote code execution flaw scored 9.8. Microsoft does not report it as exploited or public. The fixes ship as separate .NET Framework updates for each Windows version, so check that servers running line-of-business apps actually received them; they are easy to miss on machines where updates are approved by hand.</li>
+          <li><strong>Windows itself.</strong> The main cumulative updates are KB5135566 for Windows 11 24H2, 25H2 and 26H2 (KB5135659 for hotpatch devices), KB5134635 for Windows Server 2025 (KB5134633 hotpatch) and KB5133464 for Windows Server 2022. The publicly known Narrator flaw, CVE-2026-135312, is fixed in these. Microsoft rates it Important, 6.8.</li>
+          <li><strong>Office and Microsoft 365 Apps.</strong> Two Critical document flaws are worth a nudge: Excel CVE-2026-122940 (8.8) and Visio CVE-2026-122804 (7.8). Microsoft 365 Apps update through their own channel, so check the version on a sample PC rather than assuming. Office LTSC 2021 and 2024 are also listed.</li>
+          <li><strong>Entra Connect.</strong> If you sync an on-premises Active Directory to Microsoft 365, the sync server runs Entra Connect. CVE-2026-20961 is publicly known, Important, 7.2. It is fixed by updating Entra Connect per Microsoft’s release notes, not by Windows Update, so it needs a person to do it.</li>
+          <li><strong>SQL Server.</strong> KB5133578 for SQL Server 2022 and KB5133577 for SQL Server 2025. Schedule these with whoever owns the application on top.</li>
+        </ol>
+        <p>Azure API Management CVE-2026-139934 is a cloud service flaw, so there is no update to install on your own machines. CISA’s listing, due December 7, still asks customers using the Classic tiers to rotate affected credentials and secrets and review activity. If a developer or vendor set up APIM for you, ask whether that was done.</p>
+        <h2>Read the known issues first</h2>
+        <p>Microsoft’s release note lists known issues for seven of this month’s updates: the Windows 11 and hotpatch updates, both Windows Server 2025 updates, Windows Server 2022, and both SQL Server updates. That does not mean skip them. It means read the linked KB article before pushing the update to every machine, and patch a few test PCs or one server first. For a small office that can be as simple as updating the IT lead’s laptop on Tuesday night and everyone else on Wednesday.</p>
+        <h2>The same week on CISA’s calendar</h2>
+        <p>CISA’s Known Exploited Vulnerabilities catalog, version 2026.12.08, has these due dates around Patch Tuesday:</p>
+        <ul>
+          <li><strong>December 9:</strong> Danfoss AK-SM 800A Series (CVE-2025-41450) and Mitel MiCollab (CVE-2026-133311).</li>
+          <li><strong>December 10:</strong> Exchange Server CVE-2026-145693, above.</li>
+          <li><strong>December 14:</strong> TYPO3 CMS CVE-2026-125160. See our <a href="typo3-cve-2026-125160-form-upload-kev.html">TYPO3 briefing</a>.</li>
+          <li><strong>December 17:</strong> Acronis Backup plugin for cPanel &amp; WHM and extension for Plesk, CVE-2026-87887.</li>
+        </ul>
+        <p>Those dates bind federal civilian agencies. Private firms are not bound by them, but insurers and auditors increasingly treat them as the benchmark.</p>
+        <h2>What it means for CFOs and CISOs</h2>
+        <p>Most of December is routine if automatic updates are working. The cost sits in the exceptions: the Exchange server that cannot be patched, the sync server nobody owns, the SQL box that waits for a vendor. Each of those is a decision someone should make on purpose, with a date. A month like this is a good time to check that every server has a named owner and that your provider reports update status in writing, not just “all good.”</p>
+        <p>If you are still paying to keep Exchange 2016 or 2019 running, this month adds to the case for moving. Microsoft says those versions are permanently vulnerable to the Exchange flaw.</p>
+        <h2>What to do this week</h2>
+        <ol>
+          <li>Confirm the Exchange mitigation by December 10, if you run Exchange yourself.</li>
+          <li>Ask your provider for a short written report by Friday: Windows, .NET, Office, SQL and Entra Connect, patched or not, and why not.</li>
+          <li>Record anything that cannot be patched in our free <a href="../tools/risk-exception-register.html">risk exception register</a>, with an owner and an expiry date.</li>
+          <li>Check the Danfoss, Mitel, TYPO3 and Acronis items against what your firm and your hosting provider run.</li>
+        </ol>
+        <h2>What to watch next</h2>
+        <ul>
+          <li><strong>The Exchange fix.</strong> Microsoft says an update for Exchange SE will be announced. Expect it outside the normal Patch Tuesday cycle.</li>
+          <li><strong>Revisions.</strong> Microsoft often re-releases or re-scores entries in the days after Patch Tuesday. The Security Update Guide shows each change.</li>
+          <li><strong>New KEV entries.</strong> If any December CVE is reported as exploited, CISA may add it with a short due date.</li>
+          <li><strong>January 12, 2027.</strong> The next Patch Tuesday is the second Tuesday of January.</li>
+        </ul>
+        <p>Want this every week without reading release notes? The $9-a-month <a href="../services/patch-watch-alert.html">Patch Watch Alert</a> is a short email listing the fixes that matter for small teams and the CISA due dates, with what to patch first.</p>
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec" rel="noopener">Microsoft, December 2026 Security Updates release notes</a>, released December 8, 2026, read December 8 (1,329 CVEs, product breakdown, notable CVEs, KB numbers with known issues)</li>
+          <li>Microsoft Security Update Guide entries, read December 8, 2026: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" rel="noopener">CVE-2026-145693</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" rel="noopener">CVE-2026-142748</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135312" rel="noopener">CVE-2026-135312</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20961" rel="noopener">CVE-2026-20961</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158" rel="noopener">CVE-2026-118158</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132575" rel="noopener">CVE-2026-132575</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122940" rel="noopener">CVE-2026-122940</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122804" rel="noopener">CVE-2026-122804</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" rel="noopener">CVE-2026-139934</a> (severity, scores, exploitation status, affected products and KBs)</li>
+          <li><a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" rel="noopener">Microsoft Exchange Team, CVE-2026-145693 mitigation post</a>, updated December 8, 2026</li>
+          <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, catalog version 2026.12.08, checked December 8, 2026 (due dates December 9 to 17)</li>
+        </ul>
+        <p>Related: <a href="exchange-cve-2026-145693-no-patch-mitigation.html">Exchange CVE-2026-145693: no patch yet</a>, <a href="kev-patch-tuesday-calendar-nov-10-13.html">November’s patch calendar</a> and <a href="../topics/security-vulnerabilities.html">Security and vulnerabilities</a>.</p>
+        <section class="related-tools" aria-labelledby="related-tools-heading">
+          <h2 id="related-tools-heading">Related free tools</h2>
+          <ul>
+          <li><a href="../tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+          </ul>
+          <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+        </section>
+
+        <p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>
+        <p class="follow-line">Follow Circuit &amp; Capital on <a href="https://bsky.app/profile/circuits.fit" rel="noopener">Bluesky</a>, <a href="https://www.facebook.com/circuitandcapital" rel="noopener">Facebook</a> and <a href="https://x.com/circuitsfit" rel="noopener">X (@circuitsfit)</a> for new briefings.</p>
+        <div class="author-box">
+          <div class="avatar">ES</div>
+          <div>
+            <strong>Emilio Santos</strong> edits Circuit &amp; Capital. How we source and correct pieces: <a href="../editorial.html">editorial standards</a>.
+            <div class="meta"><a href="mailto:circuits50capital@circuits.fit">circuits50capital@circuits.fit</a></div>
+          </div>
+        </div>
+        <section class="newsletter" aria-labelledby="newsletter-heading">
+          <h2 id="newsletter-heading">Get the weekly Circuit &amp; Capital briefing</h2>
+          <p>One email a week with the latest articles and tools. Unsubscribe at any time.</p>
+          <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="d0ebd95b-cec8-4f1a-b043-2c8b7c8087b9"></script>
+          <p><a class="btn btn--ink" href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe" rel="noopener">Subscribe free</a></p>
+        </section>
+      </article>
+      <aside class="sidebar">
+        <aside class="ad-slot ad-slot--rect" data-slot="sidebar" aria-label="Advertisement">
+          <span class="ad-slot__label">Advertisement</span>
+          <div class="ad-slot__box"></div>
+        </aside>
+        <div class="section-head"><h2>Related</h2></div>
+        <div class="popular">
+          <ol>
+            <li><a href="exchange-cve-2026-145693-no-patch-mitigation.html">Exchange: no patch yet, due Dec 10</a></li>
+            <li><a href="typo3-cve-2026-125160-form-upload-kev.html">TYPO3, due Dec 14</a></li>
+            <li><a href="../services/patch-watch-alert.html">Patch Watch Alert, $9 a month</a></li>
+            <li><a href="../tools/risk-exception-register.html">Risk exception register</a></li>
+            <li><a href="../topics/security-vulnerabilities.html">Security and vulnerabilities hub</a></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <div id="site-footer">
+      <footer class="site-foot">
+        <div class="wrap foot-grid">
+          <div>
+            <h3>Circuit &amp; Capital</h3>
+            <p>Sourced briefings and operator guides on AI spend, agents, chips, cyber, and policy. Edited by Emilio Santos.</p>
+          </div>
+          <div>
+            <h3>Sections</h3>
+            <ul>
+              <li><a href="../">Home</a></li>
+              <li><a href="../briefing.html">Briefing</a></li>
+              <li><a href="../guides/">Guides</a></li>
+              <li><a href="../tools/">Tools</a></li><li><a href="../topics/">Topics</a></li>
+              <li><a href="../categories/markets.html">Markets</a></li>
+              <li><a href="../categories/technology.html">Technology</a></li>
+              <li><a href="../categories/policy.html">Policy</a></li>
+              <li><a href="../about.html">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Advertising</h3>
+            <ul>
+              <li><a href="../advertise.html">Advertise</a></li>
+              <li><a href="../advertise.html#specs">Ad specs</a></li>
+              <li><a href="../about.html">Masthead</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="../editorial.html">Editorial standards</a></li>
+              <li><a href="../corrections.html">Corrections</a></li>
+              <li><a href="../privacy.html">Privacy</a></li>
+              <li><a href="../terms.html">Terms</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Follow</h3>
+            <ul>
+              <li><a href="https://www.facebook.com/circuitandcapital" rel="noopener">Facebook</a></li>
+              <li><a href="https://bsky.app/profile/circuits.fit" rel="noopener">Bluesky</a></li>
+              <li><a href="https://medium.com/@circuitsfit" rel="noopener">Medium</a></li>
+              <li><a href="https://dev.to/circuitsfit" rel="noopener">dev.to</a></li>
+              <li><a href="https://circuitsfit.hashnode.dev" rel="noopener">Hashnode</a></li>
+              <li><a href="https://x.com/circuitsfit" rel="noopener">X</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="wrap foot-bottom">
+          <div>© 2026 Circuit &amp; Capital. All rights reserved.</div>
+          <div>Circuit &amp; Capital is a business and technology publication. It is not a fitness brand.</div>
+        </div>
+      </footer>
+      <div class="ad-sticky" aria-label="Advertisement">
+        <button type="button" data-close-sticky aria-label="Close ad">×</button>
+        <div class="ad-slot" data-slot="mobileSticky" data-ad-slot="">
+          <span class="ad-slot__label">Advertisement</span>
+          <div class="ad-slot__box"></div>
+        </div>
+      </div>
+      <div class="cookie" id="cookie">
+        <p>We use a cookie to remember this choice. Accept may load analytics. Necessary only does not. This banner does not record the ad choice. See our <a href="../privacy.html">privacy policy</a>.</p>
+        <div class="cookie__row">
+          <button class="btn btn--copper" type="button" data-cookie="accept">Accept</button>
+          <button class="btn btn--ghost" type="button" data-cookie="reject" style="border-color:#5a6570">Necessary only</button>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/ads.js"></script>
+</body>
+</html>
