@@ -1,3 +1,9 @@
+https://circuits.fit/services/wisp-check.html
+https://circuits.fit/guides/ptin-line-11-wisp-checklist.html
+https://circuits.fit/articles/pingidm-cve-2026-80325-80326-kev.html
+https://circuits.fit/articles/openai-gpt-5-o3-shutdown-december-11.html
+https://circuits.fit/articles/exchange-cve-2026-145693-no-patch-mitigation.html
+https://circuits.fit/articles/december-2026-patch-tuesday-small-it-teams.html
 https://circuits.fit/articles/rejetto-hfs-cve-2026-61500-kev.html
 https://circuits.fit/articles/typo3-cve-2026-125160-form-upload-kev.html
 https://circuits.fit/articles/realvnc-cve-2026-137738-udp-update.html

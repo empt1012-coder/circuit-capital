@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAI shuts down gpt-5, gpt-5-mini and o3 on Dec 11</title>
+  <meta name="description" content="OpenAI shuts down gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro in the API on December 11, 2026. Replacements, what they cost, and what to search for.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" as="style">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <link rel="canonical" href="https://circuits.fit/articles/openai-gpt-5-o3-shutdown-december-11.html">
+  <link rel="alternate" type="application/rss+xml" title="Circuit &amp; Capital" href="https://circuits.fit/feed.xml">
+  <meta property="og:title" content="OpenAI shuts down gpt-5, gpt-5-mini and o3 on Friday. Check what calls them, and what the switch costs.">
+  <meta property="og:description" content="Six OpenAI API model families stop answering on December 11. The named replacements are priced differently: gpt-5-mini to gpt-6.1-terra roughly triples the bill at list prices.">
+  <meta property="og:url" content="https://circuits.fit/articles/openai-gpt-5-o3-shutdown-december-11.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Circuit &amp; Capital">
+  <meta property="og:image" content="https://circuits.fit/assets/images/chips.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenAI shuts down gpt-5, gpt-5-mini and o3 on Friday. Check what calls them, and what the switch costs.">
+  <meta name="twitter:description" content="Six OpenAI API model families stop answering on December 11. The named replacements are priced differently: gpt-5-mini to gpt-6.1-terra roughly triples the bill at list prices.">
+  <meta name="twitter:image" content="https://circuits.fit/assets/images/chips.jpg">
+  <meta property="article:published_time" content="2026-12-08">
+    <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenAI shuts down gpt-5, gpt-5-mini and o3 on Friday. Find what calls them, and price the switch.", "description": "On December 11, 2026, OpenAI’s API stops serving gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro. Anything still calling them breaks. The named replacements cost more at list price: moving a gpt-5-mini job to gpt-6.1-terra roughly triples it. What to search for and how to choose.", "image": ["https://circuits.fit/assets/images/chips.jpg"], "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Emilio Santos", "url": "https://circuits.fit/about.html"}, "publisher": {"@type": "Organization", "name": "Circuit & Capital", "logo": {"@type": "ImageObject", "url": "https://circuits.fit/assets/apple-touch-icon.png", "width": 1024, "height": 1024}}, "mainEntityOfPage": "https://circuits.fit/articles/openai-gpt-5-o3-shutdown-december-11.html", "articleSection": "Technology"}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-3634982565972955">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3634982565972955" crossorigin="anonymous"></script>
+</head>
+<body data-base=".." data-page="technology">
+  <div id="site-header">
+      <a class="skip" href="#main">Skip to content</a>
+      <div class="topbar">
+        <div class="wrap">
+          <div>Sourced briefing · Est. 2026</div>
+          <div class="topbar__links">
+            <a href="../about.html">About</a>
+            <a class="hide-sm" href="../services/">Services</a>
+            <a href="../advertise.html">Advertise</a>
+            <a class="hide-sm" href="../contact.html">Contact</a>
+          </div>
+        </div>
+      </div>
+      <header class="masthead">
+        <div class="wrap masthead__row">
+          <div class="masthead__date" id="masthead-date"></div>
+          <a class="brand" href="../">
+            <svg class="brand__mark" viewBox="0 0 64 64" role="img" aria-label="Circuit and Capital">
+              <rect width="64" height="64" fill="#f4efe6"/>
+              <path fill="#c45c26" d="M12 48V14h9v26h13v8H12z"/>
+              <path class="trace" fill="none" stroke="#9a4318" stroke-width="1.6" stroke-linecap="square" d="M16 20h8v5H20v5h7"/>
+              <circle class="node" cx="24" cy="20" r="1.6" fill="#f4efe6"/>
+              <circle class="node node-2" cx="27" cy="30" r="1.6" fill="#f4efe6"/>
+              <path fill="#12151a" d="M36 18h16v2.6H39v4.4h12v2.6H39v4.4h14v2.6H36z"/>
+            </svg>
+            <span>
+              <div class="brand__name">Circuit <span>&amp;</span> Capital</div>
+              <div class="brand__tag">Sourced business and technology briefing</div>
+              
+            </span>
+          </a>
+          <div class="masthead__actions">
+            <button class="btn btn--icon" type="button" data-toggle-search aria-label="Search">Search</button>
+            <button class="menu-toggle" type="button" data-toggle-nav aria-label="Open menu" aria-expanded="false">☰</button>
+          </div>
+        </div>
+        <nav class="nav" id="site-nav">
+          <ul class="wrap"><li><a href="../">Home</a></li><li><a href="../briefing.html">Briefing</a></li><li><a href="../guides/">Guides</a></li><li><a href="../tools/">Tools</a></li><li><a href="../topics/">Topics</a></li><li><a href="../categories/markets.html">Markets</a></li><li><a class="is-active" href="../categories/technology.html">Technology</a></li><li><a href="../categories/policy.html">Policy</a></li><li><a href="../about.html">About</a></li></ul>
+        </nav>
+        <div class="search-bar" id="search-bar">
+          <form class="wrap" action="../search.html" method="get">
+            <input type="search" name="q" placeholder="Search briefings…" aria-label="Search">
+            <button class="btn btn--copper" type="submit">Go</button>
+          </form>
+        </div>
+      </header>
+    </div>
+  <main id="main">
+    <header class="article-hero wrap">
+      <div class="kicker">Technology</div>
+      <h1>OpenAI shuts down gpt-5, gpt-5-mini and o3 on Friday. Find what calls them, and price the switch.</h1>
+      <p class="dek">On December 11, 2026, OpenAI’s API stops serving gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro. Anything still calling them breaks. The named replacements cost more at list price: moving a gpt-5-mini job to gpt-6.1-terra roughly triples it. What to search for and how to choose.</p>
+      <div class="byline-row">
+        <span>Edited by <strong>Emilio Santos</strong></span>
+        <span><time datetime="2026-12-08">December 8, 2026</time></span>
+        <span>6 min read</span>
+      </div>
+    </header>
+    <figure class="article-cover wrap">
+      <picture><source srcset="../assets/images/chips.webp" type="image/webp"><img src="../assets/images/chips.jpg" alt="Close view of processor packages" width="1280" height="720" decoding="async"></picture>
+      <figcaption>A model retirement is a vendor lifecycle date, like a renewal. Photo: Circuit &amp; Capital</figcaption>
+    </figure>
+    <div class="wrap article-layout">
+      <article class="prose">
+        <p class="lead-graf">On Friday, December 11, 2026, OpenAI shuts down six model families in its API: gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro. After that date, OpenAI’s documentation says a shut-down model “no longer accepts requests through the standard API.” Any tool, script or automation still calling those names stops getting answers.</p>
+        <p>OpenAI gave notice on June 11, so six months of warning have passed. In a small firm, the risk is rarely the developer who read the notice. It is the Zapier step, the spreadsheet add-on or the help-desk plug-in someone set up last year with “gpt-5-mini” typed into a settings box, and the bill that changes when the replacement is picked.</p>
+        <h2>What is shutting down, and the named replacements</h2>
+        <p>From OpenAI’s deprecations page, read December 8:</p>
+        <ul>
+          <li><strong>gpt-5</strong> (and the snapshot gpt-5-2025-08-07): replacement <strong>gpt-6.2-sol</strong>.</li>
+          <li><strong>gpt-5-mini</strong> (gpt-5-mini-2025-08-07): replacement <strong>gpt-6.1-terra</strong>.</li>
+          <li><strong>gpt-5-nano</strong> (gpt-5-nano-2025-08-07): replacement <strong>gpt-6-luna</strong>.</li>
+          <li><strong>gpt-5-pro</strong> (gpt-5-pro-2025-10-06): replacement gpt-6.2-sol with <code>reasoning.mode: pro</code> in the Responses API.</li>
+          <li><strong>o3</strong> (o3-2025-04-16): replacement gpt-6.2-sol.</li>
+          <li><strong>o3-pro</strong> (o3-pro-2025-06-10): replacement gpt-6.2-sol with <code>reasoning.mode: pro</code> in the Responses API.</li>
+        </ul>
+        <p>Both the short name and the dated snapshot name stop working, so search for both.</p>
+        <h2>What the switch costs</h2>
+        <p>The replacements are not priced the same as the models they replace. OpenAI’s API pricing page, read December 8, lists these standard rates per million tokens (short-context rates for the new models):</p>
+        <ul>
+          <li><strong>gpt-5-mini</strong> $0.25 input, $2.00 output. <strong>gpt-6.1-terra</strong> $1.00 input, $5.00 output.</li>
+          <li><strong>gpt-5-nano</strong> $0.05 input, $0.40 output. <strong>gpt-6-luna</strong> $0.10 input, $0.50 output.</li>
+          <li><strong>gpt-5</strong> $1.25 input, $10.00 output. <strong>o3</strong> $2.00 input, $8.00 output. <strong>gpt-6.2-sol</strong> $2.00 input, $10.00 output.</li>
+        </ul>
+        <p>A worked example makes the gap concrete. Take a workflow that sends 10 million input tokens and gets back 2 million output tokens a month. On gpt-5-mini that is $2.50 plus $4.00, or <strong>$6.50</strong>. The same volume on gpt-6.1-terra is $10.00 plus $10.00, or <strong>$20.00</strong>, about three times as much. On gpt-5-nano it is $1.30; on gpt-6-luna, $2.00. On gpt-5 it is $32.50; on gpt-6.2-sol, $40.00. These are list prices for the standard tier. OpenAI’s batch and flex tiers are cheaper and its fast tiers cost more, and your real token counts will differ.</p>
+        <p>The mini line is the one to watch. Small firms tend to pick the cheapest capable model for high-volume jobs such as tagging tickets, summarizing email or cleaning data. Moving those jobs to the named replacement can roughly triple the bill. Moving them one tier down, to gpt-6-luna, may cost less than today, if the quality holds. That is a test to run, not an assumption to make.</p>
+        <p>We did not find a published price for gpt-6.2-sol’s pro reasoning mode on the pricing page we read. If you use gpt-5-pro or o3-pro, ask OpenAI or check your usage dashboard after a small test before you switch a production job.</p>
+        <h2>Why a quiet failure is the bigger risk</h2>
+        <p>When a model is shut down, a well-built integration throws an error and someone gets an alert. Many small automations are not well built. A Zapier or Make step may simply stop, a spreadsheet formula may show a blank cell, and a support bot may fall back to a canned reply. Nobody notices until the backlog does. That is why the search below matters more than the replacement choice: you cannot switch what you have not found. Once you find a model name in a tool, write down who set it up, what it does and what it would cost if it stopped for a week. That list is also the start of an AI inventory, which most firms do not yet have.</p>
+        <h2>What it means for CFOs and operators</h2>
+        <p>This is a vendor lifecycle event with a hard date, the same kind of thing as a software renewal. It has two costs. The first is an outage: a workflow that silently stops on Friday, and nobody notices until a customer asks why their ticket was never answered. The second is a price change that arrives without a purchase order, because the replacement model is billed at its own rate on the same API key.</p>
+        <p>There is also a vendor question. Many SaaS tools use OpenAI models under the hood and let customers pick the model. If a vendor’s product breaks on Friday, that is their problem to fix, but it is your workflow that stops. A one-line email asking whether they are affected costs nothing.</p>
+        <h2>What to do this week</h2>
+        <ol>
+          <li><strong>Search for the model names.</strong> In code repositories, environment files, Zapier and Make scenarios, spreadsheet add-ons and app settings, search for <code>gpt-5</code>, <code>o3</code> and the dated snapshot names above. A search for “gpt-5” also finds gpt-5.1, gpt-5.4 and others that are not on this list, so check each hit against the list.</li>
+          <li><strong>Pick a replacement per job, not per account.</strong> Run 20 or 30 real examples through the named replacement and through one cheaper model. Keep the cheaper one where the output is good enough.</li>
+          <li><strong>Re-price before you switch.</strong> Use your last month’s token counts from OpenAI’s usage page and the current prices. Our free <a href="../tools/ai-cost-per-task.html">AI cost per finished task</a> tool works the numbers per job.</li>
+          <li><strong>Set a spending limit.</strong> If the account has no monthly budget alert, add one before the new model goes live.</li>
+          <li><strong>Email your AI-powered vendors.</strong> Ask whether any feature you use depends on the models shutting down on December 11, and what they are moving to.</li>
+        </ol>
+        <h2>What to watch next</h2>
+        <ul>
+          <li><strong>January 6, 2027:</strong> tts-1, tts-1-hd and gpt-4o-mini-tts shut down; replacement gpt-realtime-2.1-mini.</li>
+          <li><strong>January 14, 2027:</strong> GPT-4o snapshots, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down; replacement gpt-6-luna.</li>
+          <li><strong>January 20, 2027:</strong> several realtime and audio models, including gpt-realtime and gpt-audio, shut down.</li>
+          <li><strong>Price changes.</strong> OpenAI’s pricing page is the only figure that counts. Re-check it before any budget meeting.</li>
+        </ul>
+        <p>Have one specific question, such as which replacement fits a workflow or what it will cost? The $29 <a href="../services/quick-answer.html">Quick Answer</a> answers it in writing within 2 business days.</p>
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://platform.openai.com/docs/deprecations" rel="noopener">OpenAI, Deprecations</a>, read December 8, 2026 (shutdown dates, affected model names and snapshots, recommended replacements, notice dates, lifecycle definitions)</li>
+          <li><a href="https://platform.openai.com/docs/pricing" rel="noopener">OpenAI API pricing</a>, read December 8, 2026 (standard-tier prices per million tokens for gpt-5, gpt-5-mini, gpt-5-nano, o3, gpt-6.2-sol, gpt-6.1-terra and gpt-6-luna)</li>
+        </ul>
+        <p>Related: <a href="ai-spend-is-not-the-same-as-ai-return.html">AI spend is not the same as AI return</a>, <a href="../guides/put-an-ai-cost-on-one-workflow.html">Put an AI cost on one workflow</a> and <a href="../topics/ai-costs.html">AI costs</a>, every AI spending briefing, guide and tool in one place.</p>
+        <section class="related-tools" aria-labelledby="related-tools-heading">
+          <h2 id="related-tools-heading">Related free tools</h2>
+          <ul>
+          <li><a href="../tools/ai-cost-per-task.html">AI model cost per finished task</a> — Compare list price with the cost of a task that actually finishes.</li>
+          <li><a href="../tools/token-cost-margin.html">Token cost and margin</a> — Work out what a model call costs per customer or job.</li>
+          </ul>
+          <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+        </section>
+
+        <p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>
+        <p class="follow-line">Follow Circuit &amp; Capital on <a href="https://bsky.app/profile/circuits.fit" rel="noopener">Bluesky</a>, <a href="https://www.facebook.com/circuitandcapital" rel="noopener">Facebook</a> and <a href="https://x.com/circuitsfit" rel="noopener">X (@circuitsfit)</a> for new briefings.</p>
+        <div class="author-box">
+          <div class="avatar">ES</div>
+          <div>
+            <strong>Emilio Santos</strong> edits Circuit &amp; Capital. How we source and correct pieces: <a href="../editorial.html">editorial standards</a>.
+            <div class="meta"><a href="mailto:circuits50capital@circuits.fit">circuits50capital@circuits.fit</a></div>
+          </div>
+        </div>
+        <section class="newsletter" aria-labelledby="newsletter-heading">
+          <h2 id="newsletter-heading">Get the weekly Circuit &amp; Capital briefing</h2>
+          <p>One email a week with the latest articles and tools. Unsubscribe at any time.</p>
+          <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="d0ebd95b-cec8-4f1a-b043-2c8b7c8087b9"></script>
+          <p><a class="btn btn--ink" href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe" rel="noopener">Subscribe free</a></p>
+        </section>
+      </article>
+      <aside class="sidebar">
+        <aside class="ad-slot ad-slot--rect" data-slot="sidebar" aria-label="Advertisement">
+          <span class="ad-slot__label">Advertisement</span>
+          <div class="ad-slot__box"></div>
+        </aside>
+        <div class="section-head"><h2>Related</h2></div>
+        <div class="popular">
+          <ol>
+            <li><a href="../tools/ai-cost-per-task.html">AI cost per finished task</a></li>
+            <li><a href="../guides/put-an-ai-cost-on-one-workflow.html">Put an AI cost on one workflow</a></li>
+            <li><a href="ai-spend-is-not-the-same-as-ai-return.html">AI spend is not AI return</a></li>
+            <li><a href="../services/quick-answer.html">Quick Answer, $29</a></li>
+            <li><a href="../topics/ai-costs.html">AI costs hub</a></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <div id="site-footer">
+      <footer class="site-foot">
+        <div class="wrap foot-grid">
+          <div>
+            <h3>Circuit &amp; Capital</h3>
+            <p>Sourced briefings and operator guides on AI spend, agents, chips, cyber, and policy. Edited by Emilio Santos.</p>
+          </div>
+          <div>
+            <h3>Sections</h3>
+            <ul>
+              <li><a href="../">Home</a></li>
+              <li><a href="../briefing.html">Briefing</a></li>
+              <li><a href="../guides/">Guides</a></li>
+              <li><a href="../tools/">Tools</a></li><li><a href="../topics/">Topics</a></li>
+              <li><a href="../categories/markets.html">Markets</a></li>
+              <li><a href="../categories/technology.html">Technology</a></li>
+              <li><a href="../categories/policy.html">Policy</a></li>
+              <li><a href="../about.html">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Advertising</h3>
+            <ul>
+              <li><a href="../advertise.html">Advertise</a></li>
+              <li><a href="../advertise.html#specs">Ad specs</a></li>
+              <li><a href="../about.html">Masthead</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="../editorial.html">Editorial standards</a></li>
+              <li><a href="../corrections.html">Corrections</a></li>
+              <li><a href="../privacy.html">Privacy</a></li>
+              <li><a href="../terms.html">Terms</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Follow</h3>
+            <ul>
+              <li><a href="https://www.facebook.com/circuitandcapital" rel="noopener">Facebook</a></li>
+              <li><a href="https://bsky.app/profile/circuits.fit" rel="noopener">Bluesky</a></li>
+              <li><a href="https://medium.com/@circuitsfit" rel="noopener">Medium</a></li>
+              <li><a href="https://dev.to/circuitsfit" rel="noopener">dev.to</a></li>
+              <li><a href="https://circuitsfit.hashnode.dev" rel="noopener">Hashnode</a></li>
+              <li><a href="https://x.com/circuitsfit" rel="noopener">X</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="wrap foot-bottom">
+          <div>© 2026 Circuit &amp; Capital. All rights reserved.</div>
+          <div>Circuit &amp; Capital is a business and technology publication. It is not a fitness brand.</div>
+        </div>
+      </footer>
+      <div class="ad-sticky" aria-label="Advertisement">
+        <button type="button" data-close-sticky aria-label="Close ad">×</button>
+        <div class="ad-slot" data-slot="mobileSticky" data-ad-slot="">
+          <span class="ad-slot__label">Advertisement</span>
+          <div class="ad-slot__box"></div>
+        </div>
+      </div>
+      <div class="cookie" id="cookie">
+        <p>We use a cookie to remember this choice. Accept may load analytics. Necessary only does not. This banner does not record the ad choice. See our <a href="../privacy.html">privacy policy</a>.</p>
+        <div class="cookie__row">
+          <button class="btn btn--copper" type="button" data-cookie="accept">Accept</button>
+          <button class="btn btn--ghost" type="button" data-cookie="reject" style="border-color:#5a6570">Necessary only</button>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/site.js"></script>
+  <script src="../js/ads.js"></script>
+</body>
+</html>

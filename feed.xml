@@ -5,7 +5,334 @@
 <link>https://circuits.fit/</link>
 <description>Sourced operator briefings on AI spend, agents, chips, cyber, and policy. Edited by Emilio Santos.</description>
 <language>en-us</language>
-<lastBuildDate>Wed, 02 Dec 2026 20:30:00 +0000</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 23:50:00 +0000</lastBuildDate>
+<item>
+<title>Run your own Exchange server? Patch Tuesday did not fix the exploited OWA flaw. Mitigate it by December 10.</title>
+<link>https://circuits.fit/articles/exchange-cve-2026-145693-no-patch-mitigation.html</link>
+<guid>https://circuits.fit/articles/exchange-cve-2026-145693-no-patch-mitigation.html</guid>
+<pubDate>Tue, 08 Dec 2026 23:50:00 +0000</pubDate>
+<description>Microsoft disclosed Exchange CVE-2026-145693 on December 6 and says it is being exploited. A crafted email can run script in Outlook on the web and read or send mail as the user. CISA set a December 10 due date. December’s update KB5133455 does not fix it, so the mitigation is the control. Exchange Online is not affected.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">If your company runs its own Exchange server, Microsoft’s December 8 Patch Tuesday did not fix the flaw attackers are already using against it. CVE-2026-145693 lets a stranger send an email that, once opened in Outlook on the web, runs script as the person reading it. There is still no security update for it. There is a mitigation, and CISA wants it applied by Thursday, December 10, 2026.</p>
+<p>If your mail is in Exchange Online, the Microsoft 365 hosted service, Microsoft says you are not affected and you can stop here. This briefing is for the firms that still keep a mail server in a closet, a colocation rack or a hosted virtual machine, and for the IT providers that look after one for them.</p>
+<h2>What happened</h2>
+<p>Microsoft disclosed CVE-2026-145693 on Saturday, December 6. Its Security Update Guide calls it a spoofing vulnerability, describes it as cross-site scripting in Exchange Server, rates it Critical with a CVSS score of 9.3, and marks it “Exploitation Detected.” In Microsoft’s words, “an unauthenticated attacker could send a specially crafted email to an affected Exchange Server mailbox. When a user views the message in Outlook on the web, the attacker could execute script in that user’s session and read or send mail as that user.”</p>
+<p>CISA added the CVE to its Known Exploited Vulnerabilities catalog on December 7 with a due date of December 10, three days later. The entry is marked for forensic triage, and the required action is to “apply mitigations in accordance with vendor instructions,” followed by the permanent update when it exists. Those dates bind federal civilian agencies, not private companies, but they are a fair benchmark for how fast a reasonable business should move.</p>
+<p>Then came Patch Tuesday. Microsoft’s December release includes an Exchange security update, KB5133455, covering 16 Exchange CVEs. Two of them, CVE-2026-118158 and CVE-2026-132575, are Critical remote code execution flaws scored 9.8. CVE-2026-145693 is not among the fixes. The Exchange team’s post, last updated December 8, says Microsoft “is working on and will release and announce a security update for Exchange Server SE in the future.”</p>
+<h2>Who is affected</h2>
+<ul>
+<li><strong>Exchange Server Subscription Edition (SE), at any update level.</strong> This is the current on-premises version.</li>
+<li><strong>Exchange 2016 and 2019.</strong> Microsoft says these are out of support and “should be considered permanently vulnerable.” They will not get a mitigation or a fix.</li>
+<li><strong>Exchange Online.</strong> Not affected, according to Microsoft.</li>
+</ul>
+<p>The attack needs a user to view a message in Outlook on the web (OWA). Staff who only use desktop Outlook are a smaller target, but most firms with OWA published to the internet have someone who checks mail in a browser on a phone or a home PC.</p>
+<h2>The mitigation, step by step</h2>
+<p>Microsoft says the mitigation for this flaw is exactly the one it shipped in May for CVE-2026-42897. Servers that still have that May mitigation in place are already covered. For everyone else there are two routes.</p>
+<ol>
+<li><strong>Emergency Mitigation Service (recommended).</strong> EEMS is on by default and applies Microsoft’s mitigation automatically, but only on servers running a June 2026 build or newer. Microsoft confirmed on December 7 that the updated definition has gone out. Check that it actually landed: run the <a href="https://aka.ms/ExchangeHealthChecker" rel="noopener">Exchange Health Checker</a> script and read the EEMS section of its report. If EEMS has been switched off, Microsoft’s advice is to turn it back on now.</li>
+<li><strong>The Exchange On-premises Mitigation Tool (EOMT).</strong> For servers that cannot use EEMS, such as disconnected ones, download the latest EOMT from <a href="https://aka.ms/UnifiedEOMT" rel="noopener">aka.ms/UnifiedEOMT</a> and run it from an elevated Exchange Management Shell. The Exchange team’s current instructions are <code>.\EOMT.ps1 -CVE "CVE-2026-145693"</code> for one server, or pipe <code>Get-ExchangeServer</code> (excluding Edge servers) into the same command for all of them. Microsoft’s FAQ on the CVE page still names the May CVE number for this step; follow the Exchange team’s post, which was updated after the tool was.</li>
+<li><strong>Install KB5133455 as well.</strong> It does not fix this flaw, but it fixes two Critical remote code execution bugs in the same product. Doing both in one maintenance window is the efficient move.</li>
+</ol>
+<p>One limit matters for older offices: the mitigation relies on a browser security feature called Content Security Policy, which Internet Explorer and Microsoft Edge in Internet Explorer mode do not support. Users who reach OWA that way are not protected by it.</p>
+<h2>What users will notice</h2>
+<p>Microsoft lists four side effects once the mitigation is on. OWA’s Print Calendar stops working. Inline images may not display in the reading pane, so people should send pictures as attachments. Published calendars may fail with an error 500. And monitoring tools may flag the OWACalendar.Proxy health set as unhealthy, which Microsoft says to ignore until the real fix ships. Tell staff before they open help tickets about it.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p>Email access is account takeover. A script running in a user’s OWA session can read that person’s mail and send mail as them, which is the starting point for invoice fraud and payment-change requests that look legitimate because they come from a real mailbox. That is why this one is worth a call to your IT provider today, not a line in next month’s report.</p>
+<p>It also sharpens a budget question many small firms have deferred. If you are still on Exchange 2016 or 2019, Microsoft has said in plain terms that the server is permanently vulnerable. There is no patch to wait for. The choice is between moving to Exchange SE, moving mail to a hosted service, or recording the risk with an owner and an end date. An unsupported mail server facing the internet is hard to defend to an insurer after a loss.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>Find out what you run.</strong> Ask whoever manages mail: Exchange Online, Exchange SE, or 2016/2019? If on-premises, which build?</li>
+<li><strong>Get the mitigation confirmed in writing by December 10.</strong> Ask for the Health Checker EEMS result or the EOMT output, not just “done.”</li>
+<li><strong>Schedule KB5133455</strong> in the same window.</li>
+<li><strong>Check for Internet Explorer mode.</strong> If any staff open OWA through it, move them to a current browser.</li>
+<li><strong>For 2016 or 2019,</strong> write down the decision, the owner and the date in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>, and ask your provider for a migration quote.</li>
+<li><strong>Warn finance staff</strong> to confirm any change to payment details by phone, using a number they already have.</li>
+</ol>
+<h2>What to watch next</h2>
+<ul>
+<li><strong>The real fix.</strong> Microsoft says a security update for Exchange SE will be announced. When it ships, install it, and then the mitigation can be removed so Print Calendar and inline images work again.</li>
+<li><strong>The CVE page’s revision history.</strong> Microsoft’s Security Update Guide shows when the guidance changes.</li>
+<li><strong>Forensic guidance.</strong> CISA flagged this entry for forensic triage. If your server was exposed without the mitigation, ask your provider whether anyone checked the logs for unusual OWA activity since early December.</li>
+</ul>
+<p>Not sure whether your mail setup is in scope? Our $49 <a href="https://circuits.fit/services/am-i-affected-check.html">Am I Affected? Check</a> reads the advisory against what you run and replies within 1 business day with a plain answer and 3 to 5 steps.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" rel="noopener">Microsoft Security Update Guide, CVE-2026-145693</a>, released December 6, 2026, read December 8, 2026 (severity, CVSS 9.3, exploitation detected, FAQ on the attack and the mitigation)</li>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" rel="noopener">Microsoft Exchange Team, “Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693”</a>, December 6, 2026, updated December 8 (affected versions, EEMS and EOMT steps, known issues, permanent fix status)</li>
+<li><a href="https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec" rel="noopener">Microsoft, December 2026 Security Updates release notes</a>, released December 8, 2026 (Exchange Server: 16 CVEs, one update)</li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158" rel="noopener">Microsoft, CVE-2026-118158</a> and <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132575" rel="noopener">CVE-2026-132575</a> (Critical, CVSS 9.8, fixed by KB5133455)</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, catalog version 2026.12.08, checked December 8, 2026 (added December 7, due December 10, forensic triage)</li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/december-2026-patch-tuesday-small-it-teams.html">December 2026 Patch Tuesday for small IT teams</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> has a playbook for a hacked mailbox, and the $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register as a spreadsheet.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
+</item>
+<item>
+<title>December 2026 Patch Tuesday: what a small IT team should patch first</title>
+<link>https://circuits.fit/articles/december-2026-patch-tuesday-small-it-teams.html</link>
+<guid>https://circuits.fit/articles/december-2026-patch-tuesday-small-it-teams.html</guid>
+<pubDate>Tue, 08 Dec 2026 23:45:00 +0000</pubDate>
+<description>Microsoft’s December 8 release covers 1,329 CVEs. Two are exploited: an Exchange flaw that still has no fix, and an Azure API Management flaw. A .NET Framework bug scores 9.8. Here is the order to patch in, the update numbers to look for, and the CISA deadlines in the same week.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">Microsoft’s December 2026 security release came out on Tuesday, December 8. Its release notes count 1,329 Microsoft CVEs. For a small IT team, almost all of that is handled by letting Windows and Office update as usual. A handful of items need a person to act this week, and the most urgent one, an Exchange flaw already under attack, has no patch at all.</p>
+<p>This is our priority list for firms without a security team: what to do first, which update numbers to look for, and the CISA deadlines that fall in the same week.</p>
+<h2>The numbers</h2>
+<p>Microsoft’s release note breaks the 1,329 CVEs down by product family: Windows 811, Office 220, SQL Server 104, Developer Tools 78, SharePoint Server 43, Other 41, Exchange Server 16, Azure 13, Defender 2 and Office 2016 1. A big number does not mean a dangerous month by itself. It reflects how many products and versions Microsoft now tracks. The useful question is which entries are exploited, publicly known, or Critical in something you run.</p>
+<p>Microsoft’s notable list has five entries. Two are marked “Exploitation Detected”: Exchange Server CVE-2026-145693 and Azure API Management CVE-2026-139934. Two are marked “Publicly Known”: Windows Narrator CVE-2026-135312 and Microsoft Entra Connect CVE-2026-20961. One is flagged for its score: .NET Framework CVE-2026-142748, Critical, CVSS 9.8.</p>
+<h2>Patch in this order</h2>
+<ol>
+<li><strong>Exchange Server, if you run it yourself.</strong> CVE-2026-145693 lets an emailed message run script in Outlook on the web. It was disclosed December 6, it is on CISA’s exploited list with a December 10 due date, and December’s update does not fix it. Apply Microsoft’s mitigation and confirm it with the Health Checker. Then install the Exchange update KB5133455 anyway: it fixes 16 Exchange CVEs, including two Critical remote code execution bugs scored 9.8, CVE-2026-118158 and CVE-2026-132575. Full steps are in our <a href="https://circuits.fit/articles/exchange-cve-2026-145693-no-patch-mitigation.html">Exchange briefing</a>. Exchange Online customers are not affected.</li>
+<li><strong>.NET Framework.</strong> CVE-2026-142748 is a Critical remote code execution flaw scored 9.8. Microsoft does not report it as exploited or public. The fixes ship as separate .NET Framework updates for each Windows version, so check that servers running line-of-business apps actually received them; they are easy to miss on machines where updates are approved by hand.</li>
+<li><strong>Windows itself.</strong> The main cumulative updates are KB5135566 for Windows 11 24H2, 25H2 and 26H2 (KB5135659 for hotpatch devices), KB5134635 for Windows Server 2025 (KB5134633 hotpatch) and KB5133464 for Windows Server 2022. The publicly known Narrator flaw, CVE-2026-135312, is fixed in these. Microsoft rates it Important, 6.8.</li>
+<li><strong>Office and Microsoft 365 Apps.</strong> Two Critical document flaws are worth a nudge: Excel CVE-2026-122940 (8.8) and Visio CVE-2026-122804 (7.8). Microsoft 365 Apps update through their own channel, so check the version on a sample PC rather than assuming. Office LTSC 2021 and 2024 are also listed.</li>
+<li><strong>Entra Connect.</strong> If you sync an on-premises Active Directory to Microsoft 365, the sync server runs Entra Connect. CVE-2026-20961 is publicly known, Important, 7.2. It is fixed by updating Entra Connect per Microsoft’s release notes, not by Windows Update, so it needs a person to do it.</li>
+<li><strong>SQL Server.</strong> KB5133578 for SQL Server 2022 and KB5133577 for SQL Server 2025. Schedule these with whoever owns the application on top.</li>
+</ol>
+<p>Azure API Management CVE-2026-139934 is a cloud service flaw, so there is no update to install on your own machines. CISA’s listing, due December 7, still asks customers using the Classic tiers to rotate affected credentials and secrets and review activity. If a developer or vendor set up APIM for you, ask whether that was done.</p>
+<h2>Read the known issues first</h2>
+<p>Microsoft’s release note lists known issues for seven of this month’s updates: the Windows 11 and hotpatch updates, both Windows Server 2025 updates, Windows Server 2022, and both SQL Server updates. That does not mean skip them. It means read the linked KB article before pushing the update to every machine, and patch a few test PCs or one server first. For a small office that can be as simple as updating the IT lead’s laptop on Tuesday night and everyone else on Wednesday.</p>
+<h2>The same week on CISA’s calendar</h2>
+<p>CISA’s Known Exploited Vulnerabilities catalog, version 2026.12.08, has these due dates around Patch Tuesday:</p>
+<ul>
+<li><strong>December 9:</strong> Danfoss AK-SM 800A Series (CVE-2025-41450) and Mitel MiCollab (CVE-2026-133311).</li>
+<li><strong>December 10:</strong> Exchange Server CVE-2026-145693, above.</li>
+<li><strong>December 14:</strong> TYPO3 CMS CVE-2026-125160. See our <a href="https://circuits.fit/articles/typo3-cve-2026-125160-form-upload-kev.html">TYPO3 briefing</a>.</li>
+<li><strong>December 17:</strong> Acronis Backup plugin for cPanel &amp; WHM and extension for Plesk, CVE-2026-87887.</li>
+</ul>
+<p>Those dates bind federal civilian agencies. Private firms are not bound by them, but insurers and auditors increasingly treat them as the benchmark.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p>Most of December is routine if automatic updates are working. The cost sits in the exceptions: the Exchange server that cannot be patched, the sync server nobody owns, the SQL box that waits for a vendor. Each of those is a decision someone should make on purpose, with a date. A month like this is a good time to check that every server has a named owner and that your provider reports update status in writing, not just “all good.”</p>
+<p>If you are still paying to keep Exchange 2016 or 2019 running, this month adds to the case for moving. Microsoft says those versions are permanently vulnerable to the Exchange flaw.</p>
+<h2>What to do this week</h2>
+<ol>
+<li>Confirm the Exchange mitigation by December 10, if you run Exchange yourself.</li>
+<li>Ask your provider for a short written report by Friday: Windows, .NET, Office, SQL and Entra Connect, patched or not, and why not.</li>
+<li>Record anything that cannot be patched in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>, with an owner and an expiry date.</li>
+<li>Check the Danfoss, Mitel, TYPO3 and Acronis items against what your firm and your hosting provider run.</li>
+</ol>
+<h2>What to watch next</h2>
+<ul>
+<li><strong>The Exchange fix.</strong> Microsoft says an update for Exchange SE will be announced. Expect it outside the normal Patch Tuesday cycle.</li>
+<li><strong>Revisions.</strong> Microsoft often re-releases or re-scores entries in the days after Patch Tuesday. The Security Update Guide shows each change.</li>
+<li><strong>New KEV entries.</strong> If any December CVE is reported as exploited, CISA may add it with a short due date.</li>
+<li><strong>January 12, 2027.</strong> The next Patch Tuesday is the second Tuesday of January.</li>
+</ul>
+<p>Want this every week without reading release notes? The $9-a-month <a href="https://circuits.fit/services/patch-watch-alert.html">Patch Watch Alert</a> is a short email listing the fixes that matter for small teams and the CISA due dates, with what to patch first.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec" rel="noopener">Microsoft, December 2026 Security Updates release notes</a>, released December 8, 2026, read December 8 (1,329 CVEs, product breakdown, notable CVEs, KB numbers with known issues)</li>
+<li>Microsoft Security Update Guide entries, read December 8, 2026: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" rel="noopener">CVE-2026-145693</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" rel="noopener">CVE-2026-142748</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135312" rel="noopener">CVE-2026-135312</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20961" rel="noopener">CVE-2026-20961</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158" rel="noopener">CVE-2026-118158</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132575" rel="noopener">CVE-2026-132575</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122940" rel="noopener">CVE-2026-122940</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122804" rel="noopener">CVE-2026-122804</a>, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" rel="noopener">CVE-2026-139934</a> (severity, scores, exploitation status, affected products and KBs)</li>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" rel="noopener">Microsoft Exchange Team, CVE-2026-145693 mitigation post</a>, updated December 8, 2026</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, catalog version 2026.12.08, checked December 8, 2026 (due dates December 9 to 17)</li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/exchange-cve-2026-145693-no-patch-mitigation.html">Exchange CVE-2026-145693: no patch yet</a>, <a href="https://circuits.fit/articles/kev-patch-tuesday-calendar-nov-10-13.html">November’s patch calendar</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
+</item>
+<item>
+<title>Run PingIDM, or does a provider run it for you? Two exploited flaws were due December 7. Upgrading is not enough.</title>
+<link>https://circuits.fit/articles/pingidm-cve-2026-80325-80326-kev.html</link>
+<guid>https://circuits.fit/articles/pingidm-cve-2026-80325-80326-kev.html</guid>
+<pubDate>Tue, 08 Dec 2026 23:40:00 +0000</pubDate>
+<description>CISA added PingIDM CVE-2026-80325 and CVE-2026-80326 to its exploited list on December 4, due December 7. Any low-privilege account could run scripts on the server or bypass field-level controls. Versions 8.1.2, 8.0.3 and 7.5.4 fix them, but Ping says an upgraded server also needs a configuration change.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">If your company or your IT provider runs PingIDM, Ping Identity’s self-hosted identity management server, two flaws in it are on CISA’s exploited list. CISA added CVE-2026-80325 and CVE-2026-80326 on December 4 with a due date of December 7. That date has passed. If the work is not done, it is overdue, and the fix is more than a version upgrade.</p>
+<p>PingIDM is not a household name in small offices. It tends to sit behind the scenes at firms that sync staff accounts across several systems, and at managed service providers and software vendors that run identity for their customers. The first job is finding out whether you have it at all.</p>
+<h2>What happened</h2>
+<p>Ping Identity published both CVEs on December 2. Its own descriptions, in the CVE records it issued as the numbering authority, are short:</p>
+<ul>
+<li><strong>CVE-2026-80325:</strong> an “Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.”</li>
+<li><strong>CVE-2026-80326:</strong> a lower-privileged user can bypass field-level access controls through managed object copying. CISA’s summary says this “could allow a user to obtain elevated privileges or gain unauthorized control over the application.”</li>
+</ul>
+<p>Ping scores both 9.3, Critical, on CVSS version 4.0. Both need a login, but only a low-privilege one, the kind every staff member or self-service user may have. CISA added both to its Known Exploited Vulnerabilities catalog on December 4, flagged them for forensic triage, and set December 7 as the due date. No public detail on the attacks has been published.</p>
+<h2>Which versions are affected, and what fixes it</h2>
+<p>From Ping’s CVE records, read December 8:</p>
+<ul>
+<li><strong>Both CVEs:</strong> 8.1.0 to 8.1.1, 8.0.0 to 8.0.2, 7.5.0 to 7.5.3, 7.4.0 to 7.4.3 and 7.3.0 to 7.3.3.</li>
+<li><strong>CVE-2026-80326 also:</strong> 7.2.0 to 7.2.2, 7.1.0 to 7.1.6 and 7.0.0 to 7.0.4.</li>
+<li><strong>Fixed releases:</strong> 8.1.2, 8.0.3 and 7.5.4.</li>
+</ul>
+<p>Here is the catch. Ping’s record says “new installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update.” In other words, a server that was upgraded in place is not fixed until the configuration is changed too.</p>
+<p>Ping’s public 8.1.2 release notes show what that change looks like. Under “More restrictive default access to the policy endpoint,” Ping says the default rules that let the <code>openidm-authorized</code> and <code>platform-provisioning</code> roles reach the <code>openidm/policy</code> endpoint are now limited to <code>policy/managed/*</code>, with other policy resources reserved for administrators. It adds: “If you re-use an existing <code>conf/access.json</code> file when you upgrade, apply the same restriction to your access rules.” That is the step an in-place upgrade skips.</p>
+<p>Ping’s full advisory, PingIDM-SECADV202607, sits behind a Ping support sign-in, and we could not read it. The fixed versions above come from Ping’s own CVE records and release notes. Customers on 7.4 and earlier, where the records list no fixed release, should get the supported upgrade path from the advisory or from Ping support.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p>An identity management server is where accounts are created, changed and given access to other systems. Control of it is close to control of everything it provisions. A flaw that turns any low-level account into a way to run scripts on that server is the kind of thing an attacker who has phished one employee would look for next.</p>
+<p>For most small and mid-sized firms, the exposure is indirect. If an outsourced IT provider or a software vendor runs PingIDM to manage your users, their server is part of your attack surface. You cannot patch it, but you can ask about it, and you can ask for the answer in writing. That question also belongs in your next vendor security review.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>Find out if you run it.</strong> Ask your IT lead or provider: do we, or does anyone acting for us, run PingIDM (formerly ForgeRock Identity Management)? If yes, which version?</li>
+<li><strong>Upgrade and change the configuration.</strong> Move to 8.1.2, 8.0.3 or 7.5.4 from Ping’s download portal, and if the existing <code>conf/access.json</code> was kept, apply the policy endpoint restriction from the release notes and the steps in the advisory.</li>
+<li><strong>Check the logs.</strong> CISA flagged both entries for forensic triage. Ask whoever runs the server to look for unexpected script execution, policy validation calls from non-admin accounts and unusual managed object copies since late November.</li>
+<li><strong>Review low-privilege accounts.</strong> Disable unused ones and confirm which roles can reach the policy endpoint.</li>
+<li><strong>If it cannot be fixed today,</strong> record the decision, the owner and the date in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>. A known-exploited flaw on an identity system is not a gap to leave open for long.</li>
+</ol>
+<h2>Questions to send your provider</h2>
+<p>If someone else runs identity for you, send this short email and keep the reply:</p>
+<ol>
+<li>Do you run PingIDM, or ForgeRock Identity Management, for any system that holds our accounts?</li>
+<li>Which version is it on today, and when was it upgraded?</li>
+<li>Was the configuration change from Ping’s advisory PingIDM-SECADV202607 applied after the upgrade, including the access rules for the policy endpoint?</li>
+<li>Did anyone review the logs for signs of misuse before the upgrade, given that CISA flagged both flaws for forensic triage?</li>
+</ol>
+<p>Four plain questions, a dated answer, and you have the evidence an insurer or auditor would expect to see.</p>
+<h2>What to watch next</h2>
+<ul>
+<li><strong>Attack details.</strong> None are public yet. If Ping or CISA publishes indicators, rerun the log check against them.</li>
+<li><strong>Older versions.</strong> Watch for Ping guidance for the 7.0 to 7.4 lines, which the CVE records list without a fixed release.</li>
+<li><strong>Your providers’ answers.</strong> If a vendor manages identity for you, keep their written confirmation with your other vendor records.</li>
+</ul>
+<p>Not sure whether a provider’s setup puts you in scope? Our $49 <a href="https://circuits.fit/services/am-i-affected-check.html">Am I Affected? Check</a> reads the advisory against what you run and replies within 1 business day with a plain answer and 3 to 5 steps.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.cve.org/CVERecord?id=CVE-2026-80325" rel="noopener">CVE-2026-80325</a> and <a href="https://www.cve.org/CVERecord?id=CVE-2026-80326" rel="noopener">CVE-2026-80326</a>, CVE records issued by Ping Identity, published December 2, 2026, read December 8 (descriptions, CVSS 4.0 scores, affected ranges, fixed releases and the configuration note)</li>
+<li><a href="https://docs.pingidentity.com/pingidm/8.1/release-notes/changed-functionality.html" rel="noopener">Ping Identity, PingIDM 8.1 release notes, “Changed functionality”</a>, read December 8, 2026 (policy endpoint restriction and the <code>conf/access.json</code> step)</li>
+<li><a href="https://support.pingidentity.com/s/article/PingIDM-SECADV202607" rel="noopener">Ping Identity advisory PingIDM-SECADV202607</a> (requires a Ping support sign-in; not read)</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, catalog version 2026.12.08, checked December 8, 2026 (both added December 4, due December 7, forensic triage)</li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/exchange-cve-2026-145693-no-patch-mitigation.html">Exchange CVE-2026-145693: no patch yet</a>, <a href="https://circuits.fit/articles/screenconnect-cve-2026-84869-msp-technician-clients.html">ScreenConnect and your IT provider</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register as a spreadsheet, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
+</item>
+<item>
+<title>OpenAI shuts down gpt-5, gpt-5-mini and o3 on Friday. Find what calls them, and price the switch.</title>
+<link>https://circuits.fit/articles/openai-gpt-5-o3-shutdown-december-11.html</link>
+<guid>https://circuits.fit/articles/openai-gpt-5-o3-shutdown-december-11.html</guid>
+<pubDate>Tue, 08 Dec 2026 23:35:00 +0000</pubDate>
+<description>On December 11, 2026, OpenAI’s API stops serving gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro. Anything still calling them breaks. The named replacements cost more at list price: moving a gpt-5-mini job to gpt-6.1-terra roughly triples it. What to search for and how to choose.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">On Friday, December 11, 2026, OpenAI shuts down six model families in its API: gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro. After that date, OpenAI’s documentation says a shut-down model “no longer accepts requests through the standard API.” Any tool, script or automation still calling those names stops getting answers.</p>
+<p>OpenAI gave notice on June 11, so six months of warning have passed. In a small firm, the risk is rarely the developer who read the notice. It is the Zapier step, the spreadsheet add-on or the help-desk plug-in someone set up last year with “gpt-5-mini” typed into a settings box, and the bill that changes when the replacement is picked.</p>
+<h2>What is shutting down, and the named replacements</h2>
+<p>From OpenAI’s deprecations page, read December 8:</p>
+<ul>
+<li><strong>gpt-5</strong> (and the snapshot gpt-5-2025-08-07): replacement <strong>gpt-6.2-sol</strong>.</li>
+<li><strong>gpt-5-mini</strong> (gpt-5-mini-2025-08-07): replacement <strong>gpt-6.1-terra</strong>.</li>
+<li><strong>gpt-5-nano</strong> (gpt-5-nano-2025-08-07): replacement <strong>gpt-6-luna</strong>.</li>
+<li><strong>gpt-5-pro</strong> (gpt-5-pro-2025-10-06): replacement gpt-6.2-sol with <code>reasoning.mode: pro</code> in the Responses API.</li>
+<li><strong>o3</strong> (o3-2025-04-16): replacement gpt-6.2-sol.</li>
+<li><strong>o3-pro</strong> (o3-pro-2025-06-10): replacement gpt-6.2-sol with <code>reasoning.mode: pro</code> in the Responses API.</li>
+</ul>
+<p>Both the short name and the dated snapshot name stop working, so search for both.</p>
+<h2>What the switch costs</h2>
+<p>The replacements are not priced the same as the models they replace. OpenAI’s API pricing page, read December 8, lists these standard rates per million tokens (short-context rates for the new models):</p>
+<ul>
+<li><strong>gpt-5-mini</strong> $0.25 input, $2.00 output. <strong>gpt-6.1-terra</strong> $1.00 input, $5.00 output.</li>
+<li><strong>gpt-5-nano</strong> $0.05 input, $0.40 output. <strong>gpt-6-luna</strong> $0.10 input, $0.50 output.</li>
+<li><strong>gpt-5</strong> $1.25 input, $10.00 output. <strong>o3</strong> $2.00 input, $8.00 output. <strong>gpt-6.2-sol</strong> $2.00 input, $10.00 output.</li>
+</ul>
+<p>A worked example makes the gap concrete. Take a workflow that sends 10 million input tokens and gets back 2 million output tokens a month. On gpt-5-mini that is $2.50 plus $4.00, or <strong>$6.50</strong>. The same volume on gpt-6.1-terra is $10.00 plus $10.00, or <strong>$20.00</strong>, about three times as much. On gpt-5-nano it is $1.30; on gpt-6-luna, $2.00. On gpt-5 it is $32.50; on gpt-6.2-sol, $40.00. These are list prices for the standard tier. OpenAI’s batch and flex tiers are cheaper and its fast tiers cost more, and your real token counts will differ.</p>
+<p>The mini line is the one to watch. Small firms tend to pick the cheapest capable model for high-volume jobs such as tagging tickets, summarizing email or cleaning data. Moving those jobs to the named replacement can roughly triple the bill. Moving them one tier down, to gpt-6-luna, may cost less than today, if the quality holds. That is a test to run, not an assumption to make.</p>
+<p>We did not find a published price for gpt-6.2-sol’s pro reasoning mode on the pricing page we read. If you use gpt-5-pro or o3-pro, ask OpenAI or check your usage dashboard after a small test before you switch a production job.</p>
+<h2>Why a quiet failure is the bigger risk</h2>
+<p>When a model is shut down, a well-built integration throws an error and someone gets an alert. Many small automations are not well built. A Zapier or Make step may simply stop, a spreadsheet formula may show a blank cell, and a support bot may fall back to a canned reply. Nobody notices until the backlog does. That is why the search below matters more than the replacement choice: you cannot switch what you have not found. Once you find a model name in a tool, write down who set it up, what it does and what it would cost if it stopped for a week. That list is also the start of an AI inventory, which most firms do not yet have.</p>
+<h2>What it means for CFOs and operators</h2>
+<p>This is a vendor lifecycle event with a hard date, the same kind of thing as a software renewal. It has two costs. The first is an outage: a workflow that silently stops on Friday, and nobody notices until a customer asks why their ticket was never answered. The second is a price change that arrives without a purchase order, because the replacement model is billed at its own rate on the same API key.</p>
+<p>There is also a vendor question. Many SaaS tools use OpenAI models under the hood and let customers pick the model. If a vendor’s product breaks on Friday, that is their problem to fix, but it is your workflow that stops. A one-line email asking whether they are affected costs nothing.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>Search for the model names.</strong> In code repositories, environment files, Zapier and Make scenarios, spreadsheet add-ons and app settings, search for <code>gpt-5</code>, <code>o3</code> and the dated snapshot names above. A search for “gpt-5” also finds gpt-5.1, gpt-5.4 and others that are not on this list, so check each hit against the list.</li>
+<li><strong>Pick a replacement per job, not per account.</strong> Run 20 or 30 real examples through the named replacement and through one cheaper model. Keep the cheaper one where the output is good enough.</li>
+<li><strong>Re-price before you switch.</strong> Use your last month’s token counts from OpenAI’s usage page and the current prices. Our free <a href="https://circuits.fit/tools/ai-cost-per-task.html">AI cost per finished task</a> tool works the numbers per job.</li>
+<li><strong>Set a spending limit.</strong> If the account has no monthly budget alert, add one before the new model goes live.</li>
+<li><strong>Email your AI-powered vendors.</strong> Ask whether any feature you use depends on the models shutting down on December 11, and what they are moving to.</li>
+</ol>
+<h2>What to watch next</h2>
+<ul>
+<li><strong>January 6, 2027:</strong> tts-1, tts-1-hd and gpt-4o-mini-tts shut down; replacement gpt-realtime-2.1-mini.</li>
+<li><strong>January 14, 2027:</strong> GPT-4o snapshots, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down; replacement gpt-6-luna.</li>
+<li><strong>January 20, 2027:</strong> several realtime and audio models, including gpt-realtime and gpt-audio, shut down.</li>
+<li><strong>Price changes.</strong> OpenAI’s pricing page is the only figure that counts. Re-check it before any budget meeting.</li>
+</ul>
+<p>Have one specific question, such as which replacement fits a workflow or what it will cost? The $29 <a href="https://circuits.fit/services/quick-answer.html">Quick Answer</a> answers it in writing within 2 business days.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://platform.openai.com/docs/deprecations" rel="noopener">OpenAI, Deprecations</a>, read December 8, 2026 (shutdown dates, affected model names and snapshots, recommended replacements, notice dates, lifecycle definitions)</li>
+<li><a href="https://platform.openai.com/docs/pricing" rel="noopener">OpenAI API pricing</a>, read December 8, 2026 (standard-tier prices per million tokens for gpt-5, gpt-5-mini, gpt-5-nano, o3, gpt-6.2-sol, gpt-6.1-terra and gpt-6-luna)</li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/ai-spend-is-not-the-same-as-ai-return.html">AI spend is not the same as AI return</a>, <a href="https://circuits.fit/guides/put-an-ai-cost-on-one-workflow.html">Put an AI cost on one workflow</a> and <a href="https://circuits.fit/topics/ai-costs.html">AI costs</a>, every AI spending briefing, guide and tool in one place.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/ai-cost-per-task.html">AI model cost per finished task</a> — Compare list price with the cost of a task that actually finishes.</li>
+<li><a href="https://circuits.fit/tools/token-cost-margin.html">Token cost and margin</a> — Work out what a model call costs per customer or job.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
+</item>
+<item>
+<title>PTIN line 11 and your WISP: what the box means, and a 30-minute check</title>
+<link>https://circuits.fit/guides/ptin-line-11-wisp-checklist.html</link>
+<guid>https://circuits.fit/guides/ptin-line-11-wisp-checklist.html</guid>
+<pubDate>Tue, 08 Dec 2026 23:30:00 +0000</pubDate>
+<description>Every 2026 PTIN expires December 31. The renewal form asks preparers to confirm the law requires a written information security plan. The free IRS template to start from, and ten questions to check your plan before filing season.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">Every 2026 PTIN expires on December 31, 2026, and the renewal for 2027 costs $18.75. The PTIN application and renewal form, Form W-12 (Rev. October 2026), includes a data security statement at line 11, “Data Security Responsibilities”: “I am aware that paid tax return preparers are required by law to create and maintain a written information security plan that provides data and system security protections for all taxpayer information.”</p>
+<p>Checking yes takes a second. Having the plan behind it takes longer. This page explains what the box refers to, where the free IRS template is, and a 30-minute check you can run on the plan you have.</p>
+<h2>Start with the free IRS template</h2>
+<p>Before anything else, download IRS <a href="https://www.irs.gov/pub/irs-pdf/p5708.pdf" rel="noopener">Publication 5708, Creating a Written Information Security Plan for your Tax &amp; Accounting Practice</a>. It is free, written by the Security Summit (the IRS, state tax agencies and the tax industry), and built for smaller practices. It includes an outline, a sample plan and fill-in attachments: record retention, rules of behavior, breach procedures, an employee acknowledgment, a hardware inventory and a list of who can access client data. Its companion, <a href="https://www.irs.gov/pub/irs-pdf/p4557.pdf" rel="noopener">Publication 4557, Safeguarding Taxpayer Data</a>, covers the security practices the plan should describe.</p>
+<p>You do not need to buy a template to meet the requirement. Many practices will be fine filling in Publication 5708 carefully.</p>
+<h2>What the law behind line 11 asks for</h2>
+<p>The requirement comes from the Gramm-Leach-Bliley Act and the Federal Trade Commission’s Safeguards Rule, <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314" rel="noopener">16 CFR Part 314</a>. The IRS says that under that law, tax and accounting professionals are treated as financial institutions “regardless of size.” In its August 18, 2026 reminder, IR-2026-92, the IRS says firms are “legally required to have a written, accessible plan and should review, test, and update it regularly.”</p>
+<p>Publication 5708 summarizes what the FTC requires each firm to do:</p>
+<ul>
+<li>Designate a <strong>qualified individual</strong> to coordinate the security program.</li>
+<li><strong>Assess the risks</strong> to customer information in each part of the business, and how well current safeguards control them.</li>
+<li>Design and implement <strong>safeguards</strong>, and regularly monitor and test them.</li>
+<li>Choose <strong>service providers</strong> that can protect the data, and require it in their contracts.</li>
+<li><strong>Adjust the program</strong> when the business changes or testing finds problems.</li>
+<li>Use <strong>multi-factor authentication</strong> for anyone accessing an information system, unless the qualified individual approves an equivalent control in writing.</li>
+<li><strong>Report a security event</strong> affecting 500 or more people to the FTC as soon as possible and no later than 30 days after discovery.</li>
+</ul>
+<h2>A 30-minute check of your plan</h2>
+<p>Open your plan, or the filled-in Publication 5708, and answer these honestly. Each “no” is a fix for January, before filing season starts.</p>
+<ol>
+<li><strong>Is a person named?</strong> Not “the office,” a name, as the qualified individual.</li>
+<li><strong>Is it dated this year?</strong> A plan last touched in 2023 does not reflect the software you use now.</li>
+<li><strong>Does the risk section match reality?</strong> Your actual tax software, client portal, email, cloud storage, laptops and phones, and where paper files are kept.</li>
+<li><strong>Is MFA on everywhere it should be?</strong> Tax software, email, the client portal, remote access and cloud storage. If something cannot use MFA, is the written approval of the alternative in the plan?</li>
+<li><strong>Is the hardware inventory current?</strong> Every device that holds client data, including the old laptop in the drawer.</li>
+<li><strong>Are vendors listed?</strong> Tax software, portal, IT provider, backup service, and whether their contracts cover safeguards.</li>
+<li><strong>Is there a breach plan with phone numbers?</strong> Including your IRS Stakeholder Liaison, your state tax agency and the FTC reporting step.</li>
+<li><strong>Has anyone tested anything?</strong> A restore from backup, a phishing reminder, a check that former staff accounts are closed.</li>
+<li><strong>Has every staff member signed the acknowledgment?</strong> Seasonal staff included.</li>
+<li><strong>Can you find it in two minutes?</strong> The IRS says the plan must be written and accessible.</li>
+</ol>
+<h2>What the box does not mean</h2>
+<p>The IRS does not review, approve or certify plans, and no template or service makes a practice “IRS-approved.” Checking the box is your own statement that you know the requirement. Whether your plan is adequate depends on your practice, and questions about your legal obligations belong with your attorney or professional association.</p>
+<h2>If you want a second pair of eyes</h2>
+<p>Our <a href="https://circuits.fit/services/wisp-check.html">WISP Check ($149)</a> is an email review of the plan you already have against the Publication 5708 outline and the Safeguards Rule elements above. You get a marked-up gap list and a one-page “fix before filing season” checklist within 2 business days. It is not legal or tax advice. If you would rather start from written policies, the <a href="https://circuits.fit/services/security-policy-set.html">Security Policy Set</a> and the <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> cover the policy and breach-response pieces.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.irs.gov/newsroom/irs-reminder-tax-professionals-should-renew-their-ptins-for-2027" rel="noopener">IRS, IR-2026-130, “Tax professionals should renew their PTINs for 2027”</a>, November 4, 2026 (current PTINs expire December 31, 2026; $18.75 fee)</li>
+<li><a href="https://www.irs.gov/tax-professionals/ptin-requirements-for-tax-return-preparers" rel="noopener">IRS, PTIN requirements for tax return preparers</a>, read December 8, 2026</li>
+<li><a href="https://www.irs.gov/pub/irs-pdf/fw12.pdf" rel="noopener">IRS Form W-12 (Rev. October 2026)</a>, line 11, read December 8, 2026</li>
+<li><a href="https://www.irs.gov/newsroom/irs-security-summit-remind-tax-pros-they-need-a-written-information-security-plan-to-protect-client-data" rel="noopener">IRS, IR-2026-92</a>, August 18, 2026 (WISP requirement, FTC elements, review and test regularly)</li>
+<li><a href="https://www.irs.gov/pub/irs-pdf/p5708.pdf" rel="noopener">IRS Publication 5708 (Rev. 8-2024)</a> and <a href="https://www.irs.gov/pub/irs-pdf/p4557.pdf" rel="noopener">Publication 4557</a></li>
+<li><a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314" rel="noopener">FTC Safeguards Rule, 16 CFR Part 314</a></li>
+</ul>
+<p>This is general information, not legal or tax advice. Sources checked December 8, 2026.</p>]]></content:encoded>
+</item>
 <item>
 <title>Running Rejetto HFS for quick file sharing? Update it or switch it off by December 3.</title>
 <link>https://circuits.fit/articles/rejetto-hfs-cve-2026-61500-kev.html</link>
@@ -66,7 +393,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Website on TYPO3 with upload forms? Update it and check one server rule by December 14.</title>
@@ -127,7 +455,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Use RealVNC for remote access? Update it this week, before anyone exploits it.</title>
@@ -185,7 +514,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>SonicWall VPN with SAML sign-in? Check one version and one setting before Friday.</title>
@@ -195,6 +525,7 @@
 <description>CISA added SonicWall CVE-2026-19868 to its exploited list on November 6, with a November 20 due date. A valid password for an older sign-in method can skip single sign-on and the MFA it enforces. SonicWall fixed it in SonicOS 7.3.4-7013 and 8.2.3-8015 and published a workaround on November 9.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">If your business uses a SonicWall firewall for remote access, and staff sign in to the SSL VPN through a single sign-on page (SAML), there is one version to check and one setting to understand before Friday, November 20, 2026. That is the federal due date CISA set when it added SonicWall CVE-2026-19868 to its Known Exploited Vulnerabilities catalog on November 6.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <p>The flaw does not let a stranger in with no password. It lets someone who already holds a valid password for an older sign-in method skip the single sign-on step, and with it the multi-factor prompt that single sign-on was supposed to enforce. For a small firm, that is the difference between “we have MFA on the VPN” and “every route into the VPN needs MFA.” Those are not the same claim, and insurers increasingly ask about the second one.</p>
 <h2>What happened</h2>
 <p>SonicWall’s security advisory SNWLID-2026-0014, “SonicWall SonicOS Affected By Multiple Vulnerabilities,” covers seven CVEs in SonicOS, the operating system on its Gen7 and Gen8 firewalls. Its revision history dates version 1.0 to November 5 and version 1.1 to November 9. The CVE record for CVE-2026-19868 was published on November 6.</p>
@@ -222,6 +553,7 @@
 <li><strong>Compare logins for the days your logs still cover.</strong> Every SSL VPN session should line up with a sign-in at your identity provider. A VPN session with no matching single sign-on record is worth a closer look.</li>
 <li><strong>Write it down.</strong> Record the model, the version before and after, the date and who did the work. If the upgrade cannot happen this week, log it with a date and an owner in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>. If anything looks wrong in the logs, our <a href="https://circuits.fit/guides/first-30-minutes-security-incident.html">first 30 minutes guide</a> covers what to do first.</li>
 </ol>
+<p>While you are in the firewall’s admin pages, it is a good day to check your backups too. Make sure at least one copy sits outside the network the firewall protects, and that you have tried a restore. <a data-aff="idrive" href="https://www.idrive.com/p=circuitcap" rel="sponsored noopener" target="_blank">IDrive online backup</a> is one option for laptops and file servers. <small>Paid link: we may earn a commission.</small></p>
 <h2>What to watch next</h2>
 <ul>
 <li><strong>SonicWall’s advisory.</strong> It says SonicWall investigated a report of potential exploitation but gives no detail. Watch for a revision that adds indicators or changes the workaround.</li>
@@ -244,7 +576,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Your IT provider updated ScreenConnect. Did it update the technicians’ PCs too?</title>
@@ -303,7 +636,8 @@
 <li><a href="https://circuits.fit/tools/vendor-claim-checker.html">Vendor claim checker</a> — Separate a speed or savings claim from who measured it and what the bill still is.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Your carrier must offer a free SIM lock by December 17. Turn it on for the phones that approve payments.</title>
@@ -313,6 +647,7 @@
 <description>The FCC’s SIM swap rules took effect on November 17, 2026, and carriers must comply by December 17. They require a free lock against SIM changes, an alert before any SIM change, and a free way to report fraud. Here is what to switch on this week, and what the rules do not cover yet.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">On November 17, 2026, the Federal Communications Commission’s SIM swap rules took effect, three years after the agency adopted them. Mobile carriers must comply by December 17. The part a small business can use right away is simple: every carrier will have to offer a free lock that stops anyone from moving your phone number to a new SIM until you take the lock off.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <p>That matters because many firms still tie money to a phone number. Bank sign-in codes arrive by text message. Payroll and Microsoft 365 accounts fall back to SMS. Vendors call a mobile number to confirm a change in bank details. If a criminal talks a carrier into moving that number to their own SIM, the codes and the calls go to them. The new rules give you a free control and a warning. They take a few minutes per phone to use.</p>
 <h2>What happened</h2>
 <p>The Federal Register notice published on November 17 (91 FR 73684) comes from the FCC’s Wireline Competition Bureau. It says the White House Office of Management and Budget approved the paperwork requirements behind the 2023 rules on January 15, 2025, which was the last step before they could take effect. The notice makes the new paragraphs of the FCC’s customer-data rule, 47 CFR 64.2010(h), effective November 17, 2026, and sets December 17, 2026 as the date carriers must comply.</p>
@@ -350,6 +685,7 @@
 <li><strong>Know the warning sign.</strong> If a work phone suddenly shows no service or emergency calls only, and the network is fine for everyone else, call the carrier from another phone and check for a SIM change.</li>
 </ol>
 <p>If a payment-approving phone still cannot get the free SIM lock, log it with an owner and a review date in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>.</p>
+<p>If your own passwords are the next weak spot, a password manager makes unique ones painless. A personal plan is enough for an owner or a solo freelancer: <a data-aff="nordpass" href="https://go.nordpass.io/aff_c?offer_id=488&amp;aff_id=159922&amp;url_id=9356" rel="sponsored noopener" target="_blank">NordPass personal</a> is one option. <small>Paid link: we may earn a commission.</small> Whichever you use, turn on an authenticator app or passkey for the same accounts.</p>
 <h2>What to watch next</h2>
 <ul>
 <li><strong>December 17.</strong> The compliance date. Expect carriers to add or rename lock settings and publish account protection pages around then.</li>
@@ -372,7 +708,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Relaunch Chrome this week. Check it shows 157.0.8103.50/.51 or later.</title>
@@ -412,7 +749,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Notion AI chat transcripts were exposed at a vendor. Keep passwords out of the chat.</title>
@@ -447,7 +785,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>An OpenSSH bug lets attackers skip the password on some Linux servers. CISA’s deadline is November 12.</title>
@@ -511,7 +850,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Cisco BroadWorks is on CISA’s exploited list. Ask your phone provider if they patched.</title>
@@ -564,7 +904,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Copilot usage billing moved to early 2027. Set your spending limit before you buy.</title>
@@ -574,6 +915,8 @@
 <description>Microsoft now says new Microsoft 365 Copilot Business purchases through resellers will switch on usage-based billing by default in January to March 2027, not December 1. The default is 4,000 Copilot Credits per user per month, it applies across the tenant, and it can be capped at zero but not turned off.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf"><strong>Updated December 2, 2026:</strong> we re-checked Microsoft’s November Partner Center announcement on December 2. It still says the default-on rollout is planned to begin in January to March 2027, so there was no December 1 switch. The December 1 offer change below has now taken effect.</p>
+
+
 <p>Microsoft has moved the date when new Microsoft 365 Copilot Business purchases through resellers switch on usage-based billing by default. In a Partner Center announcement dated November 3, 2026, it said the change now arrives during its fiscal 2027 third quarter, January to March 2027, instead of December 1, 2026.</p>
 <p>The date moved. The design did not. When it lands, a new Copilot Business purchase through the Cloud Solution Provider (CSP) program will set up usage billing for the whole tenant, with a default limit of 4,000 Copilot Credits per user per month. If you buy Microsoft 365 through a reseller, the useful step this quarter is to agree, in writing, what that limit should be before anyone adds a seat.</p>
 <h2>What happened</h2>
@@ -618,7 +961,7 @@
 <li><strong>A firm date.</strong> “January to March 2027” is a plan. Microsoft has said it will announce the sandbox date in advance. Watch the Partner Center announcements page for the general availability date.</li>
 <li><strong>A published per-credit price.</strong> Until it is on a Microsoft page, any dollar ceiling on the 4,000-credit default is an estimate.</li>
 <li><strong>December 1 offer changes, now live.</strong> The base-subscription requirement is gone for new offers. Confirm your quote uses the offer and promotion you expect.</li>
-<li><strong>The $18 promotion ends December 31.</strong> Microsoft’s pricing page still showed Copilot Business at $18.00, down from $21.00, on December 2. The promotion terms we read on November 11 run to December 31, 2026, so budget a January purchase at list unless your reseller confirms otherwise.</li>
+<li><strong>The $18 promotion ends December 31.</strong> Microsoft’s pricing page still showed Copilot Business at $18.00, down from $21.00, on December 8, and its offer terms, re-read that day, still run from July 1 to December 31, 2026. Budget a January purchase at list unless your reseller confirms otherwise.</li>
 </ul>
 <p>If you want a second pair of eyes on a Microsoft 365 quote or renewal, including the Copilot lines and spending limits, our $79 <a href="https://circuits.fit/services/microsoft-365-renewal-check.html">Microsoft 365 Renewal Check</a> covers it.</p>
 <p>If Microsoft 365 is one of several renewals coming up, the <a href="https://circuits.fit/services/renewal-audit.html">Renewal Audit</a> reviews up to 25 for a fixed $199. If you would rather track them yourself, the <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack">Renewal &amp; Risk Operator Pack</a> ($29) includes a renewal scorecard spreadsheet, and the free <a href="https://circuits.fit/tools/software-renewal-scorecard.html">software renewal scorecard</a> runs in your browser.</p>
@@ -629,6 +972,7 @@
 <li><a href="https://learn.microsoft.com/en-us/partner-center/announcements/2026-october" rel="noopener">Microsoft Partner Center, October 2026 announcements</a> (new Copilot offers without a base subscription from December 1, 2026; add-on offers end of sale in CSP December 1)</li>
 <li><a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/expanding-the-availability-of-copilot/4578077" rel="noopener">Microsoft Copilot Blog, “Expanding the availability of Copilot”</a>, December 1, 2026 (Copilot can be bought without a Microsoft 365 subscription from December 1; Work IQ and Copilot in Outlook, Teams and Office apps need a Microsoft 365 license)</li>
 <li><a href="https://www.microsoft.com/en-us/copilot/pricing/business" rel="noopener">Microsoft, Copilot for business pricing</a>, checked November 11, 2026 (Copilot Business add-on $21.00, shown at $18.00 per user per month paid yearly under a July 1 to December 31, 2026 promotion; $18.00 still shown December 2, 2026)</li>
+<li><a href="https://www.microsoft.com/en-us/microsoft-365-copilot/pricing" rel="noopener">Microsoft, Microsoft 365 Copilot plans and pricing</a>, offer terms re-read December 8, 2026 (discount available July 1 to December 31, 2026; first year only; annual commitment; auto-renews)</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/microsoft-365-renewal-price-increase.html">Your Microsoft 365 renewal price, line by line</a>, <a href="https://circuits.fit/tools/software-renewal-scorecard.html">software renewal scorecard</a>, and <a href="https://circuits.fit/topics/renewals-saas-spend.html">Renewals and SaaS spend</a>, every renewal briefing, guide and tool in one place.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
@@ -637,7 +981,8 @@
 <li><a href="https://circuits.fit/tools/software-renewal-scorecard.html">Software renewal scorecard</a> — Score a renewal as keep, renegotiate, or replace, and copy a six-line vendor agenda.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns your Microsoft 365 renewal at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Barracuda appliances are on CISA’s exploited list. Check firmware this week.</title>
@@ -647,6 +992,7 @@
 <description>CISA added two Barracuda flaws to its Known Exploited Vulnerabilities catalog on November 10, with a due date of November 13. Barracuda has identified exploitation activity affecting a small number of organizations. Confirm the latest firmware and patches, keep the admin interface off the internet, and review the device if that page was reachable.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">On November 10, 2026, the U.S. Cybersecurity and Infrastructure Security Agency added two Barracuda flaws to its Known Exploited Vulnerabilities catalog. The federal due date is November 13. The night before, Barracuda updated its advisory to say it had identified exploitation activity affecting a small number of organizations.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <p>If your business uses a Barracuda Email Security Gateway, or one of several other Barracuda appliances, treat it as a job for this week: confirm the latest firmware and patches are on, turn automatic patching back on if it was turned off, and keep the administrative interface off the public internet.</p>
 <h2>What happened</h2>
 <p>Barracuda published the advisory on November 2. It describes two vulnerabilities. <strong>CVE-2026-116606</strong> is a pre-authentication authorization bypass in the Email Security Gateway, with a CVSS score of 9.3. <strong>CVE-2026-111560</strong> is a command injection flaw, with a CVSS score of 8.6.</p>
@@ -666,6 +1012,7 @@
 <li><strong>If the admin page was exposed, do a forensic review.</strong> Installing a patch does not undo a change an attacker may already have made. CISA’s catalog entries for both flaws are marked for forensic triage. Ask your provider to look for unexpected configuration changes, unexpected backup restores, timezone changes, and unusual administrator activity, then follow Barracuda’s current guidance.</li>
 </ol>
 <p>If a device cannot be patched this week, or you are still waiting on a provider’s answer, log it with an owner and a review date in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>.</p>
+<p>Once the appliance is sorted, check your own backups. Keep one copy off the network the device sits on, and write down the date of your last test restore. <a data-aff="idrive" href="https://www.idrive.com/p=circuitcap" rel="sponsored noopener" target="_blank">IDrive online backup</a> is one way to do that for laptops and file servers. <small>Paid link: we may earn a commission.</small></p>
 <h2>Questions to ask your IT provider</h2>
 <ul>
 <li>Do we run a Barracuda Email Security Gateway, Load Balancer ADC, Message Archiver, WAF, WAF Control Center, or Web Security Gateway, including any appliance you manage for us?</li>
@@ -690,7 +1037,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>N-able took N-central offline. Ask your MSP if they use it.</title>
@@ -732,7 +1080,8 @@
 <li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
 </ul>
 <p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
-</section>]]></content:encoded>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Four AI spending reports in one week. The budget is outrunning the measurement.</title>
@@ -789,7 +1138,8 @@
 <li><a href="https://www.cfo.com/news/cfos-expect-ai-to-pay-off-in-2-years-RGP-survey/873512/" rel="noopener">CFO.com, “CFOs expect AI to pay off in 2 years: survey,”</a> November 3, 2026</li>
 <li><a href="https://www.cloudzero.com/blog/ai-budget-season/" rel="noopener">CloudZero, “AI budget season: 87% are raising it, 61% can’t justify it,”</a> November 2, 2026 (vendor survey)</li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/gartner-revised-the-ai-bill.html">Gartner revised the AI bill</a> and <a href="https://circuits.fit/topics/ai-costs.html">all AI cost briefings</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/gartner-revised-the-ai-bill.html">Gartner revised the AI bill</a> and <a href="https://circuits.fit/topics/ai-costs.html">all AI cost briefings</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Zyxel GS1900: the June patch did not stop the exploit</title>
@@ -799,6 +1149,7 @@
 <description>An exploit used against 996 GS1900 switches still worked on firmware patched in June. The fix is 2.90 Patch 3, released October 22. Reopen the ticket you closed.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">If your team closed a ticket for Zyxel GS1900 switches after the June patch, reopen it. Zyxel published an advisory on November 3, 2026 for a second flaw in the same switches, CVE-2026-107441, and researchers at Binarly found that the exploit attackers used against nearly 1,000 of these switches still worked on firmware that carried the June fix. The real fix is the 2.90 Patch 3 firmware, which Zyxel posted on October 22 and October 23.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <p>This is a small-office story. The GS1900 is an inexpensive managed switch that tends to sit in branch closets and under desks, which is exactly where nobody checks firmware twice. It is also a clean example of a lesson that applies to any risk register: a patch installed is not the same as a risk closed.</p>
 <h2>What happened, in order</h2>
 <ul>
@@ -869,7 +1220,8 @@
 <li><a href="https://www.helpnetsecurity.com/2026/11/05/zyxel-cve-2026-107441-exploit/" rel="noopener">Help Net Security, “Patched Zyxel GS1900 switches remained open to in-the-wild exploit,”</a> November 5, 2026</li>
 <li><a href="https://www.bleepingcomputer.com/news/security/zyxel-fixes-zero-day-exploited-to-hack-nearly-1-000-network-switches/" rel="noopener">BleepingComputer, “Zyxel fixes zero-day exploited to hack nearly 1,000 network switches,”</a> November 4, 2026</li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/kev-patch-tuesday-calendar-nov-10-13.html">Next week’s patch calendar</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">all security briefings</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/kev-patch-tuesday-calendar-nov-10-13.html">Next week’s patch calendar</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">all security briefings</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Next week’s patch calendar: four KEV deadlines and a Patch Tuesday</title>
@@ -945,7 +1297,8 @@
 <li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noopener">BOD 26-04, Prioritizing Security Updates Based on Risk</a></li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/wordpress-core-upgrade-race-cisa-kev.html">WordPress is on the exploited catalog. Get to 7.1.4 this week.</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
-<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>]]></content:encoded>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Your Microsoft 365 renewal price, line by line</title>
@@ -955,6 +1308,7 @@
 <description>Microsoft’s July 1 list prices reach each customer at its next renewal. Business Basic rises 16%, Business Standard 12%, Premium does not move. The math for 10 and 25 seats.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">Microsoft raised list prices on most Microsoft 365 business and enterprise suites on July 1, 2026. Existing customers stay on their current price until renewal, so the increase reaches each firm on its own renewal date. For a business on an annual term, that means renewals landing between now and mid-2027 are when the new price shows up on the invoice.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <p>Here is what changed, line by line, with the math for a 10-person and a 25-person firm, and what to check before you sign.</p>
 <h2>What Microsoft changed</h2>
 <p>Microsoft announced the update on December 4, 2025. Its Licensing Resources page, dated February 16, 2026 and re-read on November 4, 2026, sets out the details:</p>
@@ -1035,7 +1389,8 @@
 <ul class="sources">
 <li><a href="https://www.microsoft.com/en-us/licensing/news/2026-m365-packaging-pricing-updates" rel="noopener">Microsoft Licensing Resources, “Microsoft 365 Pricing and Packaging Updates,”</a> February 16, 2026, checked November 4, 2026</li>
 </ul>
-<p>Related: <a href="https://circuits.fit/guides/software-renewal-tracker-template.html">How to build a software renewal tracker</a> and <a href="https://circuits.fit/articles/software-buying-is-an-operating-skill.html">Software buying is an operating skill</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/guides/software-renewal-tracker-template.html">How to build a software renewal tracker</a> and <a href="https://circuits.fit/articles/software-buying-is-an-operating-skill.html">Software buying is an operating skill</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your Microsoft 365 renewal at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Write the staff AI policy now. The federal-state fight will not write it for you.</title>
@@ -1103,7 +1458,8 @@
 <li><a href="https://www.federalregister.gov/documents/2026/10/01/2026-20143/rule-on-impersonation-of-government-and-businesses" rel="noopener">Federal Register, Federal Trade Commission, “Rule on Impersonation of Government and Businesses,”</a> advance notice of proposed rulemaking, 91 FR 62347, October 1, 2026, comments close November 30, 2026</li>
 <li><a href="https://doi.org/10.6028/NIST.AI.600-1" rel="noopener">NIST AI 600-1, Generative AI Profile of the AI Risk Management Framework</a></li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/board-questions-generative-ai.html">Board questions on generative AI</a> and <a href="https://circuits.fit/tools/agent-inventory.html">AI agent inventory</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/board-questions-generative-ai.html">Board questions on generative AI</a> and <a href="https://circuits.fit/tools/agent-inventory.html">AI agent inventory</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>How to choose a password manager for a small business</title>
@@ -1114,7 +1470,8 @@
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">Most small firms already have a password manager. It is a spreadsheet called “logins,” a sticky note on the office manager’s monitor, and the owner’s memory. That works until someone leaves, a vendor account gets taken over, or a cyber insurance application asks how shared credentials are controlled.</p>
 <p>This guide compares the business password managers a small firm is most likely to shortlist, 1Password, Bitwarden, NordPass and Keeper, on the things that matter at 5 to 100 seats: who can see what, how fast you can cut off a leaver, whether it works with the sign-in system you already have, and what it costs. Prices were checked on each vendor’s own pricing page on November 4, 2026. Where a vendor’s page did not show a price we could read, we say so instead of guessing.</p>
-<p class="tool-banner"><strong>Disclosure.</strong> Circuit &amp; Capital is an affiliate of Nord Security, RoboForm and IDrive. Links marked “Paid link” may earn us a commission at no cost to you. That does not change the comparison: every vendor here is judged on the same list, and the cheapest or most open option is named where it wins.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
+<p>Every vendor here is judged on the same list, and the cheapest or most open option is named where it wins.</p>
 <h2 id="why">Why a business vault, not a spreadsheet</h2>
 <p>A shared spreadsheet fails in three predictable ways. Everyone with the file can see every password, so there is no way to give the bookkeeper the bank portal without also giving her the domain registrar. There is no record of who opened what. And when someone leaves, the only safe move is to change every password they could have seen, which nobody does.</p>
 <p>A business password manager fixes those three things. Each person gets their own encrypted vault. Shared items live in shared vaults or folders that you grant by role. The admin console shows who has access, and removing a person removes their access to shared items in one step. The vendors in this guide all describe their products as end-to-end or zero-knowledge encrypted, meaning the vendor stores your data but cannot read it.</p>
@@ -1131,8 +1488,27 @@
 <li><strong>A security record.</strong> Independent audits and certifications such as SOC 2 Type II and ISO 27001. All four vendors list at least one on their pricing pages.</li>
 </ul>
 
+<h2 id="pricing">Pricing at a glance: Bitwarden, NordPass and RoboForm</h2>
+<p>Prices below were read from each vendor’s own pricing page on December 5, 2026. U.S. dollars, annual billing, taxes extra. Where a page did not show a price we could read, the table says “see pricing page” rather than guess. First-year discounts and promotions change often.</p>
+<p class="tool-scroll-note">Swipe the table sideways to see every column.</p>
+<div class="tool-table-wrap">
+<table>
+<thead><tr><th>Product and plan</th><th>Price</th><th>12-person firm, per year</th><th>Good to know</th></tr></thead>
+<tbody>
+<tr><td>Bitwarden Teams</td><td>$4 per user per month</td><td>$576</td><td>Directory sync and SCIM. Free trial. <a href="https://bitwarden.com/pricing/" rel="noopener">Bitwarden pricing</a>. No affiliate link.</td></tr>
+<tr><td>Bitwarden Enterprise</td><td>$6 per user per month</td><td>$864</td><td>SSO and enterprise policies. <a href="https://bitwarden.com/pricing/" rel="noopener">Bitwarden pricing</a>.</td></tr>
+<tr><td>Bitwarden Premium (one person)</td><td>$19.80 a year ($1.65 a month)</td><td>Not for teams</td><td>A free plan also exists for individuals.</td></tr>
+<tr><td><a data-aff="nordpass" href="https://go.nordpass.io/aff_c?offer_id=754&amp;aff_id=159922" rel="sponsored noopener" target="_blank">NordPass Business</a> (Teams, Business and Enterprise tiers)</td><td>See pricing page</td><td>See pricing page</td><td>Prices load dynamically and could not be read. Teams is capped at 10 users, so 12 people need Business or Enterprise (Enterprise has a 5-user minimum). No-card trial and a 14-day refund window. <small>Paid link: we may earn a commission.</small></td></tr>
+<tr><td><a data-aff="nordpass" href="https://go.nordpass.io/aff_c?offer_id=488&amp;aff_id=159922&amp;url_id=9356" rel="sponsored noopener" target="_blank">NordPass personal</a> (owner or solo)</td><td>See pricing page</td><td>Not for teams</td><td>A free plan and paid Premium and Family plans are listed. <small>Paid link: we may earn a commission.</small></td></tr>
+<tr><td><a data-aff="roboform" href="https://www.rsbrjk4ik.com/C5PWF1/KMKS9/" rel="sponsored noopener" target="_blank">RoboForm Business</a></td><td>$3.33 per user per month, billed annually (renews at $39.95 a year)</td><td>About $480</td><td>One business plan with SSO and SCIM. Free trial. <small>Paid link: we may earn a commission.</small></td></tr>
+<tr><td><a data-aff="roboform" href="https://www.rsbrjk4ik.com/C5PWF1/KMKS9/" rel="sponsored noopener" target="_blank">RoboForm Premium</a> (one person)</td><td>$2.49 a month, billed annually (renews at $29.88 a year)</td><td>Not for teams</td><td>30-day money-back guarantee. A free single-device plan also exists. <small>Paid link: we may earn a commission.</small></td></tr>
+</tbody>
+</table>
+</div>
+<p>The 12-person column is the listed monthly price × 12 people × 12 months. It is not a quote. For 1Password and Keeper, see the comparison below.</p>
+
 <h2 id="compare">The main options, compared</h2>
-<p>Annual billing, U.S. dollars, per user per month unless stated, as shown on each vendor’s pricing page on November 4, 2026. Taxes are extra. Plans and promotions change often; confirm on the vendor’s page before you buy.</p>
+<p>Annual billing, U.S. dollars, per user per month unless stated, as shown on each vendor’s pricing page on November 4, 2026 (Bitwarden prices rechecked December 5, 2026). Taxes are extra. Plans and promotions change often; confirm on the vendor’s page before you buy.</p>
 <p class="tool-scroll-note">Swipe the table sideways to see every column.</p>
 <div class="tool-table-wrap">
 <table>
@@ -1216,8 +1592,11 @@
 <h2>Sources</h2>
 <ul class="sources">
 <li><a href="https://1password.com/business-pricing" rel="noopener">1Password, Business and Teams pricing</a>, checked November 4, 2026</li>
-<li><a href="https://bitwarden.com/pricing/business/" rel="noopener">Bitwarden, business pricing</a>, checked November 4, 2026</li>
-<li><a href="https://nordpass.com/plans/business/" rel="noopener">NordPass, business plans</a>, checked November 4, 2026</li>
+<li><a href="https://bitwarden.com/pricing/business/" rel="noopener">Bitwarden, business pricing</a>, checked November 4 and December 5, 2026</li>
+<li><a href="https://bitwarden.com/pricing/" rel="noopener">Bitwarden, plans and pricing</a>, checked December 5, 2026</li>
+<li><a href="https://www.roboform.com/business/pricing" rel="noopener">RoboForm, business plans and pricing</a>, checked December 5, 2026</li>
+<li><a href="https://www.roboform.com/pricing-personal" rel="noopener">RoboForm, personal plans and pricing</a>, checked December 5, 2026</li>
+<li><a href="https://go.nordpass.io/aff_c?offer_id=754&amp;aff_id=159922" rel="sponsored noopener" target="_blank">NordPass, business plans</a> (affiliate link), checked November 4, 2026; prices not readable on December 5, 2026</li>
 <li><a href="https://www.keepersecurity.com/pricing/business-and-enterprise.html" rel="noopener">Keeper, business and enterprise pricing</a>, checked November 4, 2026</li>
 </ul>
 <section aria-labelledby="related-briefing" class="guide-related">
@@ -1287,7 +1666,8 @@
 <li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noopener">BOD 26-04, Prioritizing Security Updates Based on Risk</a></li>
 </ul>
 <p>Related: <a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a>, the free tool used above, <a href="https://circuits.fit/articles/ivanti-gitlab-cisco-kev-deadlines.html">Three exploited bugs, three deadlines: Ivanti, GitLab and Cisco VPN</a>, the previous catalog briefing, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
-<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>]]></content:encoded>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Three exploited bugs, three deadlines: Ivanti, GitLab and Cisco VPN</title>
@@ -1297,6 +1677,7 @@
 <description>CISA added two Ivanti Connect Secure bugs on October 30, chained with an October 13 flaw for unauthenticated command execution, one due November 2. GitLab and Cisco VPN bugs listed a day earlier are due November 1.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">On Friday, October 30, 2026, CISA added two more Ivanti Connect Secure bugs to its Known Exploited Vulnerabilities catalog: CVE-2026-111357, a missing authentication flaw that allows privilege escalation, and CVE-2026-118527, a predictable identifier flaw that lets an authenticated attacker upload files to a known location on disk. The federal due date for the first is November 2, three days after listing. The day before, CISA listed a GitLab remote code execution bug, CVE-2026-97229, and a Cisco firewall VPN denial-of-service bug, CVE-2026-76418, both due November 1.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <p>Three exploited bugs with deadlines inside three days is unusual. Two of them sit on remote-access VPN appliances, the front door for staff working off site. The third sits on a self-managed code server that often holds deployment credentials. If your organization runs any of the three, this is weekend work, not next-sprint work.</p>
 <h2>What happened</h2>
 <ul>
@@ -1348,6 +1729,7 @@
 <li><strong>Calendar.</strong> Put January 31, 2027 for Connect Secure 22.8 in the <a href="https://circuits.fit/tools/software-renewal-scorecard.html">software renewal scorecard</a>.</li>
 </ol>
 <p><strong>End-of-life dates at renewal.</strong> A forced migration is easiest to price before the contract renews. The <a href="https://circuits.fit/services/renewal-audit.html">Renewal Audit</a> reviews up to 25 software renewals for a fixed $199 and returns a written report in 5 business days. If you would rather run it yourself, the <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack">Renewal &amp; Risk Operator Pack</a> ($29) has spreadsheet versions of the renewal scorecard and the risk exception register. To get KEV additions like these in a weekly digest, the <a href="https://circuits.fit/grok-bot-pack/">free Grok Bot prompt pack</a> includes a report-only CISA KEV digest routine.</p>
+<p>A VPN gateway under attack is also a prompt to confirm that a recent backup exists somewhere the gateway’s network cannot reach, and that someone has restored from it. <a data-aff="idrive" href="https://www.idrive.com/p=circuitcap" rel="sponsored noopener" target="_blank">IDrive online backup</a> is one option for laptops and file servers. <small>Paid link: we may earn a commission.</small></p>
 <h2>What to watch next</h2>
 <p>Watch whether CISA or Ivanti publish further indicators for the Connect Secure chain, and whether the ransomware field changes from “Unknown” to “Known.” Watch for vendors outside GitLab naming the Ruby regex fixes in their own advisories. Watch whether Ruby requests its own CVE identifiers; its post says it has not, for now. And watch the November 13 due date for CVE-2026-118527, the last of this group.</p>
 <h2>Sources</h2>
@@ -1361,7 +1743,8 @@
 <li>NVD entries <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111357" rel="noopener">CVE-2026-111357</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118527" rel="noopener">CVE-2026-118527</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97229" rel="noopener">CVE-2026-97229</a> and <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-76418" rel="noopener">CVE-2026-76418</a></li>
 <li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noopener">CISA BOD 26-04, Prioritizing Security Updates Based on Risk</a></li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/cisa-kev-magento-brotli-velocloud.html">CISA added Magento and a compression library</a>, the previous catalog roundup, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/cisa-kev-magento-brotli-velocloud.html">CISA added Magento and a compression library</a>, the previous catalog roundup, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>CISA added Magento and a compression library. Ask who owns the patch.</title>
@@ -1412,7 +1795,8 @@
 <li>NVD entries <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48356" rel="noopener">CVE-2026-48356</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111497" rel="noopener">CVE-2026-111497</a> and <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114625" rel="noopener">CVE-2026-114625</a></li>
 <li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noopener">CISA BOD 26-04, Prioritizing Security Updates Based on Risk</a></li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/php2shell-php-rce-vendor-inventory.html">PHP2Shell was probed before the patch</a>, the same vendor-inventory logic for PHP, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/php2shell-php-rce-vendor-inventory.html">PHP2Shell was probed before the patch</a>, the same vendor-inventory logic for PHP, and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>The SEC’s 2027 exam list names deepfakes and vendor oversight</title>
@@ -1455,7 +1839,8 @@
 <li><a href="https://www.sec.gov/newsroom/press-releases/2026-109-sec-announces-fiscal-year-2027-examination-priorities" rel="noopener">SEC press release 2026-109, “SEC Announces Fiscal Year 2027 Examination Priorities,”</a> October 23, 2026</li>
 <li><a href="https://www.sec.gov/files/2027-exam-priorities.pdf" rel="noopener">SEC Division of Examinations, “Examination Priorities: Fiscal Year 2027”</a> (PDF), section VII, “Risk Areas Impacting Various Market Participants,” and the message from the leadership team</li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">The SEC clock starts at material</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">The SEC clock starts at material</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns vendor risk at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>How to Build a Software Renewal Tracker</title>
@@ -1878,7 +2263,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/" rel="noopener">CJ Moses, “Amazon Threat Intelligence identifies PHP2Shell exploitation prior to public disclosure in MadPot,”</a> AWS Security Blog, October 21, 2026</li>
 <li><a href="https://www.sophos.com/en-us/blog/proof-of-concept-exploit-released-for-php-vulnerabilities-109618-109619" rel="noopener">Sophos Counter Threat Unit, “Proof-of-concept exploit released for PHP vulnerabilities,”</a> updated October 22, 2026, 16:18 UTC, corrected October 22, 2026, 21:21 UTC</li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/beyondtrust-remote-support-zero-day.html">The BeyondTrust bug was used before the patch. Check the logs.</a>, the same lookback logic for a remote-support appliance, and <a href="https://circuits.fit/articles/cisa-listed-three-bugs-attackers-are-using.html">CISA listed three bugs attackers are already using</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/beyondtrust-remote-support-zero-day.html">The BeyondTrust bug was used before the patch. Check the logs.</a>, the same lookback logic for a remote-support appliance, and <a href="https://circuits.fit/articles/cisa-listed-three-bugs-attackers-are-using.html">CISA listed three bugs attackers are already using</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>The BeyondTrust bug was used before the patch. Check the logs.</title>
@@ -1936,7 +2322,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102764" rel="noopener">NVD entry, CVE-2026-102764</a></li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/php2shell-php-rce-vendor-inventory.html">PHP2Shell was probed before the patch (October 22)</a>, <a href="https://circuits.fit/articles/citrix-netscaler-is-on-the-catalog-again.html">Citrix NetScaler is on the exploited catalog again</a>, <a href="https://circuits.fit/articles/cisa-listed-three-bugs-attackers-are-using.html">CISA listed three bugs attackers are already using</a>, and the guide <a href="https://circuits.fit/guides/limit-what-an-agent-can-touch.html">Limit what an agent can touch</a>, which applies the same least-privilege logic to automated access.</p>
-<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>]]></content:encoded>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Gartner AI infrastructure impairment: the $3.5 trillion forecast and neoclouds</title>
@@ -1986,7 +2373,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.businesswire.com/news/home/20261021492736/en/Gartner-Forecasts-Worldwide-IT-Spending-to-Grow-15-in-2027-Totaling-%247.35-Trillion" rel="noopener">Gartner via Business Wire, “Worldwide IT Spending to Grow 15% in 2027, Totaling $7.35 Trillion,”</a> October 21, 2026 (data center systems and memory pricing)</li>
 <li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-16-gartner-forecasts-worldwide-ai-spending-to-grow-49-point-5-percent-in-2026" rel="noopener">Gartner, worldwide AI spending forecast</a>, September 16, 2026 (context, covered in our earlier briefing)</li>
 </ul>
-<p>The gap of about $4.9 trillion and the 42% coverage ratio are Circuit &amp; Capital’s arithmetic from Gartner’s published figures, not Gartner numbers. Related: <a href="https://circuits.fit/articles/gartner-revised-the-ai-bill.html">Gartner revised the AI bill</a>, <a href="https://circuits.fit/articles/private-credit-software.html">Private credit is quietly funding the software roll-up</a>, and the guide <a href="https://circuits.fit/guides/how-to-read-a-saas-renewal.html">How to read a SaaS renewal</a>.</p>]]></content:encoded>
+<p>The gap of about $4.9 trillion and the 42% coverage ratio are Circuit &amp; Capital’s arithmetic from Gartner’s published figures, not Gartner numbers. Related: <a href="https://circuits.fit/articles/gartner-revised-the-ai-bill.html">Gartner revised the AI bill</a>, <a href="https://circuits.fit/articles/private-credit-software.html">Private credit is quietly funding the software roll-up</a>, and the guide <a href="https://circuits.fit/guides/how-to-read-a-saas-renewal.html">How to read a SaaS renewal</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Citrix NetScaler Is on the Exploited Catalog Again</title>
@@ -1996,6 +2384,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <description>CISA added CVE-2026-88779 on October 4. The catalog due date is October 7. The September NetScaler rows are a different pair of bugs.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">On Sunday, October 4, 2026, the Cybersecurity and Infrastructure Security Agency published a short alert: one vulnerability had been added to the Known Exploited Vulnerabilities catalog, based on evidence of active exploitation. The name on the alert is CVE-2026-88779, Citrix NetScaler, an improper restriction of operations within the bounds of a memory buffer. The alert does not print a due date. The catalog does. The row was added October 4. The due date is October 7. Known ransomware campaign use is Unknown. Forensic triage is marked Yes. The catalog file that carries those fields, version 2026.10.04, was released the same Sunday. On Monday, October 5, CISA Cyber posted the CVE on X: the agency had added Citrix NetScaler vulnerability CVE-2026-88779, that same memory-buffer weakness, to the catalog, and told readers to apply mitigations.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <p>This briefing is dated October 7, 2026, the same calendar day as the due date on the row. For a Federal Civilian Executive Branch agency, that clock is today. It is the date on the entry. It is not a date that has already slipped, and it is not a date that arrives tomorrow. For a company the directive does not name, the row is still the official statement that CISA has evidence the bug is being used.</p>
 <p>This is an operator note, not a description of how to use the bug. If you run NetScaler ADC or NetScaler Gateway, including under the older names Citrix ADC and Citrix Gateway, the job is to confirm that, open the vendor page the catalog names, apply the fix that page describes, and write down the date. If you do not run it, write that down too, so the next person does not reopen the thread because a contract still says Citrix.</p>
 <h2>What the row actually says</h2>
@@ -2020,6 +2409,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <p>Do not turn the line into a claim that you were or were not compromised. The catalog’s Yes on forensic triage tells agencies to look, under the guidance CISA linked. It does not tell a private company what its logs will show. Unknown on ransomware stays Unknown until CISA changes the field.</p>
 <p>If the same week produces a question from a public company, the patch date and the materiality date are different clocks. Item 1.05 of Form 8-K runs from the materiality determination, not from the morning a CVE is added to the catalog. A known-exploited bug is not automatically a material incident. It is a fact your customer’s counsel may ask you to explain quickly: what you run, what you patched, and when you decided the incident was or was not material. The note on that clock is <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">the SEC piece</a>. The checklist beside it is <a href="https://circuits.fit/guides/before-the-sec-eight-k.html">Before the Form 8-K clock</a>.</p>
 <p>If the box is in the rack, the page to finish is CTX697174. If the box is not yours, the sentence to send is the one that says so, with the date on it. The monthly window can still exist. This row does not wait for it.</p>
+<p>One side task while the change is open: confirm you have a backup stored outside the network this gateway fronts, and note when you last restored from it. <a data-aff="idrive" href="https://www.idrive.com/p=circuitcap" rel="sponsored noopener" target="_blank">IDrive online backup</a> is one option. <small>Paid link: we may earn a commission.</small></p>
 <h2>Sources</h2>
 <ul class="sources">
 <li><a href="https://www.cisa.gov/news-events/alerts/2026/10/04/cisa-adds-one-known-exploited-vulnerability-catalog" rel="noopener">CISA alert, one known-exploited vulnerability added to the catalog, October 4, 2026</a> (CVE-2026-88779; the alert does not state the due date)</li>
@@ -2033,7 +2423,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-88771" rel="noopener">CISA catalog, CVE-2026-88771</a> and <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-88772" rel="noopener">CVE-2026-88772</a> (added September 27, due September 30; different notes, including Citrix CTX697096)</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/cisa-listed-three-bugs-attackers-are-using.html">CISA listed three bugs attackers are already using</a> and <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">The SEC clock starts when you decide it matters</a>.</p>
-<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>]]></content:encoded>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal scorecard as spreadsheets, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first day if something looks wrong.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Free tool: AI model cost per finished task</title>
@@ -3044,6 +3435,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <description>AWS’s model is security of the cloud versus security in the cloud. A managed database does not move your backup duty. An EC2 instance does not move the patch duty.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">Amazon Web Services states the shared-responsibility model in public. AWS is responsible for security of the cloud: the hardware, software, networking, and facilities that run AWS services. The customer is responsible for security in the cloud. AWS says that responsibility depends on which services you pick. For Amazon EC2, AWS says the customer manages the guest operating system, including updates and security patches, the application software the customer installs, and the security-group firewall on the instance.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <h2 id="split">The split</h2>
 <p>Read this before a repatriation argument or a board slide that says “AWS is certified, so we are covered.” A certification of the provider’s infrastructure is not a patch on your image, a backup of your bucket, or a rule on your security group. AWS also says customers should look at the services they chose, because the work changes with the service, and because laws and regulations still apply to the customer.</p>
 
@@ -3461,7 +3853,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.sec.gov/files/ia-7023-fact-sheet.pdf" rel="noopener">SEC fact sheet, Investment Adviser and Regulated Fund Custody Rules</a></li>
 <li><a href="https://www.sec.gov/files/rules/proposed/2026/ia-7023.pdf" rel="noopener">SEC proposing release IA-7023</a></li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">The SEC clock starts when you decide it matters</a> and <a href="https://circuits.fit/guides/before-the-sec-eight-k.html">Before the Form 8-K clock</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">The SEC clock starts when you decide it matters</a> and <a href="https://circuits.fit/guides/before-the-sec-eight-k.html">Before the Form 8-K clock</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns IT and software spending at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Astra Ultrafast Is a Speed Claim. The Bill Is Still Yours.</title>
@@ -3493,7 +3886,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://x.com/Gartner_inc/status/2103170129525604515" rel="noopener">Gartner on X, AI cost and coding-agent pricing, September 24, 2026</a></li>
 <li><a href="https://x.com/nvidia/status/2104567031110533431" rel="noopener">NVIDIA on X, Open Agent Safety Platform, September 28, 2026</a></li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/nvidia-put-the-fence-outside-the-agent.html">NVIDIA put the fence outside the agent</a>, the <a href="https://circuits.fit/tools/vendor-claim-checker.html">vendor claim checker</a>, and <a href="https://circuits.fit/guides/put-an-ai-cost-on-one-workflow.html">Put an AI cost on one workflow</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/nvidia-put-the-fence-outside-the-agent.html">NVIDIA put the fence outside the agent</a>, the <a href="https://circuits.fit/tools/vendor-claim-checker.html">vendor claim checker</a>, and <a href="https://circuits.fit/guides/put-an-ai-cost-on-one-workflow.html">Put an AI cost on one workflow</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>NVIDIA Put the Fence Outside the Agent</title>
@@ -3543,7 +3937,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-30-gartner-identifies-top-five-actions-for-cisos-to-take-by-end-of-2026" rel="noopener">Gartner, five CISO actions, September 30, 2026</a> (the 54% access figure)</li>
 <li><a href="https://x.com/Gartner_inc/status/2105322053888811405" rel="noopener">Gartner on X, CIO budget pressure and the 2027 agenda preview, September 30, 2026</a></li>
 </ul>
-<p>Related on this site: <a href="https://circuits.fit/articles/ciso-five-moves-before-2027.html">Five moves Gartner wants from a CISO before 2027</a>, the <a href="https://circuits.fit/tools/agent-access-limit.html">agent access limit sheet</a>, then <a href="https://circuits.fit/guides/limit-what-an-agent-can-touch.html">Limit what an agent can touch</a>, and <a href="https://circuits.fit/guides/one-page-ai-use-rule.html">A one-page AI use rule</a>.</p>]]></content:encoded>
+<p>Related on this site: <a href="https://circuits.fit/articles/ciso-five-moves-before-2027.html">Five moves Gartner wants from a CISO before 2027</a>, the <a href="https://circuits.fit/tools/agent-access-limit.html">agent access limit sheet</a>, then <a href="https://circuits.fit/guides/limit-what-an-agent-can-touch.html">Limit what an agent can touch</a>, and <a href="https://circuits.fit/guides/one-page-ai-use-rule.html">A one-page AI use rule</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>CISA Listed Three Bugs Attackers Are Already Using</title>
@@ -3585,7 +3980,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-webauth-xr8beuuU" rel="noopener">Cisco advisory linked from the CVE-2026-76504 catalog entry</a></li>
 <li><a href="https://support.apple.com/en-us/149226" rel="noopener">Apple support pages linked from the CVE-2026-86950 catalog entry</a> (<a href="https://support.apple.com/en-us/149228" rel="noopener">149228</a>, <a href="https://support.apple.com/en-us/149229" rel="noopener">149229</a>)</li>
 </ul>
-<p>Related: <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">The SEC clock starts when you decide it matters</a> and <a href="https://circuits.fit/articles/sbom-now-covers-the-suite.html">The software ingredients list now covers the suite</a>. For the second question, “do we run this,” use the <a href="https://circuits.fit/tools/sbom-request-pack.html">SBOM request pack</a>, then <a href="https://circuits.fit/guides/ask-a-vendor-for-an-sbom.html">Ask a vendor for an SBOM</a>.</p>]]></content:encoded>
+<p>Related: <a href="https://circuits.fit/articles/the-sec-clock-starts-at-material.html">The SEC clock starts when you decide it matters</a> and <a href="https://circuits.fit/articles/sbom-now-covers-the-suite.html">The software ingredients list now covers the suite</a>. For the second question, “do we run this,” use the <a href="https://circuits.fit/tools/sbom-request-pack.html">SBOM request pack</a>, then <a href="https://circuits.fit/guides/ask-a-vendor-for-an-sbom.html">Ask a vendor for an SBOM</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Five Moves Gartner Wants from CISOs Before 2027</title>
@@ -3632,7 +4028,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://nvidianews.nvidia.com/news/open-agent-safety-platform" rel="noopener">NVIDIA newsroom, Open Agent Safety Platform, September 28, 2026</a></li>
 <li><a href="https://x.com/Gartner_inc/status/2105322053888811405" rel="noopener">Gartner on X, CIO budget pressure, September 30, 2026</a></li>
 </ul>
-<p>Operator pages: the <a href="https://circuits.fit/tools/agent-access-limit.html">agent access limit sheet</a>, then <a href="https://circuits.fit/guides/limit-what-an-agent-can-touch.html">Limit what an agent can touch</a>, <a href="https://circuits.fit/guides/stop-using-a-voice-as-approval.html">Stop using a voice as approval</a>, and <a href="https://circuits.fit/guides/postquantum-pilot-questions.html">Questions before a post-quantum pilot</a>.</p>]]></content:encoded>
+<p>Operator pages: the <a href="https://circuits.fit/tools/agent-access-limit.html">agent access limit sheet</a>, then <a href="https://circuits.fit/guides/limit-what-an-agent-can-touch.html">Limit what an agent can touch</a>, <a href="https://circuits.fit/guides/stop-using-a-voice-as-approval.html">Stop using a voice as approval</a>, and <a href="https://circuits.fit/guides/postquantum-pilot-questions.html">Questions before a post-quantum pilot</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>The EU AI Act Did Not Slip. The High-Risk Part Did.</title>
@@ -3675,7 +4072,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689" rel="noopener">Regulation (EU) 2024/1689, the Artificial Intelligence Act, EUR-Lex</a></li>
 <li><a href="https://x.com/Gartner_inc/status/2101329994534236667" rel="noopener">Gartner on X, AI literacy requirements “now in effect,” September 19, 2026</a></li>
 </ul>
-<p>Operator pages: <a href="https://circuits.fit/guides/what-article-50-asks-a-buyer.html">What Article 50 asks a buyer</a> and <a href="https://circuits.fit/guides/one-page-ai-use-rule.html">A one-page AI use rule</a>. Earlier briefing: <a href="https://circuits.fit/articles/when-compliance-is-the-product.html">When compliance is the product</a>.</p>]]></content:encoded>
+<p>Operator pages: <a href="https://circuits.fit/guides/what-article-50-asks-a-buyer.html">What Article 50 asks a buyer</a> and <a href="https://circuits.fit/guides/one-page-ai-use-rule.html">A one-page AI use rule</a>. Earlier briefing: <a href="https://circuits.fit/articles/when-compliance-is-the-product.html">When compliance is the product</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns IT and software spending at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>The Software Ingredients List Now Covers the Suite</title>
@@ -3715,7 +4113,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://x.com/CISACyber/status/2103568824733667774" rel="noopener">CISA on X, WordPress, Apple, and Cisco catalog posts, September 25–30, 2026</a> (<a href="https://x.com/CISACyber/status/2105018745106079807" rel="noopener">Apple</a>, <a href="https://x.com/CISACyber/status/2105375718808957053" rel="noopener">Cisco</a>)</li>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-76504" rel="noopener">CISA Known Exploited Vulnerabilities catalog, rows read October 1, 2026</a></li>
 </ul>
-<p>Operator pages: the <a href="https://circuits.fit/tools/sbom-request-pack.html">SBOM request pack</a>, then <a href="https://circuits.fit/guides/ask-a-vendor-for-an-sbom.html">Ask a vendor for an SBOM</a> and <a href="https://circuits.fit/guides/ai-sbom-extra-questions.html">Extra questions for an AI bill of materials</a>.</p>]]></content:encoded>
+<p>Operator pages: the <a href="https://circuits.fit/tools/sbom-request-pack.html">SBOM request pack</a>, then <a href="https://circuits.fit/guides/ask-a-vendor-for-an-sbom.html">Ask a vendor for an SBOM</a> and <a href="https://circuits.fit/guides/ai-sbom-extra-questions.html">Extra questions for an AI bill of materials</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>The SEC Clock Starts When You Decide It Matters</title>
@@ -3748,7 +4147,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://x.com/CISACyber/status/2103568824733667774" rel="noopener">CISA on X, the September 25–30 catalog posts</a> (<a href="https://x.com/CISACyber/status/2105018745106079807" rel="noopener">Apple</a>, <a href="https://x.com/CISACyber/status/2105375718808957053" rel="noopener">Cisco</a>)</li>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-76504" rel="noopener">CISA Known Exploited Vulnerabilities catalog, rows read October 1, 2026</a></li>
 </ul>
-<p>Operator page: <a href="https://circuits.fit/guides/before-the-sec-eight-k.html">Before the Form 8-K clock</a>. Related: <a href="https://circuits.fit/articles/cyber-insurance-it-budgets.html">Cyber insurance is rewriting the IT budget</a>.</p>]]></content:encoded>
+<p>Operator page: <a href="https://circuits.fit/guides/before-the-sec-eight-k.html">Before the Form 8-K clock</a>. Related: <a href="https://circuits.fit/articles/cyber-insurance-it-budgets.html">Cyber insurance is rewriting the IT budget</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your incident disclosure process at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Gartner Revised the AI Bill. Most of It Is Not Your Budget.</title>
@@ -3783,7 +4183,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://x.com/Gartner_inc/status/2105322053888811405" rel="noopener">Gartner on X, CIO budget pressure and the 2027 agenda preview, September 30, 2026</a></li>
 <li><a href="https://x.com/Gartner_inc/status/2103170129525604515" rel="noopener">Gartner on X, managing AI cost is becoming as important as deploying it, September 24, 2026</a></li>
 </ul>
-<p>Earlier briefing: <a href="https://circuits.fit/articles/ai-spend-is-not-the-same-as-ai-return.html">AI spend is not the same as AI return</a>. Operator guides: <a href="https://circuits.fit/guides/ai-spend-vs-return.html">How to tell AI spend from AI return</a>. For one workflow, use <a href="https://circuits.fit/tools/token-cost-margin.html">token cost to gross margin</a>, then <a href="https://circuits.fit/guides/put-an-ai-cost-on-one-workflow.html">Put an AI cost on one workflow</a>.</p>]]></content:encoded>
+<p>Earlier briefing: <a href="https://circuits.fit/articles/ai-spend-is-not-the-same-as-ai-return.html">AI spend is not the same as AI return</a>. Operator guides: <a href="https://circuits.fit/guides/ai-spend-vs-return.html">How to tell AI spend from AI return</a>. For one workflow, use <a href="https://circuits.fit/tools/token-cost-margin.html">token cost to gross margin</a>, then <a href="https://circuits.fit/guides/put-an-ai-cost-on-one-workflow.html">Put an AI cost on one workflow</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Cyber insurance renewal prep for mid-market IT budgets (2026)</title>
@@ -3793,6 +4194,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <description>Preparing a 2026 cyber insurance renewal application: who owns the broker versus IT, the questionnaire items that stall a binder, and how to budget each control as a line item. Collecting evidence for each control is a separate guide.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">Swiss Re’s 2026 cyber view, as covered September 2, still has global premium on track for $16.4 billion, growing about 5% a year since 2022, even as rates fell for a fourth year. The cut shrank: roughly −13% globally in 2025 versus about −5% in 2026, with the U.S. stabilizing faster than Europe. Marsh’s Global Insurance Market Index put the U.S. cyber rate change at −2% in the second quarter of 2026 — the twelfth consecutive quarterly decline globally (−4%). Cheap paper is not a thin application.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <p>Mid-market is the layer insurers still want. Swiss Re’s segment split, in that same coverage, put mid-market at 40–50% penetration and about $4.1 billion of premium. You are not too small to be asked the same five things a large corporate is asked. You are large enough for the no to hurt.</p>
 <h2 id="budget">The questionnaire is a budget</h2>
 <p>Map each yes/no on the form to a named owner, a vendor, and a line on the IT plan. If MFA is “rolling out,” that is a no. If EDR is installed and nobody is on call, that is a no. If backups exist and restores have not been tested, that is a no. Underwriters do not fund a roadmap. They price a current state.</p>
@@ -3865,6 +4267,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><strong>Shared team files with version history:</strong> <a href="https://partner.pcloud.com/r/158738" rel="sponsored noopener" target="_blank">pCloud Business</a>. <small>Paid link: we may earn a commission.</small> Synced storage is not a backup by itself, so pair it with one of the above.</li>
 </ul>
 <p>Prices and the full comparison: <a href="https://circuits.fit/guides/password-manager-and-backup-tools-small-teams.html">password managers and backup tools for small teams</a>.</p>
+<p>Insurers also ask about endpoint protection. Microsoft Defender is already on most Windows machines. For a small team that wants a second-opinion scanner, <a data-aff="malwarebytes" href="https://prf.hn/click/camref:1100l6Ao4W/destination:https%3A%2F%2Fwww.malwarebytes.com%2Fbusiness%2Fteams" rel="sponsored noopener" target="_blank">Malwarebytes Teams</a> is one option. <small>Paid link: we may earn a commission.</small></p>
 </section>
 <h2>Sources</h2>
 <ul class="sources">
@@ -4281,6 +4684,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <description>Controls evidence checklist for cyber insurance: for MFA, EDR, backups, privileged access and an incident retainer, the proof to have ready for an underwriter or a claims adjuster, plus a 60-day plan. Renewal budgeting is a separate guide.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
 <content:encoded><![CDATA[<p class="lead-graf">Swiss Re’s 2026 cyber view, as reported September 2, still has global premium growing even as rates fall for a fourth year (about −5% in 2026 after −13% in 2025). AM Best, via <em>Insurance Journal</em>, had U.S. prices still cutting in the first quarter and a 2025 loss ratio of 53. Cheap paper does not mean a thin application. Underwriters lag the threat. They do not stop asking the same five things.</p>
+<p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <h2 id="stall">The five lines that stall a binder</h2>
 <ol>
 <li><strong>MFA everywhere that matters</strong> — email, VPN, admin, cloud consoles. “Rolling out” is not yes.</li>
@@ -4367,6 +4771,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><strong>Shared team files with version history:</strong> <a href="https://partner.pcloud.com/r/158738" rel="sponsored noopener" target="_blank">pCloud Business</a>. <small>Paid link: we may earn a commission.</small> Synced storage is not a backup by itself, so pair it with one of the above.</li>
 </ul>
 <p>Prices and the full comparison: <a href="https://circuits.fit/guides/password-manager-and-backup-tools-small-teams.html">password managers and backup tools for small teams</a>.</p>
+<p>Insurers also ask about endpoint protection. Microsoft Defender is already on most Windows machines. For a small team that wants a second-opinion scanner, <a data-aff="malwarebytes" href="https://prf.hn/click/camref:1100l6Ao4W/destination:https%3A%2F%2Fwww.malwarebytes.com%2Fbusiness%2Fteams" rel="sponsored noopener" target="_blank">Malwarebytes Teams</a> is one option. <small>Paid link: we may earn a commission.</small></p>
 </section>
 <h2>Sources</h2>
 <ul class="sources">
@@ -4548,7 +4953,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener">McKinsey, “The State of AI: Global Survey 2026”</a> (figures as reported in <a href="https://www.hpcwire.com/aiwire/2026/09/02/mckinsey-report-enterprise-ai-is-becoming-a-two-speed-race/" rel="noopener">HPCwire / AIwire, Sept. 2, 2026</a>)</li>
 <li><a href="https://www.pymnts.com/news/artificial-intelligence/2026/corporate-americas-top-1-spend-7400-per-employee-on-ai/" rel="noopener">PYMNTS, Ramp AI Index and Goldman Sachs earnings note, Aug. 17, 2026</a></li>
 </ul>
-<p>Operator guides: <a href="https://circuits.fit/guides/ai-spend-vs-return.html">How to tell AI spend from AI return</a>. For one workflow, use <a href="https://circuits.fit/tools/token-cost-margin.html">token cost to gross margin</a>, then <a href="https://circuits.fit/guides/put-an-ai-cost-on-one-workflow.html">Put an AI cost on one workflow</a>. The September revision is <a href="https://circuits.fit/articles/gartner-revised-the-ai-bill.html">Gartner revised the AI bill</a>.</p>]]></content:encoded>
+<p>Operator guides: <a href="https://circuits.fit/guides/ai-spend-vs-return.html">How to tell AI spend from AI return</a>. For one workflow, use <a href="https://circuits.fit/tools/token-cost-margin.html">token cost to gross margin</a>, then <a href="https://circuits.fit/guides/put-an-ai-cost-on-one-workflow.html">Put an AI cost on one workflow</a>. The September revision is <a href="https://circuits.fit/articles/gartner-revised-the-ai-bill.html">Gartner revised the AI bill</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>H200 AI chip export licenses: BIS case-by-case review and Korea’s Sept. 1 rules</title>
@@ -4598,7 +5004,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.politico.com/news/2026/07/08/trump-ai-tech-chips-exports-00989167" rel="noopener">Politico, “China hardliners take aim at Commerce Department official,” July 8, 2026</a></li>
 <li><a href="https://www.ajupress.com/view/20260901095455306" rel="noopener">Aju Press, “Korea adds semiconductors to export control list,” Sept. 1, 2026</a></li>
 </ul>
-<p>The quarter checklist and forecast framing are the desk’s. Policy facts are as stated by the sources above.</p>]]></content:encoded>
+<p>The quarter checklist and forecast framing are the desk’s. Policy facts are as stated by the sources above.</p>
+<p class="forward-line">Useful? Forward this to whoever owns IT and software spending at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Cyber Insurance Got Cheaper. The Questionnaire Did Not.</title>
@@ -4637,7 +5044,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.insurancejournal.com/magazines/mag-features/2026/07/27/878813.htm" rel="noopener">Insurance Journal, AM Best U.S. cyber market, July 27, 2026</a></li>
 <li><a href="https://www.fitchratings.com/research/insurance/us-cyber-insurance-premiums-increase-27-05-2026" rel="noopener">Fitch Ratings, “U.S. Cyber Insurance Premiums Increase,” May 27, 2026</a></li>
 </ul>
-<p>Operator guides: <a href="https://circuits.fit/guides/cyber-insurance-checklist-2026.html">Cyber insurance renewal prep for mid-market IT budgets (2026)</a> and <a href="https://circuits.fit/guides/cyber-insurance-controls-checklist.html">What a cyber insurer will still ask</a>. If a public customer is on the policy, the disclosure clock is <a href="https://circuits.fit/guides/before-the-sec-eight-k.html">Before the Form 8-K clock</a>.</p>]]></content:encoded>
+<p>Operator guides: <a href="https://circuits.fit/guides/cyber-insurance-checklist-2026.html">Cyber insurance renewal prep for mid-market IT budgets (2026)</a> and <a href="https://circuits.fit/guides/cyber-insurance-controls-checklist.html">What a cyber insurer will still ask</a>. If a public customer is on the policy, the disclosure clock is <a href="https://circuits.fit/guides/before-the-sec-eight-k.html">Before the Form 8-K clock</a>.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your cyber-insurance renewal form at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Software Buying Is an Operating Skill</title>
@@ -4685,7 +5093,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><strong>Vendor security artifacts.</strong> More buyers are asking for SBOMs and security logs in the contract. If your vendor cannot provide them, that is information about the vendor.</li>
 </ul>
 <h2>Sources</h2>
-<p>This is an operator note. It does not cite a buying survey. The 8% and the seven CRMs are illustrations, not a count.</p>]]></content:encoded>
+<p>This is an operator note. It does not cite a buying survey. The 8% and the seven CRMs are illustrations, not a count.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your software renewals at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>When Compliance Is the Product</title>
@@ -4745,7 +5154,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_en" rel="noopener">EDPB Guidelines 07/2020 on controller and processor</a></li>
 <li><a href="https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2" rel="noopener">AICPA, SOC 2 overview</a></li>
 </ul>
-<p>The dates this desk uses are in the EU briefing. This note does not add a literacy procedure.</p>]]></content:encoded>
+<p>The dates this desk uses are in the EU briefing. This note does not add a literacy procedure.</p>
+<p class="forward-line">Useful? Forward this to whoever owns IT and software spending at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>The AI Productivity Paradox at Mid-Market Companies</title>
@@ -4785,7 +5195,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://x.com/Gartner_inc/status/2105676140887089286" rel="noopener">Gartner on X, October 1, 2026</a>: most organizations are not yet ready to delegate work to AI agents.</li>
 <li><a href="https://x.com/Gartner_inc/status/2103170129525604515" rel="noopener">Gartner on X, September 24, 2026</a>: managing AI cost is becoming as important as deploying it.</li>
 </ul>
-<p>The 20% in the lead is a slide an operator will recognize. It is not a figure from those posts. The three sinks are the desk’s pattern, not a published survey.</p>]]></content:encoded>
+<p>The 20% in the lead is a slide an operator will recognize. It is not a figure from those posts. The three sinks are the desk’s pattern, not a published survey.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Private Credit Is Quietly Funding the Software Roll-Up</title>
@@ -4831,7 +5242,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.federalreserve.gov/publications/financial-stability-report.htm" rel="noopener">Federal Reserve, Financial Stability Report archive</a></li>
 <li><a href="https://www.sec.gov/edgar/search/" rel="noopener">SEC EDGAR full-text search</a>, for BDC 8-K and 10-Q filings.</li>
 </ul>
-<p>The figures above are the Fed’s. The covenant and integration framing, and the “six turns” example, are desk illustration, not a specific deal.</p>]]></content:encoded>
+<p>The figures above are the Fed’s. The covenant and integration framing, and the “six turns” example, are desk illustration, not a specific deal.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your software renewals at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Chip Export Controls and the Suppliers Caught in Between</title>
@@ -4882,7 +5294,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-764/section-764.5" rel="noopener">eCFR, 15 CFR 764.5, Voluntary self-disclosure</a></li>
 <li><a href="https://www.bis.gov/licensing/classify-your-item" rel="noopener">BIS, Classify your item</a> and <a href="https://www.bis.gov/learn-support/export-compliance-programs" rel="noopener">BIS, Export Compliance Programs</a></li>
 </ul>
-<p>The case facts are from BIS. The mid-tier framing, the $40 million supplier and the quarter checklist are the desk’s.</p>]]></content:encoded>
+<p>The case facts are from BIS. The mid-tier framing, the $40 million supplier and the quarter checklist are the desk’s.</p>
+<p class="forward-line">Useful? Forward this to whoever owns IT and software spending at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Cyber Insurance Is Rewriting the IT Budget</title>
@@ -4938,7 +5351,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><strong>Pricing turns.</strong> Soft markets end. Controls you add now will matter more when rates rise again.</li>
 </ul>
 <h2>Sources</h2>
-<p>This note does not cite a premium, a deductible, or a loss ratio. The measured market note is <a href="https://circuits.fit/articles/cyber-got-cheaper-the-questionnaire-did-not.html">Cyber got cheaper. The questionnaire did not.</a></p>]]></content:encoded>
+<p>This note does not cite a premium, a deductible, or a loss ratio. The measured market note is <a href="https://circuits.fit/articles/cyber-got-cheaper-the-questionnaire-did-not.html">Cyber got cheaper. The questionnaire did not.</a></p>
+<p class="forward-line">Useful? Forward this to whoever owns your cyber-insurance renewal form at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>The New Unit Economics of AI-Native Startups</title>
@@ -4986,7 +5400,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://platform.openai.com/docs/guides/batch" rel="noopener">OpenAI, Batch API guide</a>: 50% cost discount versus synchronous APIs, 24-hour completion window.</li>
 <li><a href="https://genai.owasp.org/llm-top-10/" rel="noopener">OWASP Top 10 for LLM Applications, 2025</a>: LLM10, Unbounded Consumption.</li>
 </ul>
-<p>The margin lines in this note, including the old 80-point habit and the path toward 70%, are desk framing. They are not measurements from these sources.</p>]]></content:encoded>
+<p>The margin lines in this note, including the old 80-point habit and the path toward 70%, are desk framing. They are not measurements from these sources.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your AI tool budget at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Cloud Repatriation: When the Bill Becomes the Strategy</title>
@@ -5051,7 +5466,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://www.gov.uk/cma-cases/cloud-services-market-investigation" rel="noopener">UK CMA, cloud services market investigation</a>: final decision published July 31, 2025</li>
 <li><a href="https://www.finops.org/framework/" rel="noopener">FinOps Foundation, FinOps Framework</a></li>
 </ul>
-<p>This note does not cite a repatriation survey. The twelve-month comparison is a method, not a published savings figure.</p>]]></content:encoded>
+<p>This note does not cite a repatriation survey. The twelve-month comparison is a method, not a published savings figure.</p>
+<p class="forward-line">Useful? Forward this to whoever owns your software renewals at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Six Questions Every Board Should Ask About Generative AI</title>
@@ -5103,7 +5519,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://genai.owasp.org/llm-top-10/" rel="noopener">OWASP Top 10 for LLM Applications, 2025 edition</a>: includes sensitive information disclosure, excessive agency, system prompt leakage and unbounded consumption.</li>
 <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener">Regulation (EU) 2024/1689, the Artificial Intelligence Act, on EUR-Lex</a></li>
 </ul>
-<p>The six questions and the “good answer” tests are the desk’s. The sources above are cited for the specific facts attributed to them.</p>]]></content:encoded>
+<p>The six questions and the “good answer” tests are the desk’s. The sources above are cited for the specific facts attributed to them.</p>
+<p class="forward-line">Useful? Forward this to whoever owns IT and software spending at your company.</p>]]></content:encoded>
 </item>
 <item>
 <title>Retail media networks and retail ad networks, explained</title>
@@ -5156,7 +5573,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <p>This is an operator note. It does not cite an ad-market forecast or a retailer’s filing.</p>
 <ul class="sources">
 <li><a href="https://www.mediaratingcouncil.org/standards-and-guidelines" rel="noopener">Media Rating Council, Standards and Guidelines</a>: lists the IAB/MRC Retail Media Measurement Guidelines, January 2024 (<a href="https://www.mediaratingcouncil.org/sites/default/files/Standards/IAB_Retail_Media_Measurement_Guidelines_January2024.pdf" rel="noopener">PDF</a>)</li>
-</ul>]]></content:encoded>
+</ul>
+<p class="forward-line">Useful? Forward this to whoever owns IT and software spending at your company.</p>]]></content:encoded>
 </item>
 </channel>
 </rss>
