@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/articles/pan-os-cve-2026-0342-saml-hotfix-december-24.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/start/starter-toolkit.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/start/sample-patch-watch.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/start/pack-updates.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/services/insurance-renewal-pack.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://circuits.fit/services/wisp-check.html</loc>
     <lastmod>2026-12-08</lastmod>
   </url>

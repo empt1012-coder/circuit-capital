@@ -5,7 +5,167 @@
 <link>https://circuits.fit/</link>
 <description>Sourced operator briefings on AI spend, agents, chips, cyber, and policy. Edited by Emilio Santos.</description>
 <language>en-us</language>
-<lastBuildDate>Tue, 08 Dec 2026 23:50:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 20:05:00 +0000</lastBuildDate>
+<item>
+<title>Palo Alto firewall with SAML sign-in? Install the CVE-2026-0342 hotfix before December 24.</title>
+<link>https://circuits.fit/articles/pan-os-cve-2026-0342-saml-hotfix-december-24.html</link>
+<guid>https://circuits.fit/articles/pan-os-cve-2026-0342-saml-hotfix-december-24.html</guid>
+<pubDate>Wed, 16 Dec 2026 20:05:00 +0000</pubDate>
+<description>Palo Alto Networks says attackers are trying CVE-2026-0342, a SAML signature flaw that can crash PAN-OS firewalls into maintenance mode or make them send requests to internal services. CISA set a December 24 due date. Here is the hotfix for each train, and the stopgaps if you cannot upgrade before the holiday.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">If your Palo Alto Networks firewall uses SAML single sign-on for GlobalProtect VPN, the admin login or the captive portal, it needs a hotfix before Thursday, December 24, 2026. CVE-2026-0342 lets someone with no credentials send a crafted SAML response that can crash the firewall into maintenance mode or make it send requests to internal systems. Palo Alto Networks says it has seen exploit attempts, and CISA has added it to its exploited list.</p>
+<p>If your firewall does not use SAML anywhere, you are not exposed to this one, and Cloud NGFW customers have nothing to do. Everyone else should treat this as a pre-holiday change: a firewall that reboots into maintenance mode on Christmas Eve takes the VPN and often the internet connection with it.</p>
+<h2>What happened</h2>
+<p>Palo Alto Networks published its advisory for CVE-2026-0342 on December 9, 2026, and updated it on December 14. It describes “an improper validation vulnerability in the SAML authentication feature” of PAN-OS that “allows an unauthenticated user to cause a denial of service (DoS) by sending a specially crafted SAML response or to make unauthorized requests from the firewall to internal services.” It adds: “Repeated attempts to trigger this issue cause the firewall to reboot and enter maintenance mode.”</p>
+<p>The vendor rates it 8.3 High under CVSS 4.0, sets its own suggested urgency to “Highest,” and marks exploit maturity as “Attacked.” Its exploitation note reads: “Palo Alto Networks has become aware of exploit attempts on unpatched PAN-OS devices without mitigations applied.” The weakness is CWE-347, improper verification of a cryptographic signature.</p>
+<p>CISA added CVE-2026-0342 to the Known Exploited Vulnerabilities catalog on December 10 with a due date of December 24. That deadline binds federal civilian agencies, but it is a sensible benchmark for any business that relies on the firewall for remote access.</p>
+<h2>Who is exposed</h2>
+<p>The flaw affects PAN-OS on PA-Series and VM-Series firewalls and on Panorama (virtual and M-Series). Prisma Access is listed with its own fixed versions; Palo Alto says Prisma Access customers are covered by default by threat signatures and should contact support if they still need an upgrade window. Cloud NGFW is not affected.</p>
+<p>A device is exposed only if both are true:</p>
+<ol>
+<li>At least one authentication profile of type SAML exists (Device &gt; Authentication Profile).</li>
+<li>That profile is in use by any of: a GlobalProtect portal (including Clientless VPN), a GlobalProtect gateway, the firewall management interface, the captive portal (User-ID Authentication Portal), an authentication policy rule, or Panorama management access.</li>
+</ol>
+<p>Many small firms set up GlobalProtect with Microsoft Entra ID or Okta through SAML so staff sign in with their normal work account. That common setup is exactly what is in scope.</p>
+<h2>Which hotfix to install</h2>
+<p>Find your current version on the firewall dashboard (General Information, Software Version), then move to at least the hotfix shown for your branch. Palo Alto also lists the newest hotfix on each train as an option, which saves a second upgrade later.</p>
+<div class="tool-table-wrap">
+<table>
+<thead><tr><th>PAN-OS train</th><th>Minimum fixed versions (by maintenance release)</th></tr></thead>
+<tbody>
+<tr><td>12.2</td><td>12.2.4-h5</td></tr>
+<tr><td>12.1</td><td>12.1.4-h16, 12.1.7-h16, 12.1.10-h7, 12.1.11-h1</td></tr>
+<tr><td>11.2</td><td>11.2.4-h26, 11.2.7-h26, 11.2.10-h20, 11.2.13-h7, 11.2.16-h4</td></tr>
+<tr><td>11.1</td><td>11.1.4-h41, 11.1.6-h43, 11.1.7-h15, 11.1.10-h39, 11.1.13-h19, 11.1.16-h8</td></tr>
+<tr><td>10.2</td><td>10.2.7-h42, 10.2.10-h46, 10.2.13-h30, 10.2.16-h15, 10.2.18-h16</td></tr>
+<tr><td>Older, unsupported versions</td><td>Upgrade to a supported fixed version</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pick the entry for the maintenance release you are on. For example, a firewall on 11.1.8 or anything up to 11.1.10 with a hotfix should go to 11.1.10-h39 or 11.1.16-h8. A firewall on 10.2.14 through 10.2.16 goes to 10.2.16-h15 or 10.2.18-h16. The advisory’s Solution table gives the full mapping.</p>
+<h2>If you cannot upgrade before the holiday</h2>
+<p>Palo Alto lists two kinds of stopgap.</p>
+<ul>
+<li><strong>Threat Prevention signatures.</strong> Customers with a Threat Prevention subscription can enable Threat IDs 510056, 510059 and 510060, available from Applications and Threats content version 9183-10399 and later. SSL decryption is needed only when inspecting SAML traffic to the management interface, not for GlobalProtect portal, gateway or Clientless VPN. The vendor says these signatures do not protect the captive portal; for that, use the workaround or upgrade.</li>
+<li><strong>Take SAML out of the path.</strong> Switch the GlobalProtect portal and gateway, the management interface, Panorama management, the captive portal and any authentication policy rules from the SAML profile to a non-SAML profile. This works, but it changes how staff sign in, so plan it like a real change, not a quick toggle.</li>
+</ul>
+<p>Restricting the management interface and the captive portal to trusted internal addresses also reduces the risk, the advisory says. That should already be true; check it anyway.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p>The headline impact is denial of service, which can sound minor next to the remote code execution bugs that usually fill KEV. It is not minor for a small company. The firewall is usually the single path to the internet and the only way remote staff reach internal systems. A crash loop into maintenance mode needs someone with console access to recover it, and the attacker can repeat it. Over a holiday week, with thin staffing, that can mean a day or more without remote access.</p>
+<p>The second impact, making the firewall send requests to internal services, is the one a CISO should weigh more. A firewall sits inside the trust boundary. Requests it makes to internal systems may reach things the internet never should.</p>
+<p>On cost: if your firewall is managed by a provider, ask whether hotfix installation before December 24 is covered under the current agreement or billed as an emergency change. If it is billed, that is useful input for the next renewal. And if you pay for Threat Prevention, this is a case where the subscription buys time, provided the signatures are actually enabled on the interfaces that matter.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>Check for SAML.</strong> Device &gt; Authentication Profile: is any profile of type SAML? If not, record that and stop.</li>
+<li><strong>If yes, note the PAN-OS version</strong> on every firewall and Panorama, and look up the hotfix in the table above.</li>
+<li><strong>Schedule the hotfix before December 24,</strong> with a rollback plan and console access ready in case a unit lands in maintenance mode.</li>
+<li><strong>If the hotfix has to wait,</strong> confirm Threat IDs 510056, 510059 and 510060 are enabled on the GlobalProtect interfaces, or move those services off SAML, and log the exception with an owner and an end date in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>.</li>
+<li><strong>Check management exposure.</strong> The management interface and captive portal should only be reachable from trusted internal addresses.</li>
+<li><strong>Look for unexpected reboots</strong> or maintenance-mode events since early December in the system logs. They may be failed attempts.</li>
+</ol>
+<h2>What to watch next</h2>
+<ul>
+<li><strong>Advisory updates.</strong> The advisory has already changed once, on December 14. Palo Alto notes that customers with Frontier Virtual Patching (ATP Plus) on PAN-OS 12.2.4 and later received advance coverage on December 5. Watch for new hotfix rows or revised workarounds.</li>
+<li><strong>The rest of the December KEV queue.</strong> VMware vCenter and ONLYOFFICE Workspace are due December 18 (see our <a href="https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html">vCenter and ONLYOFFICE briefing</a>), and CISA’s December 16 additions, including Cisco ASA and Firepower Threat Defense and Fortinet FortiWeb, are mostly due December 19.</li>
+<li><strong>Your firewall renewal.</strong> If your PAN-OS branch is near end of life, the hotfix train you are on decides how often this repeats. The <a href="https://circuits.fit/tools/software-renewal-scorecard.html">software renewal scorecard</a> is a quick way to put that next to the contract date.</li>
+</ul>
+<p>Not sure whether your firewall setup is in scope? Our $49 <a href="https://circuits.fit/services/am-i-affected-check.html">Am I Affected? Check</a> reads the advisory against what you run and replies within 1 business day. If the firewall contract is up for renewal, the $199 <a href="https://circuits.fit/services/renewal-audit.html">Renewal Audit</a> reviews it with the rest of your renewal list.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://security.paloaltonetworks.com/CVE-2026-0342" rel="noopener">Palo Alto Networks, CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability</a>, published December 9, 2026, updated December 14, read December 16, 2026 (description, CVSS 4.0 score 8.3, exploitation status, required configuration, Solution table, workarounds and Threat IDs)</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, catalog version 2026.12.16, checked December 16, 2026 (CVE-2026-0342 added December 10, due December 24; December 16 additions)</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342" rel="noopener">NIST National Vulnerability Database, CVE-2026-0342</a> (affected version ranges)</li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html">vCenter and ONLYOFFICE, due December 18</a>, <a href="https://circuits.fit/articles/sonicwall-sslvpn-saml-mfa-bypass-cve-2026-19868.html">SonicWall SSL VPN SAML bypass</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal tracker as spreadsheets.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+<li><a href="https://circuits.fit/tools/software-renewal-scorecard.html">Software renewal scorecard</a> — Score a renewal before you sign it.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns the firewall at your company.</p>]]></content:encoded>
+</item>
+<item>
+<title>Run vCenter or self-host ONLYOFFICE? Two exploited flaws are due Friday, December 18.</title>
+<link>https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html</link>
+<guid>https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html</guid>
+<pubDate>Wed, 16 Dec 2026 20:00:00 +0000</pubDate>
+<description>CISA added VMware vCenter CVE-2026-123903 and ONLYOFFICE Workspace CVE-2026-142119 to its exploited list on December 15, both due December 18. Neither needs a password. vCenter 8.0 U3m, 9.0.2.0300 and 9.1.2 and Workspace 12.9.0 fix them; vCenter 7.0 has no public build.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">Two products that small and mid-sized companies run on their own servers landed on CISA’s exploited list on Tuesday, December 15, 2026, with the same three-day deadline: Friday, December 18. One is VMware vCenter, the console that controls most on-premises virtual server farms. The other is ONLYOFFICE Workspace, a self-hosted office and collaboration suite. Both flaws can be used by someone who has no password. Both have a fixed version available today. Neither has a workaround worth relying on.</p>
+<p>If you rent all your servers from a cloud provider and use hosted Microsoft 365 or Google Workspace, this is a short read: ask whoever manages your infrastructure whether either product exists anywhere in your estate, including at a managed service provider, and move on. If you run vCenter or self-host ONLYOFFICE, the rest of this briefing is the order of work for this week.</p>
+<h2>What happened</h2>
+<p>Broadcom published security advisory VMSA-2026-0011 on November 24, 2026. It covers 23 CVEs across ESX, vCenter, Workstation, Fusion, VMware Tools and Avi Load Balancer. The one that matters most is CVE-2026-123903, an authentication bypass in the VMware Directory Service (vmdir) inside vCenter. Broadcom rates it Critical with a CVSSv3 score of 9.8 and says “a malicious actor with network access to vCenter may exploit this issue to bypass authentication and gain unauthorized access to the system.” The advisory’s workaround field reads “None.”</p>
+<p>Three weeks later, on December 15, CISA added CVE-2026-123903 to its Known Exploited Vulnerabilities (KEV) catalog, which means CISA has evidence it is being used in attacks. CISA’s description goes further than Broadcom’s: an unauthenticated remote attacker can “perform unauthorized privileged directory operations, potentially allowing administrator account creation and access to sensitive vCenter SSO information.” The due date is December 18. The entry is flagged for forensic triage, which is CISA’s signal that patching alone is not the end of the job.</p>
+<p>The same day, CISA added ONLYOFFICE Workspace CVE-2026-142119, also due December 18 and also flagged for forensic triage. The National Vulnerability Database entry, published December 7, says Workspace “versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page,” so “an unauthenticated remote attacker can exploit this weakness to execute arbitrary commands with the privileges of the ONLYOFFICE service account.” The score listed there is 9.8. Mono is the runtime ONLYOFFICE uses for Workspace on Linux servers, which is how most self-hosted installs run.</p>
+<h2>vCenter: which build fixes it</h2>
+<p>Broadcom’s response matrix lists these fixed versions for CVE-2026-123903. The same builds also fix six lower-rated vCenter flaws in the advisory, including an arbitrary file write through backup archives (CVE-2026-123904, 7.5) and three vmdir denial-of-service bugs (7.5 each).</p>
+<div class="tool-table-wrap">
+<table>
+<thead><tr><th>What you run</th><th>Fixed version</th></tr></thead>
+<tbody>
+<tr><td>vCenter 9.1.x (VMware Cloud Foundation or vSphere Foundation)</td><td>9.1.2</td></tr>
+<tr><td>vCenter 9.0.x (VMware Cloud Foundation or vSphere Foundation)</td><td>9.0.2.0300</td></tr>
+<tr><td>vCenter 8.0</td><td>8.0 U3m</td></tr>
+<tr><td>VMware Cloud Foundation 5.x</td><td>5.2.5 (Broadcom’s async patching guide is KB88287)</td></tr>
+<tr><td>vCenter 7.0</td><td>No public build. Broadcom says to contact Support if you have an extended support contract.</td></tr>
+<tr><td>Telco Cloud Platform and Telco Cloud Infrastructure</td><td>See Broadcom KB463501</td></tr>
+</tbody>
+</table>
+</div>
+<p>To check what you have, the build number is on the vCenter appliance management page (port 5480) under Summary, or in the vSphere Client under the vCenter object’s Summary tab. Broadcom also published a supplemental FAQ for this advisory at <a href="https://brcm.tech/vmsa-2026-0011-qna" rel="noopener">brcm.tech/vmsa-2026-0011-qna</a>.</p>
+<p>The 7.0 row is the one to read twice. vCenter 7.0 is out of general support, and Broadcom’s answer for this CVE is a support ticket, not a download. A company still on 7.0 without an extended support contract has no fix to apply by Friday. Its realistic options are to restrict network access to vCenter to a short list of admin machines, start the upgrade to 8.0 U3m, and record the gap as a dated exception.</p>
+<h2>ONLYOFFICE: what the update changes</h2>
+<p>ONLYOFFICE released Workspace 12.9.0 on November 18, 2026. Its release post does not name the CVE; the link between the CVE and the release comes from the KEV entry and NVD, which both cite it. The post says the release turns on “ViewState MAC validation for portals running on Mono,” which is the check the CVE says was missing, and gives every installation its own key for signing sign-in tokens instead of a shared default key.</p>
+<p>Three practical notes from the vendor before you click update:</p>
+<ul>
+<li><strong>Everyone signs in again.</strong> Old sign-in tokens stop working with the new key. Warn staff the day before.</li>
+<li><strong>Node.js 24.22.1 or later is now required</strong> for the background services (real-time updates, single sign-on, previews, short links, WebDAV). Check the server first.</li>
+<li><strong>Back up the portal data before you start.</strong> The vendor lists this as step one.</li>
+</ul>
+<p>Note the difference from the hosted service: this is about self-hosted Workspace. If your firm uses ONLYOFFICE’s cloud edition or only the desktop editors, ask the vendor or your provider to confirm, but the KEV entry describes the Linux server deployment.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p>vCenter is not one server. It is the switchboard for every virtual machine in the building, including, in many small firms, the file server, the accounting system and the domain controller. An attacker who can create an administrator account there can switch off, copy or encrypt all of them. CISA lists ransomware use of this flaw as unknown, but the damage path is obvious. CVE-2026-123903 is the fourth vCenter entry CISA has added to KEV in 2026: January 23, August 18, November 20 and now December 15. The November entry, CVE-2026-123890 from advisory VMSA-2026-0009, was also an authentication bypass in the same directory service.</p>
+<p>For a finance leader, that pattern is a budget fact. Four emergency patch cycles in a year on one product, each with a three-day federal deadline, is an operating cost whether you count it or not. If your virtualization is still on 7.0, or your provider patches vCenter on a quarterly schedule, the gap between those habits and a three-day window is the risk you are carrying. Ask what that would cost to close, and compare it with moving those workloads to a hosted platform at the next hardware renewal.</p>
+<p>ONLYOFFICE is a smaller install base, but the exposure is the same shape: an internet-facing login page that runs commands for anyone who sends the right data. Self-hosted collaboration tools often get installed by one person, years ago, and nobody owns the updates. If nobody can tell you who patches it, that is the finding.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>Today: find every vCenter and every ONLYOFFICE server.</strong> Include lab, disaster-recovery and MSP-hosted copies. Write down the build number of each.</li>
+<li><strong>By Friday, December 18: update vCenter</strong> to the fixed build in the table. Take a file-based backup or snapshot of the appliance first.</li>
+<li><strong>By Friday: update self-hosted ONLYOFFICE Workspace to 12.9.0</strong> after checking Node.js and taking a backup.</li>
+<li><strong>After patching, look for what an attacker would have left.</strong> For vCenter: new or unfamiliar accounts in the vSphere SSO domain and any change to administrator group membership since November 24. For ONLYOFFICE: unknown processes or scheduled tasks running as the ONLYOFFICE service account. CISA flagged both for forensic triage for this reason.</li>
+<li><strong>Limit who can reach the management pages.</strong> vCenter and the ONLYOFFICE admin pages should not be reachable from the open internet.</li>
+<li><strong>If you cannot patch by Friday,</strong> record the decision, the owner, the compensating control and an end date in our free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>. An undocumented delay is what an insurer will ask about after a loss.</li>
+</ol>
+<h2>What to watch next</h2>
+<ul>
+<li><strong>Revisions to VMSA-2026-0011.</strong> The portal shows the page as last updated December 2. If Broadcom adds a 7.0 build or changes the fixed versions, the change log at the bottom of the advisory will say so.</li>
+<li><strong>Exploitation details.</strong> Neither the KEV entry nor the vendor posts describe the attacks. If Broadcom or CISA publishes indicators, check your logs against them even if you patched on time.</li>
+<li><strong>More KEV deadlines this week.</strong> On December 16 CISA added 21 more entries, most due Saturday, December 19, including Cisco ASA and Firepower Threat Defense, Fortinet FortiWeb, F5 BIG-IP, SAP NetWeaver and Veeam Service Provider Console. Palo Alto PAN-OS CVE-2026-0342 is due December 24; see our <a href="https://circuits.fit/articles/pan-os-cve-2026-0342-saml-hotfix-december-24.html">PAN-OS briefing</a>.</li>
+</ul>
+<p>Not sure whether your setup is in scope? Our $49 <a href="https://circuits.fit/services/am-i-affected-check.html">Am I Affected? Check</a> reads the advisory against what you run and replies within 1 business day. For a standing list of fixes like these every week, the <a href="https://circuits.fit/services/patch-watch-alert.html">Patch Watch Alert</a> is $9 a month or $79 a year.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626" rel="noopener">Broadcom, VMSA-2026-0011</a>, issued November 24, 2026, portal last updated December 2, read December 16, 2026 (CVE-2026-123903 description, CVSS 9.8, no workaround, response matrix and fixed versions)</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, catalog version 2026.12.16, checked December 16, 2026 (CVE-2026-123903 and CVE-2026-142119 added December 15, due December 18, forensic triage; earlier vCenter entries; December 16 additions)</li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142119" rel="noopener">NIST National Vulnerability Database, CVE-2026-142119</a>, published December 7, 2026 (affected versions 12.8 and earlier on Mono, CVSS 9.8)</li>
+<li><a href="https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9" rel="noopener">ONLYOFFICE, “ONLYOFFICE Workspace v12.9.0: Stronger security and smoother everyday work”</a>, November 18, 2026 (ViewState MAC validation on Mono, per-install signing key, sign-in again, Node.js 24.22.1 requirement)</li>
+<li><a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495" rel="noopener">Broadcom, VMSA-2026-0009</a>, November 19, 2026 (earlier vCenter directory service flaw CVE-2026-123890)</li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/exchange-cve-2026-145693-no-patch-mitigation.html">Exchange CVE-2026-145693</a>, <a href="https://circuits.fit/articles/december-2026-patch-tuesday-small-it-teams.html">December 2026 Patch Tuesday for small IT teams</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register as a spreadsheet, and the $29 <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> covers the first hours if you find an account you did not create.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns patching at your company.</p>]]></content:encoded>
+</item>
 <item>
 <title>Run your own Exchange server? Patch Tuesday did not fix the exploited OWA flaw. Mitigate it by December 10.</title>
 <link>https://circuits.fit/articles/exchange-cve-2026-145693-no-patch-mitigation.html</link>
