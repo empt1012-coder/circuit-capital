@@ -1005,3 +1005,13 @@ footer.site-foot {
 .related-tools--hub {
   margin: 0 0 1.75rem;
 }
+
+/* Offer box and labeled sample (service pages) */
+.offer-box{background:var(--white,#fff)}
+.offer-box ul{margin:.6rem 0 .8rem;padding-left:1.2rem}
+.offer-box ul li{margin:.2rem 0}
+.offer-box .offer-box__cta{margin:.4rem 0 .6rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.offer-box .pay-note{margin:0}
+.sample-alert{border:1px dashed #5a6570;padding:1rem 1.15rem;margin:0 0 1.2rem;background:#faf7f1}
+.sample-alert ol{padding-left:1.2rem}
+@media (max-width:640px){.offer-box .offer-box__cta .btn{flex:1 1 100%;text-align:center}}

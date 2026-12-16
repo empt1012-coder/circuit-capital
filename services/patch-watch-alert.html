@@ -87,12 +87,35 @@
       <p class="dek">A short weekly email listing the security fixes that matter for small teams: Microsoft, Chrome, common SaaS, and due dates on CISA&rsquo;s Known Exploited Vulnerabilities catalog, with what to patch first.</p>
       <div class="byline-row"><span><strong>$9</strong> a month or <strong>$79</strong> a year</span><span>One short email a week</span><span>Cancel any time by replying</span></div>
     </header>
-    <div class="wrap"><figure class="cc-video cc-video--vertical"><video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="../assets/video/cc-patch-watch-9x16.jpg" aria-label="We watch the exploited-flaws list for the tools you use and email you when something needs patching. $9 a month."><source src="../assets/video/cc-patch-watch-9x16.mp4" type="video/mp4"></video><figcaption class="sr-only">We watch the exploited-flaws list for the tools you use and email you when something needs patching. $9 a month.</figcaption></figure></div>
     <div class="wrap guide-layout">
       <article class="prose">
+<aside class="who-for offer-box" aria-labelledby="pw-price">
+<h2 id="pw-price">Price and what you get</h2>
+<p class="offer-box__price"><strong>$9 a month</strong>, or <strong>$79 a year</strong> (about $6.58 a month). Cancel any time by replying.</p>
+<p class="offer-box__cta"><a class="btn btn--copper" href="https://buy.stripe.com/6oU8wPfABbVW4zI9a83ZK0e" rel="noopener">Subscribe, $9 a month</a> <a class="btn btn--ink" href="https://buy.stripe.com/3cIaEX601d005DM9a83ZK0f" rel="noopener">Subscribe, $79 a year</a></p>
+<ul>
+<li>One short email a week: the security fixes to take first, in order, in plain English.</li>
+<li>Who each item applies to, so you can skip what you do not run.</li>
+<li>CISA due dates for exploited flaws, and a source link for every claim.</li>
+</ul>
+<p class="pay-note">Secure card checkout by Stripe. <a href="#example">See a sample alert</a> first, or <a href="mailto:circuits50capital@circuits.fit?subject=Patch%20Watch%20Alert">email a question</a>.</p>
+</aside>
 <p>Most weeks bring more security fixes than a small team can read. Patch Watch is a short, prioritized list of the ones that usually matter: Microsoft and Chrome updates, common SaaS products, and items CISA has added to its exploited-vulnerabilities catalog. It is a reading aid, not a scan of your network, and it does not replace vendor advisories.</p>
-<p><a class="btn btn--copper" href="https://buy.stripe.com/6oU8wPfABbVW4zI9a83ZK0e" rel="noopener">Subscribe, $9 a month</a> <a class="btn btn--ink" href="#order">How subscribing works</a></p>
-<p>Or pay once a year: <a href="https://buy.stripe.com/3cIaEX601d005DM9a83ZK0f" rel="noopener">$79 a year</a>, which works out to about $6.58 a month. Same weekly email.</p>
+<h2 id="example">Sample alert: week of December 14, 2026</h2>
+<p><strong>This is a sample, not a live alert.</strong> It shows the format, built from real items published December 9 to 16, 2026. Versions and dates are the ones published that week; check the linked advisories before acting.</p>
+<div class="sample-alert">
+<p><strong>Patch Watch &middot; Sample &middot; Week of December 14, 2026</strong></p>
+<p><strong>What to patch first</strong></p>
+<ol>
+<li><strong>VMware vCenter (due Fri Dec 18).</strong> CVE-2026-123903, authentication bypass, CVSS 9.8, no workaround. Fixed in 8.0 U3m, 9.0.2.0300, 9.1.2 and VCF 5.2.5. vCenter 7.0: contact Broadcom Support. After updating, check for SSO accounts you did not create.</li>
+<li><strong>ONLYOFFICE Workspace, self-hosted on Linux (due Fri Dec 18).</strong> CVE-2026-142119. Update to 12.9.0. Users must sign in again; Node.js 24.22.1 or later is required.</li>
+<li><strong>Palo Alto PAN-OS with a SAML profile in use (due Thu Dec 24).</strong> CVE-2026-0342. Hotfix for your train, for example 11.1.16-h8, 10.2.18-h16 or 12.1.11-h1. Stopgap: Threat IDs 510056, 510059, 510060.</li>
+</ol>
+<p><strong>Also this week.</strong> CISA added 21 entries on December 16, most due December 19, including Cisco ASA and Firepower Threat Defense, Fortinet FortiWeb, F5 BIG-IP and Veeam Service Provider Console. Skip any you do not run.</p>
+<p><strong>Skip if:</strong> you have no on-premises VMware, no self-hosted ONLYOFFICE, and no Palo Alto firewall using SAML.</p>
+</div>
+<p>Sources for this sample: <a href="../articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html">our vCenter and ONLYOFFICE briefing</a> and <a href="../articles/pan-os-cve-2026-0342-saml-hotfix-december-24.html">PAN-OS briefing</a>, each with links to the vendor advisories and CISA&rsquo;s catalog. A full past issue is on the <a href="../start/sample-patch-watch.html">sample issue page</a> (week of November 10, 2026), also as a <a href="../downloads/sample-patch-watch-nov-10-2026.pdf">PDF</a>.</p>
+<p><a class="btn btn--copper" href="https://buy.stripe.com/6oU8wPfABbVW4zI9a83ZK0e" rel="noopener">Subscribe, $9 a month</a> <a class="btn btn--ink" href="https://buy.stripe.com/3cIaEX601d005DM9a83ZK0f" rel="noopener">Subscribe, $79 a year</a></p>
 <h2 id="included">What&rsquo;s in each email</h2>
 <ul>
 <li>A short list of the fixes to take first, in order, written in plain English.</li>
@@ -101,16 +124,7 @@
 <li>Federal due dates from CISA&rsquo;s catalog, noted as a priority signal. Those dates bind federal civilian agencies; they are not a legal deadline for a private firm.</li>
 </ul>
 <p>Checkout has an optional field for the products you run, and you can also reply with that list later. We keep it on file so later emails are easier to skim. The weekly email itself is the same list for every subscriber.</p>
-<h2 id="example">An example from a past week</h2>
-<p>The text below is an example, built from real items in the week of November 10, 2026. It is not a live alert, and the versions quoted are the ones published that week.</p>
-<p><strong>What to patch first</strong></p>
-<ol>
-<li>Google Chrome: CISA added CVE-2026-125350, a use-after-free in Chromium&rsquo;s XML component, on November 10, with a federal due date of November 24. Confirm Chrome shows 157.0.8103.50/.51 or later (the November 9 fix; a later November 11 build such as 157.0.8103.78/.79 also counts) and update Microsoft Edge or Opera if you use them.</li>
-<li>Microsoft&rsquo;s November 2026 Security Updates, published November 10. Install the Windows and Office updates, including the Outlook fix for CVE-2026-124194, which CISA also added to the catalog that day, due November 24.</li>
-<li>If you run Adobe Commerce or Magento: CVE-2026-48356 had a federal due date of November 10. Confirm the Adobe fix is in.</li>
-</ol>
-<p><strong>Also that week.</strong> Google Brotli (CVE-2026-111497) was due November 10. VMware ESX (CVE-2026-41709) was due November 11. Barracuda Email Security Gateway and Ivanti Connect Secure items were due November 13.</p>
-<p>Sources for this example: CISA&rsquo;s Known Exploited Vulnerabilities catalog; Microsoft&rsquo;s November 2026 Security Updates; Google Chrome Releases, November 11, 2026; our <a href="../articles/kev-patch-tuesday-calendar-nov-10-13.html">November 10&ndash;13 patch calendar</a> and <a href="../articles/chrome-157-update-cve-2026-125350.html">Chrome 157 briefing</a>.</p>
+    <figure class="cc-video cc-video--vertical"><video autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="../assets/video/cc-patch-watch-9x16.jpg" aria-label="We watch the exploited-flaws list for the tools you use and email you when something needs patching. $9 a month."><source src="../assets/video/cc-patch-watch-9x16.mp4" type="video/mp4"></video><figcaption class="sr-only">We watch the exploited-flaws list for the tools you use and email you when something needs patching. $9 a month.</figcaption></figure>
 <h2 id="newsletter">How this differs from the free newsletter</h2>
 <p>The free <a href="../#newsletter-heading">weekly Circuit &amp; Capital briefing</a> is still free. It covers the week&rsquo;s articles and tools, not only patches. Patch Watch is shorter, patch-only, and ordered by what to do first. You can take both, or only the free one.</p>
 <h2 id="order">How subscribing works</h2>

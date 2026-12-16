@@ -218,6 +218,10 @@
     window.gtag("config", id);
   }
   if (localStorage.getItem("cc-cookie") === "accept") loadAnalytics();
+  // Beehiiv form d0ebd95b redirects new subscribers to /grok-bot-pack/thanks/: count it as a completed sign-up
+  if (/^\/grok-bot-pack\/thanks\/(index\.html)?$/.test(location.pathname) && typeof window.gtag === "function") {
+    window.gtag("event", "sign_up", { method: "newsletter", page: location.pathname });
+  }
   const AFF_RE = /go\.(nordpass\.io|nordvpn\.net)\/|rsbrjk4ik\.com\/|idrive\.com\/.*circuitcap|idrivee2\.com\/partner\/|partner\.pcloud\.com\/r\/|prf\.hn\/click\/camref:|malwarebytes/i;
   function isAffiliate(a) {
     return a.hasAttribute("data-aff") || /(^|\s)sponsored(\s|$)/i.test(a.getAttribute("rel") || "") || AFF_RE.test(a.href);
@@ -235,6 +239,16 @@
     const href = a.getAttribute("href") || "";
     if (/^mailto:/i.test(href)) {
       window.gtag("event", "order_click", { link_url: href, transport_type: "beacon" });
+    } else if (/(^|\.)buy\.stripe\.com$/i.test(a.hostname || "")) {
+      // Stripe payment link: GA4 recommended event, mark begin_checkout as a key event in GA4 Admin
+      const label = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100);
+      const m = label.match(/\$(\d+(?:\.\d{2})?)/);
+      const p = { checkout_provider: "stripe", item_name: label, page: location.pathname, link_url: a.href, currency: "USD", transport_type: "beacon" };
+      if (m) p.value = parseFloat(m[1]);
+      window.gtag("event", "begin_checkout", p);
+    } else if (/beehiiv\.com\/subscribe/i.test(a.href)) {
+      // Newsletter "Subscribe free" button: mark newsletter_signup_click as a key event in GA4 Admin
+      window.gtag("event", "newsletter_signup_click", { page: location.pathname, link_url: a.href, transport_type: "beacon" });
     } else if (isAffiliate(a)) {
       const h = a.href;
       const partner = affProgram(a);
@@ -243,6 +257,7 @@
       window.gtag("event", "partner_click", { link_domain: a.hostname, link_url: a.href, transport_type: "beacon" });
     } else if (/beehiiv\.com\/products\//i.test(a.href)) {
       window.gtag("event", "pack_click", { link_url: a.href, transport_type: "beacon" });
+      window.gtag("event", "begin_checkout", { checkout_provider: "beehiiv", item_name: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100), page: location.pathname, link_url: a.href, currency: "USD", transport_type: "beacon" });
     } else if (/\/downloads\/[^?#]+\.pdf$/i.test(a.pathname || "")) {
       window.gtag("event", "free_pack_download", { link_url: a.href, transport_type: "beacon" });
     }
