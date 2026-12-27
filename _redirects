@@ -252,3 +252,13 @@ https://www.circuits.fit/* https://circuits.fit/:splat 301!
 /start/sample-patch-watch/ /start/sample-patch-watch.html 301!
 /start/starter-toolkit /start/starter-toolkit.html 301!
 /start/starter-toolkit/ /start/starter-toolkit.html 301!
+
+# Root-level tool URLs missing the /tools/ prefix
+/agent-inventory.html /tools/agent-inventory.html 301!
+/agent-inventory /tools/agent-inventory.html 301!
+/sbom-request-pack.html /tools/sbom-request-pack.html 301!
+/sbom-request-pack /tools/sbom-request-pack.html 301!
+/agent-access-limit.html /tools/agent-access-limit.html 301!
+/agent-access-limit /tools/agent-access-limit.html 301!
+/8k-materiality-worksheet.html /tools/8k-materiality-worksheet.html 301!
+/8k-materiality-worksheet /tools/8k-materiality-worksheet.html 301!
