@@ -5,7 +5,177 @@
 <link>https://circuits.fit/</link>
 <description>Sourced operator briefings on AI spend, agents, chips, cyber, and policy. Edited by Emilio Santos.</description>
 <language>en-us</language>
-<lastBuildDate>Wed, 16 Dec 2026 20:05:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 19:40:00 +0000</lastBuildDate>
+<item>
+<title>VMware vCenter CVE-2026-149566 is being exploited. Update, then check your backups.</title>
+<link>https://circuits.fit/articles/vcenter-cve-2026-149566-december-2026.html</link>
+<guid>https://circuits.fit/articles/vcenter-cve-2026-149566-december-2026.html</guid>
+<pubDate>Wed, 30 Dec 2026 19:35:00 +0000</pubDate>
+<description>CISA added CVE-2026-149566 to its exploited list on December 30, 2026, with a federal due date of January 2. The fixes are vCenter 8.0 Update 3n, 9.0.2.0400 and 9.1.2.0100.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">If you run VMware vCenter, update it to 8.0 Update 3n, 9.0.2.0400 or 9.1.2.0100, depending on your release line. CISA added CVE-2026-149566 to its Known Exploited Vulnerabilities catalog on December 30, 2026, with a due date of January 2, 2027. Installing the update from earlier in December for a different vCenter flaw does not cover this one.</p>
+<p>Before the update, check your backup destination. All three fixed releases change how vCenter handles semicolons in SMB backup paths, and an existing backup schedule can start failing afterward.</p>
+<h2>What happened</h2>
+<p>Broadcom released vCenter 8.0 Update 3n and vCenter 9.1.2.0100 on December 17, 2026. It released vCenter 9.0.2.0400 on December 18. Each set of release notes refers to security advisory VMSA-2026-0012. The CVE record published by VMware describes CVE-2026-149566 as a command-injection vulnerability in vCenter’s sendmail workflow. An attacker needs network access to vCenter and administrative privileges. With both, the attacker may be able to run arbitrary commands on vCenter.</p>
+<p>VMware rates the flaw 7.2 High under CVSS 3.1. The vector records low attack complexity and no required user interaction, and it rates the impact on confidentiality, integrity and availability as high.</p>
+<p>On December 30, CISA announced that it had added eight vulnerabilities to the catalog based on evidence of active exploitation, including this one. CISA’s addition to the CVE record lists exploitation as active and the technical impact as total. The catalog entry marks forensic triage as required for federal agencies and lists known ransomware campaign use as unknown. Neither source names the attacker or says when exploitation began.</p>
+<p>January 2 is a Saturday, and January 1 is New Year’s Day. CISA’s directive, BOD 26-04, binds federal civilian executive branch agencies. For a private company, the date is a priority signal. CISA still encourages every organization to prioritize the catalog’s vulnerabilities.</p>
+<h2>Which update fixes which vCenter</h2>
+<p class="tool-scroll-note">Swipe the table sideways to see every column.</p>
+<div class="tool-table-wrap">
+<table>
+<thead><tr><th>Release line</th><th>Fixed version</th><th>Build</th><th>Released</th></tr></thead>
+<tbody>
+<tr><td>vCenter 8.0</td><td>8.0 Update 3n</td><td>26005925</td><td>December 17, 2026</td></tr>
+<tr><td>vCenter 9.0</td><td>9.0.2.0400</td><td>26013648</td><td>December 18, 2026</td></tr>
+<tr><td>vCenter 9.1</td><td>9.1.2.0100</td><td>26005978</td><td>December 17, 2026</td></tr>
+</tbody>
+</table>
+</div>
+<p>The VMware CVE record also lists vCenter in VMware Cloud Foundation 5.x, VMware Telco Cloud Platform and VMware Telco Cloud Infrastructure as affected, and points to the advisory for remediation. If you run one of those products, get the applicable fix for that product before scheduling the change.</p>
+<p>For VMware Cloud Foundation environments, Broadcom says to apply the patch through VCF Operations. Downloading the patch itself requires a Broadcom Support Portal login and the relevant entitlement, so confirm that the person on call has that access before the change window.</p>
+<h2>Two other flaws fixed by the same update</h2>
+<p>Each of the three releases also resolves two other vCenter vulnerabilities:</p>
+<ul>
+<li><strong>CVE-2026-149565</strong>, rated 8.8 by VMware: an attacker with write access to the file-based backup repository may tamper with backup data to run commands on vCenter through its SMB workflow.</li>
+<li><strong>CVE-2026-149567</strong>, rated 7.2 by VMware: a server-side request forgery flaw in the API Gateway. An attacker with network access to vCenter may reach certain internal services without authentication.</li>
+</ul>
+<p>As of CISA’s December 30 catalog, only CVE-2026-149566 of these three is listed as known exploited. The same patch addresses all three. This is also separate from <a href="https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html">vCenter CVE-2026-123903</a>, which CISA added on December 15. Check the exact build rather than relying on a note that says vCenter was patched in December.</p>
+<h2>Backup and upgrade changes to plan for</h2>
+<p>Starting with these releases, vCenter does not accept a semicolon in the folder path of an SMB backup location. Manual backups and saved backup schedules to such a path fail. Broadcom notes that these failed scheduled backups do not appear in the Activity list of the vCenter Management Interface. They do appear as a Backup job status alarm in the vSphere Client and as a Backup job failed event under Monitor &gt; Events. The fix is to use a backup location without a semicolon in its folder path.</p>
+<p>There is a separate limitation on vCenter 9.0 with Supervisor enabled. Broadcom says upgrading to 9.0.2.0400 temporarily prevents a later upgrade to vCenter 9.1.x, because the two releases have no overlapping Supervisor Kubernetes version. Broadcom says upgrades will be unblocked in an upcoming 9.1.1 Express Patch. If your January plan included moving that environment to 9.1, record the dependency, but do not wait for the larger upgrade before applying the security patch.</p>
+<p>If you are on 9.1, Broadcom also says a file-transfer problem fixed in this release is completely resolved only after both vCenter and ESX are updated to 9.1.2.0100. Teams that applied the earlier workaround in Broadcom knowledge base article 464008 must revert the buffersize parameter after both are updated.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p><strong>CISOs.</strong> The requirement for administrative privileges may make this look less urgent than a flaw that needs no login. CISA’s evidence of active exploitation should outweigh that reading. Treat the update and the access review as one job. Make a list of who and what holds vCenter administrator rights, including accounts used by backup software, automation and outside providers. Look for unfamiliar administrator accounts and sign-ins, and preserve the relevant logs before changing anything if you suspect a compromise.</p>
+<p><strong>CFOs.</strong> Two costs are worth separating: the holiday maintenance itself, and the cost of finding out later that backups stopped. If a managed provider runs your virtual infrastructure, ask for the installed vCenter build in writing and ask whether work over New Year’s Eve is included in the support contract or billed separately. Also ask who can write to the backup repository, since the second flaw fixed here depends on write access to it.</p>
+<p>Illustrative example: a company has three vCenter instances, one on each release line. Its managed provider runs two of them; the internal team runs the third. The internal instance cannot be updated until January 3 because a change approval is missing. In the free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a>, the team records that instance as a CISA KEV item, names the infrastructure lead as owner, notes that access is limited to the management network, and sets January 3 as the expiry. The register labels the row Not waivable. That label is the right result: the row tracks an open problem and does not approve leaving it open.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>List every vCenter.</strong> Include test instances and instances run by a provider. Record the current version and exact build for each.</li>
+<li><strong>Preserve evidence first if anything looks wrong.</strong> Review administrator accounts, administrator group membership and recent sign-ins. Keep copies of the logs if you find something your team cannot explain.</li>
+<li><strong>Check SMB backup paths.</strong> Move any backup schedule whose folder path contains a semicolon to a path without one, and take a current backup before patching.</li>
+<li><strong>Download the correct patch early.</strong> Confirm the download against the build numbers above and schedule the change before January 2 where possible.</li>
+<li><strong>Install and verify.</strong> Read the build from vCenter after the update. If a provider does the work, ask for the build number.</li>
+<li><strong>Confirm the next backup.</strong> Check that the first scheduled backup after patching completes, and look at the vSphere Client alarms.</li>
+<li><strong>Record any delay.</strong> Put each unpatched instance in the risk exception register with an owner and a date, and review it daily until it is fixed.</li>
+</ol>
+<h2>What to watch next</h2>
+<ul>
+<li>Whether Broadcom updates VMSA-2026-0012 or publishes indicators of compromise, and whether CISA changes the ransomware field for CVE-2026-149566.</li>
+<li>The 9.1.1 Express Patch that Broadcom says will unblock upgrades for vCenter 9.0 systems with Supervisor enabled.</li>
+<li>The other seven vulnerabilities CISA added on December 30, four of which affect PaperCut. See our <a href="https://circuits.fit/articles/papercut-ng-mf-kev-december-2026.html">PaperCut NG/MF briefing</a> if you also run that software.</li>
+</ul>
+<p>If you are not sure whether the systems your provider runs are in scope, the $49 <a href="https://circuits.fit/services/am-i-affected-check.html">Am I Affected? Check</a> compares one security story with your list of tools and sends a written answer and the next steps within 1 business day. If your provider’s contract is one of several up for renewal in the first quarter, the $199 <a href="https://circuits.fit/services/renewal-audit.html">Renewal Audit</a> reviews up to 25 software renewals, with notice deadlines, and returns a written report in 5 business days.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" rel="noopener">CISA, CISA Adds Eight Known Exploited Vulnerabilities to Catalog</a>, December 30, 2026</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, version 2026.12.30</li>
+<li><a href="https://www.cve.org/CVERecord?id=CVE-2026-149566" rel="noopener">VMware CVE record, CVE-2026-149566</a>, with related records for <a href="https://www.cve.org/CVERecord?id=CVE-2026-149565" rel="noopener">CVE-2026-149565</a> and <a href="https://www.cve.org/CVERecord?id=CVE-2026-149567" rel="noopener">CVE-2026-149567</a></li>
+<li><a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937" rel="noopener">Broadcom security advisory VMSA-2026-0012</a></li>
+<li><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3n-release-notes.html" rel="noopener">Broadcom, vCenter 8.0 Update 3n release notes</a>, December 17, 2026</li>
+<li><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/release-notes/patch-releases-9-0-0-x/vsphere/vcenter/vcenter-9-0-2-0400-release-notes.html" rel="noopener">Broadcom, vCenter 9.0.2.0400 release notes</a>, December 18, 2026</li>
+<li><a href="https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/release-notes/patch-releases-9-1-2-x/vcenter-9-1-2-x-release-notes.html" rel="noopener">Broadcom, vCenter 9.1.2 patch release notes</a>, December 17, 2026</li>
+<li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noopener">CISA, BOD 26-04: Prioritizing Security Updates Based on Risk</a></li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/papercut-ng-mf-kev-december-2026.html">PaperCut NG/MF, four exploited flaws</a>, <a href="https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html">earlier vCenter and ONLYOFFICE briefing</a>, <a href="https://circuits.fit/articles/pan-os-cve-2026-0342-saml-hotfix-december-24.html">PAN-OS CVE-2026-0342</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal tracker as spreadsheets.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+<li><a href="https://circuits.fit/tools/software-renewal-scorecard.html">Software renewal scorecard</a> — Score a renewal before you sign it.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns virtual infrastructure at your company.</p>]]></content:encoded>
+</item>
+<item>
+<title>PaperCut NG/MF: four flaws are now on CISA’s exploited list. Update to 26.0.8 or 25.0.15.</title>
+<link>https://circuits.fit/articles/papercut-ng-mf-kev-december-2026.html</link>
+<guid>https://circuits.fit/articles/papercut-ng-mf-kev-december-2026.html</guid>
+<pubDate>Wed, 30 Dec 2026 19:40:00 +0000</pubDate>
+<description>CISA added four PaperCut NG/MF vulnerabilities on December 30, 2026. PaperCut 26.0.8 and 25.0.15 fix them, and PaperCut asks customers to check every installation for signs of compromise.</description>
+<author>circuits50capital@circuits.fit (Emilio Santos)</author>
+<content:encoded><![CDATA[<p class="lead-graf">If you run PaperCut NG or PaperCut MF, install 26.0.8 or 25.0.15 now. CISA added four PaperCut vulnerabilities to its Known Exploited Vulnerabilities catalog on December 30, 2026. Two are due January 2, 2027, and two on January 13. Installing the earlier fix from PaperCut’s December 10 bulletin is not enough: the new bulletin asks 26.0.7 users to update again.</p>
+<p>PaperCut asks every customer, including those already upgraded, to check for signs of compromise.</p>
+<h2>What happened</h2>
+<p>PaperCut published an advance notice on December 24, 2026, asking customers to restrict access, check for signs of compromise and set aside time to upgrade. On December 29 it published the security bulletin and released PaperCut NG/MF 26.0.8 and 25.0.15. PaperCut says it received reports of targeted attacks on internet-facing servers and confirmed that combining several vulnerabilities can let an attacker run code remotely on the Application Server. According to the bulletin, the observed attacks chained up to four vulnerabilities.</p>
+<p>PaperCut says it released the fixes during the holidays after receiving credible intelligence about active exploitation.</p>
+<p>CISA’s December 30 announcement says it added eight vulnerabilities in total based on evidence of active exploitation. These are the four PaperCut entries in <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA’s catalog</a>:</p>
+<p class="tool-scroll-note">Swipe the table sideways to see every column.</p>
+<div class="tool-table-wrap">
+<table>
+<thead><tr><th>CVE</th><th>What CISA describes</th><th>Federal due date</th><th>Forensic triage</th></tr></thead>
+<tbody>
+<tr><td>CVE-2026-94182</td><td>Weak authentication in Release Station XML-RPC; an unauthenticated remote attacker can obtain a valid token</td><td>January 2, 2027</td><td>Yes</td></tr>
+<tr><td>CVE-2026-160619</td><td>PaperCut MF deserialization flaw; code execution with Application Server privileges</td><td>January 2, 2027</td><td>Yes</td></tr>
+<tr><td>CVE-2026-160616</td><td>An authenticated, nonprivileged user can change restricted configuration and security settings</td><td>January 13, 2027</td><td>No</td></tr>
+<tr><td>CVE-2026-160618</td><td>A privileged attacker can write files through PaperCut MF to locations writable by the Application Server</td><td>January 13, 2027</td><td>No</td></tr>
+</tbody>
+</table>
+</div>
+<p>CISA lists known ransomware campaign use as unknown for all four. Its due dates apply to federal civilian executive branch agencies under BOD 26-04. Private organizations are not bound by those dates, but one upgrade to the current release addresses all four entries.</p>
+<h2>Which version to install</h2>
+<p class="tool-scroll-note">Swipe the table sideways to see every column.</p>
+<div class="tool-table-wrap">
+<table>
+<thead><tr><th>Current version</th><th>What PaperCut says to install</th></tr></thead>
+<tbody>
+<tr><td>26.x up to 26.0.7</td><td>26.0.8, even if you followed the December 10 bulletin</td></tr>
+<tr><td>25.x up to 25.0.14</td><td>25.0.15 if staying on 25.x, or 26.0.8</td></tr>
+<tr><td>24.x or earlier</td><td>26.0.8; there is no fix for these issues on 24.x or earlier</td></tr>
+</tbody>
+</table>
+</div>
+<p>PaperCut says all versions of NG and MF on Windows, Linux and macOS are affected. PaperCut Hive, PaperCut Pocket, Mobility Print and Print Deploy are not affected by the issues in the December 29 bulletin.</p>
+<p>CVE-2026-94182 is why some teams may think they are already covered. PaperCut’s <a href="https://www.papercut.com/kb/Main/security-bulletin-dec-2026/" rel="noopener">December 10 bulletin</a> said that flaw was fixed in 26.0.7 and 25.0.14, and at the time PaperCut was not aware of active exploitation of the issues in that bulletin. PaperCut rates that flaw 9.3 Critical under CVSS 4.0. The December 10 bulletin also required two Release Station configuration changes for every customer, including those who do not use Release Stations: restrict the allowed addresses, and disable legacy Release Station authentication.</p>
+<p>Those configuration changes still matter. PaperCut warns that Release Stations on separate computers stop connecting after the new upgrade unless the December 10 hardening steps are complete.</p>
+<h2>What to look for on each server</h2>
+<p>PaperCut’s indicators of compromise include unfamiliar accounts, account names that resemble an administrator’s, accounts created and quickly deleted, and unexpected changes to administrator rights. Also look for scan actions, Site Servers or settings your team did not add; unexpected plug-ins in the <code>server/lib-ext/</code> directory; a server log that is missing, shortened or altered; and unexplained service restarts.</p>
+<p>The December 30 addition concerns devices you did not add, with random-looking names and shown as “Development/Beta Generic Device.” PaperCut describes a related message about exceeding the device limit as an early indicator that it is still verifying. PaperCut also names an address seen in outbound connections, but cautions that its absence does not mean a server is unaffected.</p>
+<p>Internal servers need the update too. PaperCut says an internal server is at lower risk, while some of these issues can be used by anyone who can reach the server from inside the network. It recommends keeping the Application Server off the internet where possible.</p>
+<h2>What it means for CFOs and CISOs</h2>
+<p><strong>CISOs.</strong> Separate the upgrade from the investigation. A patched server may still hold an account or setting that an attacker added before the patch. If you suspect compromise, PaperCut says to follow your incident response process before changing the server. Its recommendation is to secure current backups, wipe and rebuild the Application Server, and restore a clean backup taken before any suspicious behavior was detected.</p>
+<p><strong>CFOs.</strong> Ask your print provider or managed IT provider for a list of Application Servers, Site Servers and secondary print servers, with the version of each after the upgrade. If any server is on 24.x or earlier, the fix is a major upgrade, which may need more support time than a routine update. Ask for that cost separately, and check what upgrade rights your maintenance agreement includes before approving extra work. A compromised server adds another cost: restoring an earlier backup loses user balances and other changes made after that backup. PaperCut documents a way to carry balances across, but says other changes such as reporting data are not restored.</p>
+<p>Illustrative example: a school district runs one PaperCut MF Application Server on 26.0.7, one Site Server on 26.0.7, and an older print server on 24.x that belongs to a separate campus. The first two move to 26.0.8 today. The campus upgrade needs a test with its existing devices. The IT lead records the campus server in the free <a href="https://circuits.fit/tools/risk-exception-register.html">risk exception register</a> as a CISA KEV item, blocks outside access to it, and sets a January 2 expiry. The register marks that entry Not waivable, so the record is a tracking note rather than an approval to delay.</p>
+<h2>What to do this week</h2>
+<ol>
+<li><strong>Block public access.</strong> Keep inbound internet access blocked, including through reverse proxies, while you prepare. Start with servers that are or were publicly accessible.</li>
+<li><strong>Inventory every component.</strong> List Application Servers, Site Servers, secondary print servers and Release Stations, with current versions.</li>
+<li><strong>Check for compromise before upgrading.</strong> Review accounts, configuration, plug-ins, logs and devices. If you find anything suspicious, preserve evidence and start your <a href="https://circuits.fit/guides/first-30-minutes-security-incident.html">incident response</a> process.</li>
+<li><strong>Prepare the upgrade.</strong> Check that you have a current backup, read PaperCut’s upgrade checklist and complete the December 10 Release Station hardening steps.</li>
+<li><strong>Upgrade together.</strong> Update the Application Server and all Site Servers together, update secondary print servers, and use the same release branch. Confirm the version on the About page.</li>
+<li><strong>Limit access afterward.</strong> Leave public access closed unless the server needs it. If it does, reconnect only after upgrading, confirming the version and checking for indicators. PaperCut recommends a VPN for remote administrator access.</li>
+<li><strong>Record unfinished work.</strong> Put each server that is still waiting in the risk exception register with an owner and a date.</li>
+</ol>
+<p>If you cannot upgrade immediately, PaperCut suggests limiting internal access to trusted users and devices and reviewing the IP address restrictions under Options &gt; Advanced &gt; Security and Options &gt; General &gt; Hold/Release Queues &gt; Allowed release station IP addresses. PaperCut presents these steps as a way to reduce exposure while arranging the earliest upgrade.</p>
+<h2>What to watch next</h2>
+<ul>
+<li>PaperCut says further security updates are likely. Its December 30 status said no further release was scheduled at that time and that it had not confirmed a subsequent wave of attacks since the release. PaperCut says it is not treating that as the end of the matter.</li>
+<li>Whether PaperCut confirms the early device-limit indicator or adds others to the bulletin.</li>
+<li>Whether CISA adds more of the fixed vulnerabilities to its catalog. The same December 30 additions include a separate <a href="https://circuits.fit/articles/vcenter-cve-2026-149566-december-2026.html">VMware vCenter vulnerability</a>, also due January 2.</li>
+</ul>
+<p>Not sure whether your printing setup includes the affected server? The $49 <a href="https://circuits.fit/services/am-i-affected-check.html">Am I Affected? Check</a> compares one security story with the tools and versions you send us and returns a written answer within 1 business day. If a print management contract is coming up for renewal, you can include it in the $199 <a href="https://circuits.fit/services/renewal-audit.html">Renewal Audit</a>, which reviews up to 25 software renewals and delivers a written report in 5 business days.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" rel="noopener">PaperCut, PaperCut NG/MF Security Bulletin (29 Dec 2026)</a>, updated December 30, 2026</li>
+<li><a href="https://www.papercut.com/kb/Main/security-bulletin-dec-2026/" rel="noopener">PaperCut, PaperCut NG/MF Security Bulletin (10 Dec 2026)</a>, updated December 17, 2026</li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" rel="noopener">CISA, CISA Adds Eight Known Exploited Vulnerabilities to Catalog</a>, December 30, 2026</li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, version 2026.12.30</li>
+<li>PaperCut CVE records: <a href="https://www.cve.org/CVERecord?id=CVE-2026-94182" rel="noopener">CVE-2026-94182</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-160616" rel="noopener">CVE-2026-160616</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-160618" rel="noopener">CVE-2026-160618</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-160619" rel="noopener">CVE-2026-160619</a></li>
+</ul>
+<p>Related: <a href="https://circuits.fit/articles/vcenter-cve-2026-149566-december-2026.html">VMware vCenter CVE-2026-149566</a>, <a href="https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html">earlier vCenter and ONLYOFFICE briefing</a>, <a href="https://circuits.fit/articles/pan-os-cve-2026-0342-saml-hotfix-december-24.html">PAN-OS CVE-2026-0342</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>.</p>
+<p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal tracker as spreadsheets.</p>
+<section aria-labelledby="related-tools-heading" class="related-tools">
+<h2 id="related-tools-heading">Related free tools</h2>
+<ul>
+<li><a href="https://circuits.fit/tools/risk-exception-register.html">Risk exception register</a> — Track an exception, its owner, and its expiry.</li>
+<li><a href="https://circuits.fit/tools/software-renewal-scorecard.html">Software renewal scorecard</a> — Score a renewal before you sign it.</li>
+</ul>
+<p><a href="https://emilios-newsletter-7fd333.beehiiv.com/subscribe">Get the weekly briefing</a></p>
+</section>
+<p class="forward-line">Useful? Forward this to whoever owns printing at your company.</p>]]></content:encoded>
+</item>
 <item>
 <title>Palo Alto firewall with SAML sign-in? Install the CVE-2026-0342 hotfix before December 24.</title>
 <link>https://circuits.fit/articles/pan-os-cve-2026-0342-saml-hotfix-december-24.html</link>
@@ -76,6 +246,7 @@
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>, catalog version 2026.12.16, checked December 16, 2026 (CVE-2026-0342 added December 10, due December 24; December 16 additions)</li>
 <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342" rel="noopener">NIST National Vulnerability Database, CVE-2026-0342</a> (affected version ranges)</li>
 </ul>
+<p>Later briefings, December 30, 2026: <a href="https://circuits.fit/articles/vcenter-cve-2026-149566-december-2026.html">VMware vCenter CVE-2026-149566</a> and <a href="https://circuits.fit/articles/papercut-ng-mf-kev-december-2026.html">PaperCut NG/MF</a>, both with federal due dates of January 2, 2027.</p>
 <p>Related: <a href="https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html">vCenter and ONLYOFFICE, due December 18</a>, <a href="https://circuits.fit/articles/sonicwall-sslvpn-saml-mfa-bypass-cve-2026-19868.html">SonicWall SSL VPN SAML bypass</a> and <a href="https://circuits.fit/topics/security-vulnerabilities.html">Security and vulnerabilities</a>, every security briefing, guide and tool in one place.</p>
 <p class="kit-line">Prefer it ready-made? The $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has the risk exception register and renewal tracker as spreadsheets.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
@@ -95,7 +266,8 @@
 <pubDate>Wed, 16 Dec 2026 20:00:00 +0000</pubDate>
 <description>CISA added VMware vCenter CVE-2026-123903 and ONLYOFFICE Workspace CVE-2026-142119 to its exploited list on December 15, both due December 18. Neither needs a password. vCenter 8.0 U3m, 9.0.2.0300 and 9.1.2 and Workspace 12.9.0 fix them; vCenter 7.0 has no public build.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
-<content:encoded><![CDATA[<p class="lead-graf">Two products that small and mid-sized companies run on their own servers landed on CISA’s exploited list on Tuesday, December 15, 2026, with the same three-day deadline: Friday, December 18. One is VMware vCenter, the console that controls most on-premises virtual server farms. The other is ONLYOFFICE Workspace, a self-hosted office and collaboration suite. Both flaws can be used by someone who has no password. Both have a fixed version available today. Neither has a workaround worth relying on.</p>
+<content:encoded><![CDATA[<p><strong>Update December 30, 2026:</strong> CISA added a different vCenter vulnerability, CVE-2026-149566, with a federal due date of January 2, 2027. It needs a later update: 8.0 Update 3n, 9.0.2.0400 or 9.1.2.0100. See <a href="https://circuits.fit/articles/vcenter-cve-2026-149566-december-2026.html">the CVE-2026-149566 briefing</a>.</p>
+<p class="lead-graf">Two products that small and mid-sized companies run on their own servers landed on CISA’s exploited list on Tuesday, December 15, 2026, with the same three-day deadline: Friday, December 18. One is VMware vCenter, the console that controls most on-premises virtual server farms. The other is ONLYOFFICE Workspace, a self-hosted office and collaboration suite. Both flaws can be used by someone who has no password. Both have a fixed version available today. Neither has a workaround worth relying on.</p>
 <p>If you rent all your servers from a cloud provider and use hosted Microsoft 365 or Google Workspace, this is a short read: ask whoever manages your infrastructure whether either product exists anywhere in your estate, including at a managed service provider, and move on. If you run vCenter or self-host ONLYOFFICE, the rest of this briefing is the order of work for this week.</p>
 <h2>What happened</h2>
 <p>Broadcom published security advisory VMSA-2026-0011 on November 24, 2026. It covers 23 CVEs across ESX, vCenter, Workstation, Fusion, VMware Tools and Avi Load Balancer. The one that matters most is CVE-2026-123903, an authentication bypass in the VMware Directory Service (vmdir) inside vCenter. Broadcom rates it Critical with a CVSSv3 score of 9.8 and says “a malicious actor with network access to vCenter may exploit this issue to bypass authentication and gain unauthorized access to the system.” The advisory’s workaround field reads “None.”</p>
@@ -1074,8 +1246,16 @@
 <pubDate>Wed, 11 Nov 2026 20:10:00 +0000</pubDate>
 <description>Microsoft now says new Microsoft 365 Copilot Business purchases through resellers will switch on usage-based billing by default in January to March 2027, not December 1. The default is 4,000 Copilot Credits per user per month, it applies across the tenant, and it can be capped at zero but not turned off.</description>
 <author>circuits50capital@circuits.fit (Emilio Santos)</author>
-<content:encoded><![CDATA[<p class="lead-graf"><strong>Updated December 2, 2026:</strong> we re-checked Microsoft’s November Partner Center announcement on December 2. It still says the default-on rollout is planned to begin in January to March 2027, so there was no December 1 switch. The December 1 offer change below has now taken effect.</p>
+<content:encoded><![CDATA[<p class="lead-graf"><strong>Updated December 27, 2026:</strong> added the January 1, 2027 changes to AI pre-purchase plans and Copilot Credit Capacity Packs, and Microsoft’s extended CSP Copilot Business promotion.</p>
+<p class="lead-graf"><strong>Updated December 2, 2026:</strong> we re-checked Microsoft’s November Partner Center announcement on December 2. It still says the default-on rollout is planned to begin in January to March 2027, so there was no December 1 switch. The December 1 offer change below has now taken effect.</p>
 
+<section id="ai-prepurchase-2027">
+<h2>January 1, 2027: changes to AI pre-purchase plans and Copilot Credit packs</h2>
+<p>Starting January 1, 2027, new purchases of Microsoft Agent, Copilot Credit and GitHub pre-purchase plans (P3) will no longer be available through Microsoft Customer Agreement for Enterprise (MCA-E), CSP partners or direct online channels. Supported plans will still be available through eligible Enterprise Agreements (EA), but Microsoft is removing built-in tiered volume discounts for future purchases and renewals.</p>
+<p>Plans bought before January 1, 2027 are not eligible for renewal. Customers can use their remaining balance until the plan expires; unused balances are forfeited at the end of the term. Eligible MCA-E customers can consider the AI Flex Plan. For other customers, Microsoft points to pay-as-you-go.</p>
+<p>On the same date, the standard commercial list price of a Copilot Credit Capacity Pack (25,000 Copilot Credits per tenant per month) rises from $200 to $250 per month, an increase of 25%. Microsoft is also removing Education and nonprofit discounts and CSP partner margin for new purchases and renewals. Existing commitments remain subject to their agreement terms.</p>
+<p>Before buying a pre-purchase plan by December 31, compare the commitment with the credits you expect to use before it expires. The free <a href="https://circuits.fit/tools/ai-cost-per-task.html">AI cost per task tool</a> can help you work out what your AI tasks cost.</p>
+</section>
 
 <p>Microsoft has moved the date when new Microsoft 365 Copilot Business purchases through resellers switch on usage-based billing by default. In a Partner Center announcement dated November 3, 2026, it said the change now arrives during its fiscal 2027 third quarter, January to March 2027, instead of December 1, 2026.</p>
 <p>The date moved. The design did not. When it lands, a new Copilot Business purchase through the Cloud Solution Provider (CSP) program will set up usage billing for the whole tenant, with a default limit of 4,000 Copilot Credits per user per month. If you buy Microsoft 365 through a reseller, the useful step this quarter is to agree, in writing, what that limit should be before anyone adds a seat.</p>
@@ -1133,6 +1313,9 @@
 <li><a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/expanding-the-availability-of-copilot/4578077" rel="noopener">Microsoft Copilot Blog, “Expanding the availability of Copilot”</a>, December 1, 2026 (Copilot can be bought without a Microsoft 365 subscription from December 1; Work IQ and Copilot in Outlook, Teams and Office apps need a Microsoft 365 license)</li>
 <li><a href="https://www.microsoft.com/en-us/copilot/pricing/business" rel="noopener">Microsoft, Copilot for business pricing</a>, checked November 11, 2026 (Copilot Business add-on $21.00, shown at $18.00 per user per month paid yearly under a July 1 to December 31, 2026 promotion; $18.00 still shown December 2, 2026)</li>
 <li><a href="https://www.microsoft.com/en-us/microsoft-365-copilot/pricing" rel="noopener">Microsoft, Microsoft 365 Copilot plans and pricing</a>, offer terms re-read December 8, 2026 (discount available July 1 to December 31, 2026; first year only; annual commitment; auto-renews)</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase" rel="noopener">Microsoft Learn, Microsoft Agent pre-purchase plan</a>, read December 27, 2026</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3" rel="noopener">Microsoft Learn, Copilot Credit pre-purchase plan</a>, read December 27, 2026</li>
+<li><a href="https://learn.microsoft.com/en-us/partner-center/announcements/2026-december" rel="noopener">Microsoft Partner Center, December 2026 announcements</a>, read December 27, 2026</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/articles/microsoft-365-renewal-price-increase.html">Your Microsoft 365 renewal price, line by line</a>, <a href="https://circuits.fit/tools/software-renewal-scorecard.html">software renewal scorecard</a>, and <a href="https://circuits.fit/topics/renewals-saas-spend.html">Renewals and SaaS spend</a>, every renewal briefing, guide and tool in one place.</p>
 <section aria-labelledby="related-tools-heading" class="related-tools">
@@ -1470,6 +1653,7 @@
 <content:encoded><![CDATA[<p class="lead-graf">Microsoft raised list prices on most Microsoft 365 business and enterprise suites on July 1, 2026. Existing customers stay on their current price until renewal, so the increase reaches each firm on its own renewal date. For a business on an annual term, that means renewals landing between now and mid-2027 are when the new price shows up on the invoice.</p>
 <p class="tool-banner aff-disclosure"><strong>Disclosure.</strong> Some links on this page are affiliate links. If you buy through them, Circuit &amp; Capital may earn a commission at no extra cost to you. We only list tools we’d use.</p>
 <p>Here is what changed, line by line, with the math for a 10-person and a 25-person firm, and what to check before you sign.</p>
+
 <h2>What Microsoft changed</h2>
 <p>Microsoft announced the update on December 4, 2025. Its Licensing Resources page, dated February 16, 2026 and re-read on November 4, 2026, sets out the details:</p>
 <ul>
@@ -1547,7 +1731,10 @@
 <p>None of the plans above include a separate backup of your mail, OneDrive and SharePoint data. If you are reviewing the renewal anyway, price one in. <a href="https://www.idrive.com/idrive/signup?from=c2c&amp;p=circuitcap" rel="sponsored noopener" target="_blank">IDrive Microsoft 365 backup</a> is $20 per seat per year on IDrive’s page, checked November 10, 2026. <small>Paid link: we may earn a commission.</small> Microsoft’s own Microsoft 365 Backup is pay-as-you-go at $0.15 per GiB per month. We compare both in <a href="https://circuits.fit/guides/password-manager-and-backup-tools-small-teams.html">password managers and backup tools for small teams</a>.</p>
 <h2>Sources</h2>
 <ul class="sources">
+<li><a href="https://www.microsoft.com/en-us/licensing/news/power-apps-premium-price-update" rel="noopener">Microsoft Licensing, “New pricing for Power Apps Premium”</a>, September 9, 2026, read December 16, 2026 ($20 to $22 and $12 to $14 per user per month from January 1, 2027)</li>
 <li><a href="https://www.microsoft.com/en-us/licensing/news/2026-m365-packaging-pricing-updates" rel="noopener">Microsoft Licensing Resources, “Microsoft 365 Pricing and Packaging Updates,”</a> February 16, 2026, checked November 4, 2026</li>
+<li><a href="https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/" rel="noopener">Cloudflare Changelog, “Updates to R2 pricing in 2027”</a>, read December 27, 2026</li>
+<li><a href="https://learn.microsoft.com/en-us/partner-center/announcements/2026-december" rel="noopener">Microsoft Partner Center, December 2026 announcements</a>, read December 27, 2026</li>
 </ul>
 <p>Related: <a href="https://circuits.fit/guides/software-renewal-tracker-template.html">How to build a software renewal tracker</a> and <a href="https://circuits.fit/articles/software-buying-is-an-operating-skill.html">Software buying is an operating skill</a>.</p>
 <p class="forward-line">Useful? Forward this to whoever owns your Microsoft 365 renewal at your company.</p>]]></content:encoded>
@@ -1667,6 +1854,7 @@
 </div>
 <p>The 12-person column is the listed monthly price × 12 people × 12 months. It is not a quote. For 1Password and Keeper, see the comparison below.</p>
 
+<p>If your team is deciding on a password manager, <a data-aff="nordpass" href="https://go.nordpass.io/aff_c?offer_id=754&amp;aff_id=159922" rel="sponsored noopener" target="_blank">NordPass Business</a> is one option to compare with the others in this guide. <small>Paid link: we may earn a commission.</small></p>
 <h2 id="compare">The main options, compared</h2>
 <p>Annual billing, U.S. dollars, per user per month unless stated, as shown on each vendor’s pricing page on November 4, 2026 (Bitwarden prices rechecked December 5, 2026). Taxes are extra. Plans and promotions change often; confirm on the vendor’s page before you buy.</p>
 <p class="tool-scroll-note">Swipe the table sideways to see every column.</p>
@@ -1756,7 +1944,7 @@
 <li><a href="https://bitwarden.com/pricing/" rel="noopener">Bitwarden, plans and pricing</a>, checked December 5, 2026</li>
 <li><a href="https://www.roboform.com/business/pricing" rel="noopener">RoboForm, business plans and pricing</a>, checked December 5, 2026</li>
 <li><a href="https://www.roboform.com/pricing-personal" rel="noopener">RoboForm, personal plans and pricing</a>, checked December 5, 2026</li>
-<li><a href="https://go.nordpass.io/aff_c?offer_id=754&amp;aff_id=159922" rel="sponsored noopener" target="_blank">NordPass, business plans</a> (affiliate link), checked November 4, 2026; prices not readable on December 5, 2026</li>
+<li><a href="https://go.nordpass.io/aff_c?offer_id=754&amp;aff_id=159922" rel="sponsored noopener" target="_blank">NordPass, business plans</a> (affiliate link), checked November 4, 2026; prices not readable on December 5, 2026. <small>Paid link: we may earn a commission.</small></li>
 <li><a href="https://www.keepersecurity.com/pricing/business-and-enterprise.html" rel="noopener">Keeper, business and enterprise pricing</a>, checked November 4, 2026</li>
 </ul>
 <section aria-labelledby="related-briefing" class="guide-related">
@@ -2880,6 +3068,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 </section>
 <section class="tool-help">
 <h2>Related</h2>
+<p>December 30, 2026: <a href="https://circuits.fit/articles/vcenter-cve-2026-149566-december-2026.html">VMware vCenter CVE-2026-149566</a> and <a href="https://circuits.fit/articles/papercut-ng-mf-kev-december-2026.html">PaperCut NG/MF exploited flaws</a>.</p>
 <ul>
 <li><a href="https://circuits.fit/articles/php2shell-php-rce-vendor-inventory.html">PHP2Shell was probed before the patch</a> (October 22, 2026)</li>
 <li><a href="https://circuits.fit/articles/beyondtrust-remote-support-zero-day.html">The BeyondTrust bug was used before the patch</a> (October 21, 2026)</li>
@@ -3651,6 +3840,8 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <p><small>Disclosure: links marked “Paid link” may earn Circuit &amp; Capital a commission at no cost to you.</small></p>
 <p>The backup line stays yours in SaaS too. For Microsoft 365 or Google Workspace, <a href="https://www.idrive.com/idrive/signup?from=c2c&amp;p=circuitcap" rel="sponsored noopener" target="_blank">IDrive Cloud Applications Backup</a> is $20 per seat per year on IDrive’s page (checked November 10, 2026). <small>Paid link: we may earn a commission.</small> Microsoft 365 Backup, Microsoft’s own service at $0.15 per GiB per month, is the non-affiliate alternative. If your backup software writes to S3-compatible storage, <a href="https://console.idrivee2.com/partner/circuitcap" rel="sponsored noopener" target="_blank">IDrive e2</a> is one option. <small>Paid link: we may earn a commission.</small> Full comparison: <a href="https://circuits.fit/guides/password-manager-and-backup-tools-small-teams.html">password managers and backup tools for small teams</a>.</p>
 </section>
+<p class="tool-banner"><strong>Want a plan for security incidents?</strong> The <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> ($29) has step-by-step playbooks, including one for ransomware.</p>
+<p>For shared team files with version history, one option is <a data-aff="pcloud" href="https://partner.pcloud.com/r/158738" rel="sponsored noopener" target="_blank">pCloud Business</a>. Synced storage is not a backup on its own, so keep a separate backup alongside it. <small>Paid link: we may earn a commission.</small></p>
 <h2>Sources</h2>
 <ul class="sources">
 <li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/" rel="noopener">AWS, Shared Responsibility Model</a></li>
@@ -3963,7 +4154,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <li><a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener">NIST FIPS 204, ML-DSA</a></li>
 <li><a href="https://csrc.nist.gov/pubs/fips/205/final" rel="noopener">NIST FIPS 205, SLH-DSA</a></li>
 <li><a href="https://csrc.nist.gov/pubs/ir/8547/ipd" rel="noopener">NIST IR 8547 (initial public draft), Transition to Post-Quantum Cryptography Standards</a></li>
-<li><a href="https://www.cisa.gov/quantum" rel="noopener">CISA, Post-Quantum Cryptography Initiative</a></li>
+<li><a href="https://www.cisa.gov/news-events/news/cisa-announces-post-quantum-cryptography-initiative" rel="noopener">CISA, CISA Announces Post-Quantum Cryptography Initiative</a></li>
 </ul>
 
 <section aria-labelledby="related-briefing" class="guide-related">
@@ -4529,6 +4720,7 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <p><strong>This is not your bill.</strong> It is a published list-price illustration so egress is not a vibe.</p>
 <p>AWS’s public on-demand table (U.S. regions, internet egress from EC2, after the small monthly free tier) still lists $0.09 per GB for the first 10 TB in a month. Ten terabytes is 10,240 GB. 10,240 × $0.09 is $921.60 at list, before NAT gateways, cross-AZ traffic, CloudFront, or any discount you actually have.</p>
 <p>Use that only as a scale check: if your architecture ships terabytes out every month, the toll is a product decision. Pull your own invoice lines. Do not run a spreadsheet that pretends a blog’s $900 is your number.</p>
+<p class="kit-line"><strong>Reviewing several hosting or software contracts?</strong> The $199 <a href="https://circuits.fit/services/renewal-audit.html">Renewal Audit</a> gives you a written report on up to 25 renewals in 5 business days, including each notice deadline. To do it yourself, the $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> has a renewal tracker and a risk exception register as spreadsheets.</p>
 <h2>Sources</h2>
 <ul class="sources">
 <li><a href="https://aws.amazon.com/ec2/pricing/on-demand/" rel="noopener">AWS EC2 on-demand pricing, data transfer</a> (list prices; not a quote)</li>
@@ -4933,6 +5125,9 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 <p>Prices and the full comparison: <a href="https://circuits.fit/guides/password-manager-and-backup-tools-small-teams.html">password managers and backup tools for small teams</a>.</p>
 <p>Insurers also ask about endpoint protection. Microsoft Defender is already on most Windows machines. For a small team that wants a second-opinion scanner, <a data-aff="malwarebytes" href="https://prf.hn/click/camref:1100l6Ao4W/destination:https%3A%2F%2Fwww.malwarebytes.com%2Fbusiness%2Fteams" rel="sponsored noopener" target="_blank">Malwarebytes Teams</a> is one option. <small>Paid link: we may earn a commission.</small></p>
 </section>
+<p class="tool-banner"><strong>Want a plan for security incidents?</strong> The <a href="https://circuits.fit/services/incident-response-kit.html">Incident Response Kit</a> ($29) has step-by-step playbooks, including one for ransomware.</p>
+<p>For shared team files with version history, one option is <a data-aff="pcloud" href="https://partner.pcloud.com/r/158738" rel="sponsored noopener" target="_blank">pCloud Business</a>. Synced storage is not a backup on its own, so keep a separate backup alongside it. <small>Paid link: we may earn a commission.</small></p>
+<p>For current examples of exploited flaws and the questions to ask your IT provider, see the December 30 briefings on <a href="https://circuits.fit/articles/vcenter-cve-2026-149566-december-2026.html">VMware vCenter</a> and <a href="https://circuits.fit/articles/papercut-ng-mf-kev-december-2026.html">PaperCut NG/MF</a>.</p>
 <h2>Sources</h2>
 <ul class="sources">
 <li><a href="https://riskandinsurance.com/cyber-insurance-at-a-crossroads-ai-reshapes-risk-as-market-growth-stays-steady/" rel="noopener">Risk &amp; Insurance / Swiss Re, Sept. 2, 2026</a></li>
@@ -5611,6 +5806,27 @@ Overdue?:        =IF(X5="","",IF(X5&lt;TODAY(),"Overdue","OK"))</code></pre>
 </tbody>
 </table>
 <p>The FinOps Foundation’s framework is a good reference for building the cloud column honestly: allocate costs to teams and products first, then compare.</p>
+<h2 id="worked-example">Illustrative twelve-month comparison</h2>
+<p>All figures in this example are made up for illustration. A company spends $5,000 a month on one steady workload in the cloud, or $60,000 a year. It prices a move to colocated servers as follows:</p>
+<p class="tool-scroll-note">Swipe the table sideways to see every column.</p>
+<div class="tool-table-wrap">
+<table class="rate-table">
+<thead><tr><th>Cost</th><th>Stay in cloud, first 12 months</th><th>Move, first 12 months</th></tr></thead>
+<tbody>
+<tr><td>Cloud service</td><td>$60,000</td><td>$0</td></tr>
+<tr><td>Hardware, $36,000 spread over 3 years</td><td>$0</td><td>$12,000</td></tr>
+<tr><td>Colocation and power</td><td>$0</td><td>$9,000</td></tr>
+<tr><td>Staff and support contracts</td><td>No separate cost assumed</td><td>$24,000</td></tr>
+<tr><td>One-time migration labor</td><td>$0</td><td>$5,000</td></tr>
+<tr><td>One month running both environments</td><td>$0</td><td>$5,000</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>$60,000</strong></td><td><strong>$55,000</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>The recurring cost after the move is $45,000 a year, which saves $15,000 a year, or $1,250 a month. The $10,000 of one-time costs is recovered in 8 months. If support work takes $500 more each month, first-year cost rises to $61,000 and the first-year saving disappears. Cash needs differ as well: the company may have to pay for all $36,000 of hardware before the move starts.</p>
+<p>If the workload uses AI, run its token volume through the free <a href="https://circuits.fit/tools/ai-cost-per-task.html">AI cost per finished task calculator</a>. Its self-host section divides server and operations costs by your API price to find the daily volume where moving breaks even. For example, a server costing $1,200 a month plus 10 operations hours at $60 costs $1,800 a month. At an illustrative API price of $3 per million tokens, that equals 20 million tokens a day over 30 days.</p>
+<p>Then check the contracts that the move affects with the free <a href="https://circuits.fit/tools/software-renewal-scorecard.html">software renewal scorecard</a>. Enter the notice period and whether you can export all your data. Leaving without checking either can leave you paying for a second term.</p>
+<p class="kit-line"><strong>Next step.</strong> If you prefer to do the comparison yourself, the $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> gives you the risk exception register and renewal tracker as spreadsheets. If you have several hosting and software contracts to review before a move, the $199 <a href="https://circuits.fit/services/renewal-audit.html">Renewal Audit</a> returns a written report on up to 25 renewals in 5 business days, with a recommendation and notice deadline for each. You send one spreadsheet with vendors anonymized if you wish.</p>
 <h2>What to watch next</h2>
 <ul>
 <li><strong>January 12, 2027.</strong> The Data Act’s end of switching charges for EU data processing services. Watch how providers update EU contract terms.</li>

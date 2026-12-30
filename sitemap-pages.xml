@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://circuits.fit/articles/vcenter-cve-2026-149566-december-2026.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://circuits.fit/articles/papercut-ng-mf-kev-december-2026.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://circuits.fit/articles/vcenter-cve-2026-123903-onlyoffice-kev-december-18.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/pan-os-cve-2026-0342-saml-hotfix-december-24.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/start/starter-toolkit.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/start/sample-patch-watch.html</loc>
@@ -98,7 +106,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/guides/password-manager-and-backup-tools-small-teams.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/n-able-n-central-offline-able2shell.html</loc>
@@ -114,7 +122,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/guides/password-manager-small-business.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/kev-patch-tuesday-calendar-nov-10-13.html</loc>
@@ -138,7 +146,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/briefing.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/contact.html</loc>
@@ -146,7 +154,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/privacy.html</loc>
@@ -202,7 +210,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/articles/cloud-repatriation.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/cyber-got-cheaper-the-questionnaire-did-not.html</loc>
@@ -270,7 +278,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/categories/policy.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/categories/startups.html</loc>
@@ -298,11 +306,11 @@
   </url>
   <url>
     <loc>https://circuits.fit/guides/cloud-repatriation-cost.html</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/cloud-shared-responsibility-checklist.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/cyber-insurance-checklist-2026.html</loc>
@@ -310,7 +318,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/guides/cyber-insurance-controls-checklist.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/how-to-read-a-saas-renewal.html</loc>
@@ -330,7 +338,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/guides/postquantum-pilot-questions.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/put-an-ai-cost-on-one-workflow.html</loc>
@@ -374,7 +382,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/tools/risk-exception-register.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/tools/sbom-request-pack.html</loc>
@@ -450,15 +458,15 @@
   </url>
   <url>
     <loc>https://circuits.fit/topics/security-vulnerabilities.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/topics/ai-costs.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/services/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/start/</loc>
@@ -518,6 +526,6 @@
   </url>
   <url>
     <loc>https://circuits.fit/guides/first-30-minutes-security-incident.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

@@ -1,6 +1,28 @@
 {
   "articles": [
     {
+      "slug": "vcenter-cve-2026-149566-december-2026",
+      "title": "VMware vCenter CVE-2026-149566 is being exploited. Update, then check your backups.",
+      "dek": "CISA added CVE-2026-149566 to its exploited list on December 30, 2026, with a federal due date of January 2. The fixes are vCenter 8.0 Update 3n, 9.0.2.0400 and 9.1.2.0100.",
+      "category": "Policy",
+      "author": "Emilio Santos",
+      "date": "December 30, 2026",
+      "readTime": 6,
+      "image": "assets/images/datacenter.jpg",
+      "body": "VMware vCenter Broadcom CVE-2026-149566 VMSA-2026-0012 8.0 U3n 9.0.2.0400 9.1.2.0100 CISA KEV January 2 2027"
+    },
+    {
+      "slug": "papercut-ng-mf-kev-december-2026",
+      "title": "PaperCut NG/MF: four flaws are now on CISA’s exploited list. Update to 26.0.8 or 25.0.15.",
+      "dek": "CISA added four PaperCut NG/MF vulnerabilities on December 30, 2026. PaperCut 26.0.8 and 25.0.15 fix them, and PaperCut asks customers to check every installation for signs of compromise.",
+      "category": "Policy",
+      "author": "Emilio Santos",
+      "date": "December 30, 2026",
+      "readTime": 6,
+      "image": "assets/images/office.jpg",
+      "body": "PaperCut NG MF CVE-2026-94182 CVE-2026-160616 CVE-2026-160618 CVE-2026-160619 26.0.8 25.0.15 CISA KEV January 2027 print server"
+    },
+    {
       "slug": "vcenter-cve-2026-123903-onlyoffice-kev-december-18",
       "title": "Run vCenter or self-host ONLYOFFICE? Two exploited flaws are due Friday, December 18.",
       "dek": "CISA added VMware vCenter CVE-2026-123903 and ONLYOFFICE Workspace CVE-2026-142119 to its exploited list on December 15, both due December 18. Neither needs a password. vCenter 8.0 U3m, 9.0.2.0300 and 9.1.2 and Workspace 12.9.0 fix them; vCenter 7.0 has no public build.",
