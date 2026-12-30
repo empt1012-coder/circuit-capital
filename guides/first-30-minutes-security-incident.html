@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://circuits.fit/assets/images/mark.jpg">
   <meta property="article:published_time" content="2026-10-25">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "First 30 minutes after a security incident", "description": "A free one-page checklist for small teams with no security staff: what to do in the first 30 minutes after ransomware, a hacked mailbox or a suspicious payment. Printable PDF, with sources from CISA, the FBI and Microsoft.", "image": ["https://circuits.fit/assets/images/nightdesk.jpg"], "datePublished": "2026-11-16", "dateModified": "2026-11-16", "author": {"@type": "Person", "name": "Emilio Santos", "url": "https://circuits.fit/about.html"}, "publisher": {"@type": "Organization", "name": "Circuit & Capital", "logo": {"@type": "ImageObject", "url": "https://circuits.fit/assets/apple-touch-icon.png", "width": 1024, "height": 1024}}, "mainEntityOfPage": "https://circuits.fit/guides/first-30-minutes-security-incident.html"}
+  {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "First 30 minutes after a security incident", "description": "A free one-page checklist for small teams with no security staff: what to do in the first 30 minutes after ransomware, a hacked mailbox or a suspicious payment. Printable PDF, with sources from CISA, the FBI and Microsoft.", "image": ["https://circuits.fit/assets/images/nightdesk.jpg"], "datePublished": "2026-11-16", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Emilio Santos", "url": "https://circuits.fit/about.html"}, "publisher": {"@type": "Organization", "name": "Circuit & Capital", "logo": {"@type": "ImageObject", "url": "https://circuits.fit/assets/apple-touch-icon.png", "width": 1024, "height": 1024}}, "mainEntityOfPage": "https://circuits.fit/guides/first-30-minutes-security-incident.html"}
   </script>
   <meta name="google-adsense-account" content="ca-pub-3634982565972955">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3634982565972955" crossorigin="anonymous"></script>
@@ -90,6 +90,7 @@
         <span>Edited by <strong>Emilio Santos</strong></span>
         <span>Published <time datetime="2026-11-16">November 16, 2026</time></span>
         <span>3 min read</span>
+        <span>Updated <time datetime="2026-12-30">December 30, 2026</time></span>
       </div>
     </header>
     <div class="wrap guide-layout">
@@ -129,13 +130,23 @@
 </ul>
         <p><a class="btn btn--ink" href="../downloads/first-30-minutes-security-incident.pdf" download>Download the printable PDF</a></p>
 <p>A second-opinion scan of a laptop that still looks off is a later step, after the machine is isolated and you have help. It is not part of the first 30 minutes. For a small team, <a href="https://prf.hn/click/camref:1100l6Ao4W/destination:https%3A%2F%2Fwww.malwarebytes.com%2Fbusiness%2Fteams" rel="sponsored noopener" target="_blank" data-aff="malwarebytes">Malwarebytes Teams</a> is one option, used alongside the built-in Microsoft Defender. <small>Paid link: we may earn a commission.</small></p>
-<h2 id="sources">Sources</h2>
+<h2 id="example">Illustrative example: an unfamiliar account on a print server</h2>
+        <p>This is a made-up scenario for practice. At 8:10 a.m., an office manager sees an administrator account on the print server that nobody recognizes. She writes down the time and leaves the server running, with help from the IT provider to isolate it from the network.</p>
+        <ul>
+          <li><strong>8:10 a.m.</strong> Log entry: unfamiliar administrator account on print server; noticed by office manager. No settings changed.</li>
+          <li><strong>8:15 a.m.</strong> Calls the IT provider by phone. The provider disconnects the server from the network and preserves a copy of its logs.</li>
+          <li><strong>8:22 a.m.</strong> Calls the cyber insurer and records the claim number.</li>
+          <li><strong>8:30 a.m.</strong> Tells staff in person not to use the office printers until further notice.</li>
+          <li><strong>8:40 a.m.</strong> Hands the written log to the provider and agrees on the next update time.</li>
+        </ul>
+        <p>After the incident is contained, the team uses the free <a href="../tools/risk-exception-register.html">risk exception register</a> to track unfinished fixes. In this example, a second print server has not yet been patched for an exploited flaw. The team records it as a CISA KEV item, assigns the IT provider as owner, describes the temporary network restriction and sets an expiry date. The register marks the row Not waivable, which keeps the fix on the list instead of treating the entry as permission to leave the server unpatched. Our <a href="../articles/papercut-ng-mf-kev-december-2026.html">PaperCut NG/MF briefing</a> describes the December 2026 case behind this kind of check; see also the <a href="../articles/vcenter-cve-2026-149566-december-2026.html">VMware vCenter briefing</a>.</p>
+        <h2 id="sources">Sources</h2>
 <ol>
 <li>CISA, MS-ISAC, NSA and FBI, <a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener">#StopRansomware Guide</a>, Part 2: Ransomware and Data Extortion Response Checklist.</li>
 <li>Microsoft, <a href="https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account" rel="noopener">Respond to a compromised email account in Microsoft 365</a>.</li>
 <li>Google Workspace Admin Help, <a href="https://support.google.com/a/answer/2984349" rel="noopener">Identify and secure compromised accounts</a>.</li>
 <li>FBI Internet Crime Complaint Center, <a href="https://www.ic3.gov/PSA/2024/PSA240911" rel="noopener">Business Email Compromise: The $55 Billion Scam</a> (PSA I-091124-PSA, September 11, 2024).</li>
-<li>FTC, <a href="https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business" rel="noopener">Data Breach Response: A Guide for Business</a>; see also NCSL, <a href="https://www.ncsl.org/technology-and-communication/security-breach-notification-laws" rel="noopener">Security Breach Notification Laws</a>.</li>
+<li>FTC, <a href="https://www.govinfo.gov/app/details/GOVPUB-FT-PURL-gpo153586" rel="noopener">Data Breach Response: A Guide for Business</a> (copy on GovInfo); see also NCSL, <a href="https://www.ncsl.org/technology-and-communication/security-breach-notification-laws" rel="noopener">Security Breach Notification Laws</a>.</li>
 <li>U.S. Treasury OFAC, <a href="https://ofac.treasury.gov/system/files/126/ofac_ransomware_advisory.pdf" rel="noopener">Updated Advisory on Potential Sanctions Risks for Facilitating Ransomware Payments</a> (September 21, 2021).</li>
 </ol>
 <p>This is general guidance, not legal or insurance advice. Sources checked November 16, 2026.</p>

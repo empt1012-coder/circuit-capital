@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://circuits.fit/assets/images/colo.jpg">
   <meta property="article:published_time" content="2026-08-14">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Cloud repatriation: when the bill becomes the strategy", "description": "Finance is pulling workloads home. Engineering is discovering that home is a product decision, not a protest.", "image": ["https://circuits.fit/assets/images/colo.jpg"], "datePublished": "2026-08-14", "dateModified": "2026-10-24", "author": {"@type": "Person", "name": "Emilio Santos", "url": "https://circuits.fit/about.html"}, "publisher": {"@type": "Organization", "name": "Circuit & Capital", "logo": {"@type": "ImageObject", "url": "https://circuits.fit/assets/apple-touch-icon.png", "width": 1024, "height": 1024}}, "mainEntityOfPage": "https://circuits.fit/articles/cloud-repatriation.html"}
+  {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Cloud repatriation: when the bill becomes the strategy", "description": "Finance is pulling workloads home. Engineering is discovering that home is a product decision, not a protest.", "image": ["https://circuits.fit/assets/images/colo.jpg"], "datePublished": "2026-08-14", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Emilio Santos", "url": "https://circuits.fit/about.html"}, "publisher": {"@type": "Organization", "name": "Circuit & Capital", "logo": {"@type": "ImageObject", "url": "https://circuits.fit/assets/apple-touch-icon.png", "width": 1024, "height": 1024}}, "mainEntityOfPage": "https://circuits.fit/articles/cloud-repatriation.html"}
   </script>
   <meta name="google-adsense-account" content="ca-pub-3634982565972955">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3634982565972955" crossorigin="anonymous"></script>
@@ -89,7 +89,7 @@
         <span>Edited by <strong>Emilio Santos</strong></span>
         <span>August 14, 2026</span>
         <span>8 min read</span>
-        <span>Updated <time datetime="2026-10-24">October 24, 2026</time></span>
+        <span>Updated <time datetime="2026-12-30">December 30, 2026</time></span>
       </div>
     </header>
     <figure class="article-cover wrap">
@@ -142,6 +142,27 @@
           </tbody>
         </table>
         <p>The FinOps Foundation’s framework is a good reference for building the cloud column honestly: allocate costs to teams and products first, then compare.</p>
+        <h2 id="worked-example">Illustrative twelve-month comparison</h2>
+        <p>All figures in this example are made up for illustration. A company spends $5,000 a month on one steady workload in the cloud, or $60,000 a year. It prices a move to colocated servers as follows:</p>
+        <p class="tool-scroll-note">Swipe the table sideways to see every column.</p>
+        <div class="tool-table-wrap">
+        <table class="rate-table">
+          <thead><tr><th>Cost</th><th>Stay in cloud, first 12 months</th><th>Move, first 12 months</th></tr></thead>
+          <tbody>
+            <tr><td>Cloud service</td><td>$60,000</td><td>$0</td></tr>
+            <tr><td>Hardware, $36,000 spread over 3 years</td><td>$0</td><td>$12,000</td></tr>
+            <tr><td>Colocation and power</td><td>$0</td><td>$9,000</td></tr>
+            <tr><td>Staff and support contracts</td><td>No separate cost assumed</td><td>$24,000</td></tr>
+            <tr><td>One-time migration labor</td><td>$0</td><td>$5,000</td></tr>
+            <tr><td>One month running both environments</td><td>$0</td><td>$5,000</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>$60,000</strong></td><td><strong>$55,000</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The recurring cost after the move is $45,000 a year, which saves $15,000 a year, or $1,250 a month. The $10,000 of one-time costs is recovered in 8 months. If support work takes $500 more each month, first-year cost rises to $61,000 and the first-year saving disappears. Cash needs differ as well: the company may have to pay for all $36,000 of hardware before the move starts.</p>
+        <p>If the workload uses AI, run its token volume through the free <a href="../tools/ai-cost-per-task.html">AI cost per finished task calculator</a>. Its self-host section divides server and operations costs by your API price to find the daily volume where moving breaks even. For example, a server costing $1,200 a month plus 10 operations hours at $60 costs $1,800 a month. At an illustrative API price of $3 per million tokens, that equals 20 million tokens a day over 30 days.</p>
+        <p>Then check the contracts that the move affects with the free <a href="../tools/software-renewal-scorecard.html">software renewal scorecard</a>. Enter the notice period and whether you can export all your data. Leaving without checking either can leave you paying for a second term.</p>
+        <p class="kit-line"><strong>Next step.</strong> If you prefer to do the comparison yourself, the $29 <a href="https://emilios-newsletter-7fd333.beehiiv.com/products/renewal-risk-operator-pack" rel="noopener">Renewal &amp; Risk Operator Pack</a> gives you the risk exception register and renewal tracker as spreadsheets. If you have several hosting and software contracts to review before a move, the $199 <a href="../services/renewal-audit.html">Renewal Audit</a> returns a written report on up to 25 renewals in 5 business days, with a recommendation and notice deadline for each. You send one spreadsheet with vendors anonymized if you wish.</p>
         <h2>What to watch next</h2>
         <ul>
           <li><strong>January 12, 2027.</strong> The Data Act’s end of switching charges for EU data processing services. Watch how providers update EU contract terms.</li>
