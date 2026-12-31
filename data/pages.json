@@ -216,6 +216,13 @@
       "title": "Your starter toolkit and prompt pack",
       "dek": "Download page for the free starter toolkit and Grok Bot prompt pack after newsletter signup.",
       "body": "free download starter toolkit prompt pack thanks register scorecard sample patch watch"
+    },
+    {
+      "path": "gear/",
+      "kind": "Guide",
+      "title": "Recommended Hardware for Small IT Teams",
+      "dek": "Hardware picks for small IT teams, grouped by offline backup, hardware MFA, incident go-bag, endpoint basics, network and tax-office kit.",
+      "body": "gear recommended hardware backup security key yubikey offline 3-2-1 incident go-bag ups dock nas shredder wisp"
     }
   ]
 }
