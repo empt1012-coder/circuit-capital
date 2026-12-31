@@ -95,6 +95,7 @@
             <h3>Sections</h3>
             <ul>
               ${navItems.map(([l, h]) => `<li><a href="${asset(h)}">${l}</a></li>`).join("")}
+              <li><a href="${asset("gear/")}">Gear</a></li>
             </ul>
           </div>
           <div>
