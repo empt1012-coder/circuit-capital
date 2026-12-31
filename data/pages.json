@@ -141,6 +141,13 @@
       "body": "services contract review"
     },
     {
+      "path": "services/cloud-exit-cost-review.html",
+      "kind": "Service",
+      "title": "Cloud Exit Cost Review",
+      "dek": "Send your cloud bill and workload list. Within 5 business days: estimated exit costs, contract dates, and a keep, move or renegotiate call per workload. $149.",
+      "body": "services cloud exit cost review repatriation egress"
+    },
+    {
       "path": "services/security-policy-set.html",
       "kind": "Service",
       "title": "Security Policy Set",

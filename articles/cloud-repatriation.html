@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cloud repatriation cost: a 12-month comparison template</title>
-  <meta name="description" content="For IT and finance teams weighing a move out of the cloud: which workloads to bring home, the exit costs to count, and a 12-month comparison template.">
+  <title>Cloud repatriation cost: egress, exit fees, 12-month template</title>
+  <meta name="description" content="What cloud repatriation costs: egress and exit fees, which workloads to move, a 12-month comparison template, and the EU exit-fee change on January 12, 2027.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,19 +15,19 @@
 
   <link rel="canonical" href="https://circuits.fit/articles/cloud-repatriation.html">
   <link rel="alternate" type="application/rss+xml" title="Circuit &amp; Capital" href="https://circuits.fit/feed.xml">
-  <meta property="og:title" content="Cloud repatriation cost: a 12-month comparison template — Circuit &amp; Capital">
-  <meta property="og:description" content="For IT and finance teams weighing a move out of the cloud: which workloads to bring home, the exit costs to count, and a 12-month comparison template.">
+  <meta property="og:title" content="Cloud repatriation cost: egress, exit fees, 12-month template — Circuit &amp; Capital">
+  <meta property="og:description" content="What cloud repatriation costs: egress and exit fees, which workloads to move, a 12-month comparison template, and the EU exit-fee change on January 12, 2027.">
   <meta property="og:url" content="https://circuits.fit/articles/cloud-repatriation.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Circuit &amp; Capital">
   <meta property="og:image" content="https://circuits.fit/assets/images/colo.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cloud repatriation cost: a 12-month comparison template — Circuit &amp; Capital">
-  <meta name="twitter:description" content="For IT and finance teams weighing a move out of the cloud: which workloads to bring home, the exit costs to count, and a 12-month comparison template.">
+  <meta name="twitter:title" content="Cloud repatriation cost: egress, exit fees, 12-month template — Circuit &amp; Capital">
+  <meta name="twitter:description" content="What cloud repatriation costs: egress and exit fees, which workloads to move, a 12-month comparison template, and the EU exit-fee change on January 12, 2027.">
   <meta name="twitter:image" content="https://circuits.fit/assets/images/colo.jpg">
   <meta property="article:published_time" content="2026-08-14">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Cloud repatriation: when the bill becomes the strategy", "description": "Finance is pulling workloads home. Engineering is discovering that home is a product decision, not a protest.", "image": ["https://circuits.fit/assets/images/colo.jpg"], "datePublished": "2026-08-14", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Emilio Santos", "url": "https://circuits.fit/about.html"}, "publisher": {"@type": "Organization", "name": "Circuit & Capital", "logo": {"@type": "ImageObject", "url": "https://circuits.fit/assets/apple-touch-icon.png", "width": 1024, "height": 1024}}, "mainEntityOfPage": "https://circuits.fit/articles/cloud-repatriation.html"}
+  {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Cloud repatriation: when the bill becomes the strategy", "description": "Finance is pulling workloads home. Engineering is discovering that home is a product decision, not a protest.", "image": ["https://circuits.fit/assets/images/colo.jpg"], "datePublished": "2026-08-14", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Emilio Santos", "url": "https://circuits.fit/about.html"}, "publisher": {"@type": "Organization", "name": "Circuit & Capital", "logo": {"@type": "ImageObject", "url": "https://circuits.fit/assets/apple-touch-icon.png", "width": 1024, "height": 1024}}, "mainEntityOfPage": "https://circuits.fit/articles/cloud-repatriation.html"}
   </script>
   <meta name="google-adsense-account" content="ca-pub-3634982565972955">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3634982565972955" crossorigin="anonymous"></script>
@@ -89,7 +89,7 @@
         <span>Edited by <strong>Emilio Santos</strong></span>
         <span>August 14, 2026</span>
         <span>8 min read</span>
-        <span>Updated <time datetime="2026-12-30">December 30, 2026</time></span>
+        <span>Updated <time datetime="2026-12-31">December 31, 2026</time></span>
       </div>
     </header>
     <figure class="article-cover wrap">
@@ -98,7 +98,7 @@
     </figure>
     <div class="wrap article-layout">
       <article class="prose">
-        <p class="lead-graf">The cloud argument of the 2010s was elasticity. The cloud argument of the mid-2020s is the invoice. Steady-state workloads — the ones that run every hour of the quarter — do not need a burst story. They need a unit cost. When that unit cost is higher than a colo row plus a small platform team, finance starts using the word “repatriation,” which is a polite way to say “we are moving it.”</p>
+        <p class="lead-graf">Cloud repatriation cost is more than the monthly bill. It includes egress and exit transfer fees, hardware or colocation, the staff to run it, and months of running two environments during the move. This note sets out which workloads are worth bringing home, the exit costs to count, and a twelve-month comparison template you can fill in with your own numbers. For data processing services in the EU, the Data Act stops providers charging switching fees from January 12, 2027.</p>
         <p>This is not a morality play about hyperscalers. It is a matching problem. Some products are still perfect for the public cloud: spiky demand, global footprint, managed data stores you do not want to staff. Others were lifted and shifted in a hurry and never earned their keep.</p>
         <h2>The bill is a map</h2>
         <p>If you cannot say which service, which team, and which product own the top twenty lines, you are not ready to move anything. You are ready to argue. FinOps that only produces dashboards is theater. FinOps that can attach a cost to a SKU can choose.</p>
@@ -179,6 +179,12 @@
           <li><a href="https://www.finops.org/framework/" rel="noopener">FinOps Foundation, FinOps Framework</a></li>
         </ul>
         <p>This note does not cite a repatriation survey. The twelve-month comparison is a method, not a published savings figure.</p>
+        <aside class="who-for offer-box" id="cloud-exit-review" aria-labelledby="cloud-exit-review-heading">
+          <h2 id="cloud-exit-review-heading">Want this comparison done with your own numbers?</h2>
+          <p>The <a href="../services/cloud-exit-cost-review.html">Cloud Exit Cost Review</a> is a fixed $149. You send your current cloud bill or cost export and a list of workloads. Within 5 business days you get a written estimate of egress and exit costs, the contract and commitment dates that matter, and a keep, move or renegotiate call for each workload, including the EU Data Act angle where it applies.</p>
+          <p><a class="btn btn--copper" href="../services/cloud-exit-cost-review.html">See the Cloud Exit Cost Review, $149</a></p>
+          <p class="pay-note">The template above stays free. The review is optional, and it is an estimate, not legal or financial advice.</p>
+        </aside>
         <p class="forward-line">Useful? Forward this to whoever owns your software renewals at your company.</p>
         <p class="follow-line">Follow Circuit &amp; Capital on <a href="https://bsky.app/profile/circuits.fit" rel="noopener">Bluesky</a>, <a href="https://www.facebook.com/circuitandcapital" rel="noopener">Facebook</a> and <a href="https://x.com/circuitsfit" rel="noopener">X (@circuitsfit)</a> for new briefings.</p>
         <div class="author-box">
