@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://circuits.fit/services/cloud-exit-cost-review.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://circuits.fit/gear/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
@@ -102,7 +106,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/articles/copilot-business-usage-billing-default-2027.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/barracuda-esg-cisa-kev.html</loc>
@@ -134,7 +138,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/articles/microsoft-365-renewal-price-increase.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/staff-ai-use-policy-federal-state.html</loc>
@@ -158,7 +162,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/privacy.html</loc>
@@ -214,7 +218,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/articles/cloud-repatriation.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/cyber-got-cheaper-the-questionnaire-did-not.html</loc>
@@ -302,15 +306,15 @@
   </url>
   <url>
     <loc>https://circuits.fit/guides/ask-a-vendor-for-an-sbom.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/before-the-sec-eight-k.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/cloud-repatriation-cost.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/guides/cloud-shared-responsibility-checklist.html</loc>
@@ -394,7 +398,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/tools/software-renewal-scorecard.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/tools/token-cost-margin.html</loc>
@@ -414,7 +418,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/articles/gartner-ai-infrastructure-impairment-neoclouds.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/articles/php2shell-php-rce-vendor-inventory.html</loc>
@@ -470,7 +474,7 @@
   </url>
   <url>
     <loc>https://circuits.fit/services/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://circuits.fit/start/</loc>
