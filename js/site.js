@@ -12,6 +12,7 @@
     ["Markets", "categories/markets.html"],
     ["Technology", "categories/technology.html"],
     ["Policy", "categories/policy.html"],
+    ["Newsletter", "https://emilios-newsletter-7fd333.beehiiv.com/subscribe"],
     ["About", "about.html"]
   ];
 
@@ -31,7 +32,7 @@
     const links = navItems
       .map(([label, href]) => {
         const active = page === label.toLowerCase() ? " is-active" : "";
-        return `<li><a class="${active.trim()}" href="${asset(href)}">${label}</a></li>`;
+        return `<li><a class="${active.trim()}" href="${href.startsWith("https://") ? href : asset(href)}">${label}</a></li>`;
       })
       .join("");
 
@@ -94,7 +95,7 @@
           <div>
             <h3>Sections</h3>
             <ul>
-              ${navItems.map(([l, h]) => `<li><a href="${asset(h)}">${l}</a></li>`).join("")}
+              ${navItems.map(([l, h]) => `<li><a href="${h.startsWith("https://") ? h : asset(h)}">${l}</a></li>`).join("")}
               <li><a href="${asset("gear/")}">Gear</a></li>
             </ul>
           </div>
